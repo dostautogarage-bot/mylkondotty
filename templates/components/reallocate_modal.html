@@ -1,0 +1,18 @@
+{% load i18n %}
+<div class="modal fade pf-sheet" id="reallocateModal" tabindex="-1" aria-labelledby="reallocateModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="pf-sheet-grab d-sm-none" aria-hidden="true"><span></span></div>
+    <div class="modal-header">
+      <h5 class="modal-title" id="reallocateModalLabel">{% trans "Coupons are assigned" %}</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+    </div>
+    <div class="modal-body">
+      <p><strong data-modal-name></strong> {% trans "has coupon books assigned:" %} <span class="ticket-serial" data-modal-range></span>.</p>
+      <p class="mb-0">{% trans "Please release these books (use 'Release coupon books' on this account) and reassign them before deleting this account." %}</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans "Close" %}</button>
+      <a class="btn btn-success" href="{% url 'tickets:allocations' %}">{% trans "Go to coupon assignment" %}</a>
+    </div>
+  </div></div>
+</div>

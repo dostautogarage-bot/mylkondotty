@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Coupon assignment" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% trans "Coupon assignment" %}</h1>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-success btn-sm" href="{% url 'tickets:books' %}">{% trans "All books" %}</a>
+    {% if user.role == 'super_admin' or user.role == 'admin' %}<a class="btn btn-outline-success btn-sm" href="{% url 'tickets:configure' %}">{% trans "Total coupons" %}</a>{% endif %}
+  </div>
+</div>
+<div class="row g-3 mb-4">
+  {% if summary.owned_count %}
+    {% trans "Coupons you hold" as l2 %}{% trans "Given to subordinates" as l3 %}{% trans "Still unassigned" as l4 %}
+    {% include "components/stat_card.html" with label=l2 value=summary.owned_count %}
+    {% include "components/stat_card.html" with label=l3 value=summary.given_count tone="primary" %}
+    {% include "components/stat_card.html" with label=l4 value=summary.free_count tone="warning" %}
+  {% else %}
+    <div class="col-12"><div class="alert alert-warning mb-0">{% trans "No coupon books have been assigned to you yet." %}</div></div>
+  {% endif %}
+</div>
+{% if summary.free_books %}
+<div class="card shadow-sm mb-4"><div class="card-body">
+  <div class="fw-semibold mb-2">{% trans "Unassigned books" %} <span class="badge text-bg-light border">{{ summary.free_books|length }}</span></div>
+  <div class="ticket-serial">{{ summary.free_books_text }}</div>
+</div></div>
+{% endif %}
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0 table-stack">
+    <thead class="table-light"><tr>
+      <th>{% trans "Name" %}</th><th>{% trans "Panchayat" %}</th><th>{% trans "Coupon books" %}</th>
+      <th class="text-end">{% trans "Assigned" %}</th><th class="text-end">{% trans "Issued" %}</th><th class="text-end">{% trans "Available" %}</th><th></th>
+    </tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td data-label="{% trans 'Name' %}">{{ r.user.full_name }}{% if r.user.unit_name %} <small class="text-muted">({{ r.user.unit_name }})</small>{% endif %}</td>
+        <td data-label="{% trans 'Panchayat' %}">{{ r.user.panchayat|default:"—" }}</td>
+        <td data-label="{% trans 'Coupon books' %}" class="ticket-serial">{{ r.books|default:"—" }}</td>
+        <td class="text-end" data-label="{% trans 'Assigned' %}">{{ r.allocated }}</td>
+        <td class="text-end" data-label="{% trans 'Issued' %}">{{ r.distributed }}</td>
+        <td class="text-end" data-label="{% trans 'Available' %}">{{ r.remaining }}</td>
+        <td class="text-end">{% include "components/kebab_open.html" %}
+          <li><a class="dropdown-item" href="{% url 'tickets:allocate' r.user.pk %}">{% trans "Assign books" %}</a></li>
+          {% if summary.free_books %}
+          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                  data-confirm-action="{% url 'tickets:allocate_pending' r.user.pk %}" data-confirm-tone="success"
+                  data-confirm-title="{% trans 'Assign all pending coupons' %}" data-confirm-submit="{% trans 'Assign all' %}"
+                  data-confirm-message="{% blocktrans with n=r.user.full_name b=summary.free_books_text c=summary.free_count %}Give {{ n }} all {{ c }} coupons you have not assigned yet (books {{ b }})? Books you already gave to others are not changed.{% endblocktrans %}">{% trans "Assign all pending" %}</button></li>
+          {% endif %}
+          {% if r.books %}
+          <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                  data-confirm-action="{% url 'tickets:release' r.user.pk %}" data-confirm-tone="warning"
+                  data-confirm-title="{% trans 'Release coupon books' %}" data-confirm-submit="{% trans 'Release' %}"
+                  data-confirm-message="{% blocktrans with n=r.user.full_name rg=r.books %}Take back the coupon books {{ rg }} from {{ n }}? They can then be assigned again.{% endblocktrans %}">{% trans "Release" %}</button></li>
+          {% endif %}
+          {% include "components/kebab_close.html" %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">{% trans "No subordinates yet. Create accounts first." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% include "components/pagination.html" with page_obj=rows %}
+
+{% endblock %}

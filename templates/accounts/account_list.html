@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{{ child_role_label }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% blocktrans with r=child_role_label %}{{ r }} accounts{% endblocktrans %}</h1>
+  <a class="btn btn-success" href="{% url 'accounts:create' %}">+ {% blocktrans with r=child_role_label %}Create {{ r }}{% endblocktrans %}</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-12 col-md-6"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search name, username, unit or panchayat' %}"></div>
+  <div class="col-auto"><button class="btn btn-outline-success">{% trans "Search" %}</button></div>
+  {% if q %}<div class="col-auto"><a class="btn btn-outline-secondary" href="?">{% trans "Clear" %}</a></div>{% endif %}
+</form>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 table-stack">
+      <thead class="table-light"><tr>
+        <th>{% trans "Name" %}</th><th>{% trans "Designation" %}</th><th>{% trans "Phone number" %}</th><th>{% trans "Username" %}</th>
+        {% if child_role != 'admin' %}<th>{% trans "Panchayat" %}</th>{% endif %}
+        {% if child_role == 'unit' %}<th>{% trans "Unit name" %}</th>{% endif %}
+        <th>{% trans "Coupon books" %}</th>{% if user.role == 'admin' %}<th>{% trans "Created by" %}</th>{% endif %}<th></th>
+      </tr></thead>
+      <tbody>
+      {% for u in children %}
+        <tr>
+          <td data-label="{% trans 'Name' %}">
+            <div class="d-flex align-items-center gap-2">
+              {% include "components/user_avatar.html" with u=u size="sm" %}
+              <span class="fw-semibold">{{ u.full_name }}</span>
+            </div>
+          </td>
+          <td data-label="{% trans 'Designation' %}">{{ u.designation|default:"—" }}</td>
+          <td data-label="{% trans 'Phone number' %}" class="text-nowrap">{% include "components/phone_contact.html" with u=u %}</td>
+          <td data-label="{% trans 'Username' %}">{{ u.username }}</td>
+          {% if child_role != 'admin' %}<td data-label="{% trans 'Panchayat' %}">{{ u.panchayat|default:"—" }}</td>{% endif %}
+          {% if child_role == 'unit' %}<td data-label="{% trans 'Unit name' %}">{{ u.unit_name }}</td>{% endif %}
+          <td data-label="{% trans 'Coupon books' %}" class="ticket-serial">{% if u.books %}{{ u.books }}{% else %}<span class="text-muted">{% trans "Not assigned" %}</span>{% endif %}</td>
+          {% if user.role == 'admin' %}<td data-label="{% trans 'Created by' %}">{{ u.parent|default:"—" }}</td>{% endif %}
+
+          <td class="text-end text-nowrap">
+            {% include "components/account_actions.html" with u=u %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="10" class="text-center text-muted py-4">{% trans "No accounts yet." %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include "components/pagination.html" with page_obj=children %}
+
+{% if peers is not None %}
+<h2 class="h5 mt-4">{% trans "Other Area Coordinators in your panchayat" %}</h2>
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-sm mb-0 table-stack">
+    <thead class="table-light"><tr><th>{% trans "Name" %}</th><th>{% trans "Phone number" %}</th><th>{% trans "Panchayat" %}</th></tr></thead>
+    <tbody>{% for p in peers %}<tr><td data-label="{% trans 'Name' %}"><div class="d-flex align-items-center gap-2">{% include "components/user_avatar.html" with u=p size="sm" %}<span>{{ p.full_name }}</span></div></td><td data-label="{% trans 'Phone number' %}" class="text-nowrap">{% include "components/phone_contact.html" with u=p %}</td><td data-label="{% trans 'Panchayat' %}">{{ p.panchayat }}</td></tr>
+    {% empty %}<tr><td colspan="3" class="text-muted text-center">{% trans "None" %}</td></tr>{% endfor %}</tbody>
+  </table>
+</div></div>
+{% include "components/pagination.html" with page_obj=peers page_param="peer_page" %}
+{% endif %}
+
+{% include "components/reallocate_modal.html" %}
+{% endblock %}

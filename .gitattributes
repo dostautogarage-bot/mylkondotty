@@ -1,0 +1,11 @@
+# Normalise line endings to LF in the repository; Git converts on checkout per platform.
+* text=auto
+
+# Binary files
+*.mo binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.woff2 binary
+*.sqlite3 binary

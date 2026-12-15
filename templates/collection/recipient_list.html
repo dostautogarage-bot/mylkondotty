@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Recipients" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% trans "Recipients" %}</h1>
+  <span class="text-muted small">{{ recipients.paginator.count }} {% trans "total" %}</span>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-12 col-md-5"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search name, phone, or WhatsApp' %}"></div>
+  {% if units %}
+  <div class="col-12 col-md-4">
+    <select class="form-select" name="unit">
+      <option value="">{% trans "All units" %}</option>
+      {% for u in units %}<option value="{{ u.pk }}"{% if unit_filter == u.pk %} selected{% endif %}>{{ u.name }} — {{ u.panchayat.name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <div class="col-auto"><button class="btn btn-outline-success">{% trans "Filter" %}</button></div>
+  {% if q or unit_filter %}<div class="col-auto"><a class="btn btn-outline-secondary" href="?">{% trans "Clear" %}</a></div>{% endif %}
+</form>
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-sm table-hover align-middle mb-0 table-stack">
+    <thead class="table-light"><tr>
+      <th>{% trans "Recipient name" %}</th><th>{% trans "Phone number" %}</th><th>{% trans "WhatsApp number" %}</th>
+      <th>{% trans "Full address" %}</th><th>{% trans "Coupons" %}</th>
+      {% if user.role != 'unit' %}<th>{% trans "Unit" %}</th>{% endif %}<th></th>
+    </tr></thead>
+    <tbody>
+    {% for r in recipients %}
+      <tr>
+        <td data-label="{% trans 'Recipient name' %}">{{ r.name }}</td><td data-label="{% trans 'Phone number' %}">{{ r.phone }}</td>
+        <td data-label="{% trans 'WhatsApp number' %}">{{ r.whatsapp }}</td>
+        <td data-label="{% trans 'Full address' %}">{{ r.address|truncatechars:60 }}</td><td data-label="{% trans 'Coupons' %}">{{ r.ticket_count }}</td>
+        {% if user.role != 'unit' %}<td data-label="{% trans 'Unit' %}">{{ r.unit_coordinator.unit_name }}</td>{% endif %}
+        <td class="text-end text-nowrap">{% include "components/kebab_open.html" %}
+          <li><a class="dropdown-item" href="{% url 'collection:recipient_detail' r.pk %}">{% trans "View" %}</a></li>
+          {% if user.role == 'super_admin' %}
+          <li><a class="dropdown-item" href="{% url 'collection:recipient_edit' r.pk %}">{% trans "Edit" %}</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                  data-confirm-action="{% url 'collection:recipient_delete' r.pk %}" data-confirm-title="{% trans 'Delete recipient' %}"
+                  data-confirm-message="{% blocktrans with n=r.name %}Delete {{ n }} and all their collections? Their coupons become available again.{% endblocktrans %}">{% trans "Delete" %}</button></li>
+          {% endif %}
+          {% include "components/kebab_close.html" %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">{% trans "No recipients." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% include "components/pagination.html" with page_obj=recipients %}
+{% endblock %}

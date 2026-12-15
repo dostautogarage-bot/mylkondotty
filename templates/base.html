@@ -1,0 +1,154 @@
+{% load i18n static pf_tags %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% trans "Operational Fund" %}{% endblock %} · {{ SITE_TITLE }}</title>
+
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem("pf-theme") || "auto";
+        var dark = pref === "dark" || (pref === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.themePref = pref;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#e9f3ee">
+  <meta name="description" content="{% trans 'Operational Fund coupon assignment and collection tracking' %}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Operational Fund">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="{% url 'core:manifest' %}">
+  <link rel="icon" type="image/png" href="{% static 'pwa/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'pwa/apple-touch-icon.png' %}">
+
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ ASSET_VERSION }}">
+</head>
+<body>
+<div class="pf-nav-progress" aria-hidden="true" data-nav-progress></div>
+<a class="visually-hidden-focusable position-absolute p-2 bg-white" href="#main">{% trans "Skip to content" %}</a>
+<div class="app-shell{% if user.is_authenticated %} has-tabbar{% endif %}">
+{% if user.is_authenticated %}
+<header class="app-header sticky-top">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid app-wrapper">
+      <a class="navbar-brand d-flex align-items-center gap-2 min-w-0" href="{% url 'dashboard:home' %}">
+        <img src="{% static 'pwa/icon-192.png' %}" width="36" height="36" alt="" class="brand-logo flex-shrink-0">
+        <span class="lh-1 min-w-0">
+          <span class="d-block fw-semibold brand-title text-truncate">{{ SITE_TITLE }}</span>
+          <small class="opacity-75 d-block text-truncate">{% trans "Operational Fund" %}</small>
+        </span>
+      </a>
+      <div class="d-flex d-lg-none align-items-center gap-2 ms-auto">
+        <a class="pf-icon-pill" href="{% url 'search:search' %}" aria-label="{% trans 'Search' %}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </a>
+        <a class="pf-icon-pill position-relative" href="{% url 'notifications:list' %}" aria-label="{% trans 'Notifications' %}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          {% if unread_notification_count %}<span class="pf-badge-dot">{{ unread_notification_count }}</span>{% endif %}
+        </a>
+        {% include "components/language_switch.html" %}
+      </div>
+      <div class="collapse navbar-collapse" id="mainNav">
+        {% include "components/nav_links.html" %}
+        <div class="d-flex flex-column flex-lg-row gap-2 align-items-lg-center mt-3 mt-lg-0">
+          <form class="d-flex" role="search" action="{% url 'search:search' %}" method="get">
+            <input class="form-control form-control-sm search-input me-1" type="search" name="q" placeholder="{% trans 'Search coupon, name, phone…' %}" aria-label="{% trans 'Search' %}">
+            <button class="btn btn-light btn-sm" type="submit">{% trans "Search" %}</button>
+          </form>
+          <button class="pf-icon-pill" type="button" data-theme-cycle title="{% trans 'Toggle appearance' %}" aria-label="{% trans 'Toggle appearance' %}">
+            <svg class="pf-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+            <svg class="pf-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          </button>
+          {% include "components/language_switch.html" %}
+          <button class="btn btn-warning btn-sm d-none" type="button" data-pwa-install>{% trans "Install app" %}</button>
+          <span class="d-none d-xl-inline-flex align-items-center gap-2 user-chip">
+            {% include "components/user_avatar.html" with u=user size="xs" %}
+            <span class="text-white-50 small">{{ user.full_name }} · {{ user.get_role_display }}</span>
+          </span>
+          <form method="post" action="{% url 'accounts:logout' %}" class="m-0">{% csrf_token %}
+            <button class="btn btn-outline-light btn-sm" type="submit">{% trans "Log out" %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+{% else %}
+<header class="app-header">
+  <div class="container-fluid app-wrapper d-flex justify-content-between align-items-center py-2">
+    <span class="d-flex align-items-center gap-2 fw-semibold min-w-0">
+      <img src="{% static 'pwa/icon-192.png' %}" width="32" height="32" alt="" class="brand-logo">
+      <span class="text-truncate">{{ SITE_TITLE }}</span>
+    </span>
+    <div class="d-flex align-items-center gap-2">
+      <button class="pf-icon-pill" type="button" data-theme-cycle title="{% trans 'Toggle appearance' %}" aria-label="{% trans 'Toggle appearance' %}">
+        <svg class="pf-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="pf-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
+      {% include "components/language_switch.html" %}
+    </div>
+  </div>
+</header>
+{% endif %}
+
+<main id="main" class="app-main">
+  <div class="app-wrapper container-fluid py-3 py-md-4">
+    {% include "components/messages.html" %}
+    <div class="app-page">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</main>
+
+<footer class="app-footer text-center small py-3 mt-4">
+  <div class="app-wrapper d-flex flex-column align-items-center gap-1">
+    <div>{{ SITE_TITLE }} · {% trans "Operational Fund" %}</div>
+    <div class="pf-dev-credit">
+      <span>Developed by <span class="pf-dev-name">Fanish</span></span>
+      <span class="opacity-50" aria-hidden="true">·</span>
+      <a class="pf-dev-phone pf-num" href="tel:+918848112104">+918848112104</a>
+    </div>
+  </div>
+</footer>
+
+{% if user.is_authenticated %}
+  {% include "components/bottom_nav.html" %}
+{% endif %}
+</div>
+
+{% if user.is_authenticated %}
+<div class="modal fade pf-sheet" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="pf-sheet-grab d-sm-none" aria-hidden="true"><span></span></div>
+    <form method="post" action="" data-once>{% csrf_token %}
+      <input type="hidden" name="next" value="">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmModalTitle" data-confirm-title></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0" data-confirm-message></p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+        <button type="submit" class="btn btn-danger" data-confirm-submit data-default-label="{% trans 'Delete' %}">{% trans "Delete" %}</button>
+      </div>
+    </form>
+  </div></div>
+</div>
+{% endif %}
+
+<div class="offline-banner d-none" role="status" data-offline-banner>{% trans "You are offline. Some actions will not work until you reconnect." %}</div>
+
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}?v={{ ASSET_VERSION }}"></script>
+<script src="{% static 'js/pwa.js' %}?v={{ ASSET_VERSION }}" data-sw-url="{% url 'core:service_worker' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

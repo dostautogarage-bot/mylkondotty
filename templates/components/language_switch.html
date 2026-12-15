@@ -1,0 +1,10 @@
+{% load i18n %}
+{# Switching language POSTs the *current form data* along (see app.js) so nothing typed is lost. #}
+<form action="{% url 'core:set_language' %}" method="post" class="m-0 lang-switch" data-lang-form>{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}" data-lang-next>
+  {% get_current_language as CUR %}
+  <div class="btn-group btn-group-sm" role="group" aria-label="{% trans 'Language' %}">
+    <button type="submit" name="language" value="en" class="btn {% if CUR == 'en' %}btn-light{% else %}btn-outline-light{% endif %}">EN</button>
+    <button type="submit" name="language" value="ml" class="btn {% if CUR == 'ml' %}btn-light{% else %}btn-outline-light{% endif %}">മല</button>
+  </div>
+</form>

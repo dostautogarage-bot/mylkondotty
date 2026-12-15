@@ -1,0 +1,63 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Collection" %} {{ c.ticket_id|ticket }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-lg-8">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="h4 mb-0">{% trans "Coupon" %} <span class="ticket-serial">{{ c.ticket_id|ticket }}</span></h1>
+    {% if can_manage or is_super %}
+    <div>
+      {% include "components/kebab_open.html" %}
+      {% if can_manage %}<li><a class="dropdown-item" href="{% url 'collection:edit' c.pk %}">{% trans "Edit" %}</a></li>{% endif %}
+      {% if is_super %}
+      {% if can_manage %}<li><hr class="dropdown-divider"></li>{% endif %}
+      <li><button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#confirmModal"
+              data-confirm-action="{% url 'collection:delete' c.pk %}" data-confirm-title="{% trans 'Delete collection' %}"
+              data-confirm-message="{% blocktrans with t=c.ticket_id|ticket %}Delete the collection for coupon {{ t }}? The coupon becomes available again.{% endblocktrans %}">{% trans "Delete" %}</button></li>
+      {% endif %}
+      {% include "components/kebab_close.html" %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="pf-ticket-pass mb-3">
+    <div class="pf-ticket-pass-top">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div>
+          <div class="pf-ticket-eyebrow">{{ c.recipient.name }}</div>
+          <div class="ticket-serial fs-2 fw-bold lh-sm mt-1">{{ c.ticket_id|ticket }}</div>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-3">
+        <div>
+          <div class="small text-muted">{% trans "Amount collected" %}</div>
+          <div class="fs-5 fw-bold pf-num">{{ c.amount|inr }}</div>
+        </div>
+        <div class="text-end">
+          <div class="small text-muted">{% trans "Collection date" %}</div>
+          <div class="fw-semibold">{{ c.collected_on|date:"d-m-Y" }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="pf-ticket-tear" aria-hidden="true"></div>
+    <div class="pf-ticket-pass-bottom">
+      <dl class="row mb-0">
+        <dt class="col-sm-4">{% trans "Recipient name" %}</dt><dd class="col-sm-8"><a href="{% url 'collection:recipient_detail' c.recipient.pk %}">{{ c.recipient.name }}</a></dd>
+        <dt class="col-sm-4">{% trans "Phone number" %}</dt><dd class="col-sm-8"><a class="text-decoration-none" href="tel:{{ c.recipient.phone }}">{{ c.recipient.phone }}</a></dd>
+        <dt class="col-sm-4">{% trans "WhatsApp number" %}</dt><dd class="col-sm-8">{{ c.recipient.whatsapp }}</dd>
+        <dt class="col-sm-4">{% trans "Full address" %}</dt><dd class="col-sm-8">{{ c.recipient.address|linebreaksbr }}</dd>
+        <dt class="col-sm-4">{% trans "Panchayat" %}</dt><dd class="col-sm-8">{{ c.unit_coordinator.panchayat }}</dd>
+        <dt class="col-sm-4">{% trans "Unit" %}</dt><dd class="col-sm-8">{{ c.unit_coordinator.unit_name }} ({{ c.unit_coordinator.full_name }})</dd>
+        <dt class="col-sm-4">{% trans "Area Coordinator" %}</dt><dd class="col-sm-8">{{ c.unit_coordinator.parent.full_name }}</dd>
+        <dt class="col-sm-4">{% trans "Recorded" %}</dt><dd class="col-sm-8 mb-0">{{ c.created_at|date:"d-m-Y H:i" }}{% if c.updated_at != c.created_at %} · {% trans "Updated" %} {{ c.updated_at|date:"d-m-Y H:i" }}{% endif %}</dd>
+      </dl>
+    </div>
+  </div>
+
+  {% if can_edit %}
+  <div class="d-flex flex-column flex-sm-row gap-2">
+    <a class="btn btn-success" href="{{ c.whatsapp_url }}" target="_blank" rel="noopener noreferrer">{% trans "Share Receipt on WhatsApp" %}</a>
+    <a class="btn btn-outline-success" href="{{ c.whatsapp_url_other }}" target="_blank" rel="noopener noreferrer">{% if other_language == 'ml' %}മലയാളം{% else %}English{% endif %}</a>
+  </div>
+  {% endif %}
+</div></div>
+{% endblock %}

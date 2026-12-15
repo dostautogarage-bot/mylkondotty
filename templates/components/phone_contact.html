@@ -1,0 +1,7 @@
+{% load i18n %}{% comment %}
+Phone number with a tap-to-call link and a direct WhatsApp chat button.
+Usage: {% include "components/phone_contact.html" with u=u %}
+{% endcomment %}{% if u.phone %}
+<a class="text-decoration-none" href="tel:{{ u.phone }}">{{ u.phone }}</a>
+<a class="btn btn-success btn-sm ms-1 py-0 px-2" href="{{ u.whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="{% trans 'Chat on WhatsApp' %}">{% trans "WhatsApp" %}</a>
+{% else %}<span class="text-muted">—</span>{% endif %}

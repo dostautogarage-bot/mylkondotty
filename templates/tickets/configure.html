@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Total coupons" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-8 col-lg-5">
+  <h1 class="h4 mb-3">{% trans "Total coupons" %}</h1>
+  <div class="card shadow-sm"><div class="card-body">
+    <p class="text-muted small">{% blocktrans with n=book_size %}Coupons are generated in books of {{ n }} uniquely numbered coupons (book 1 = 00001–00050, book 2 = 00051–00100, …). Raising the total adds new books; lowering it only removes books that have not been assigned.{% endblocktrans %}</p>
+    <p>{% trans "Current total" %}: <strong class="pf-num">{{ total }}</strong> · {% trans "Books" %}: <strong class="pf-num">{{ books }}</strong></p>
+    <form method="post" novalidate data-once>{% csrf_token %}
+      {% include "components/form_errors.html" %}
+      {% for field in form %}{% include "components/field.html" with field=field %}{% endfor %}
+      <button class="btn btn-success" type="submit">{% trans "Save" %}</button>
+      <a class="btn btn-outline-secondary" href="{% url 'tickets:allocations' %}">{% trans "Cancel" %}</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

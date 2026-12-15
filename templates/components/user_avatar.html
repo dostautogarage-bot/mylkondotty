@@ -1,0 +1,12 @@
+{% load i18n %}{% comment %}
+User photo / avatar fallback circle.
+Usage: {% include "components/user_avatar.html" with u=user size="sm" %}
+Sizes: "xs" (24px), "sm" (32px), "md" (44px - default), "lg" (64px), "xl" (80px)
+{% endcomment %}
+<div class="pf-avatar{% if size %} pf-avatar-{{ size }}{% endif %}{% if class %} {{ class }}{% endif %}" aria-hidden="true">
+  {% if u.photo %}
+    <img src="{{ u.photo.url }}" alt="{{ u.full_name }}" class="pf-avatar-img" loading="lazy">
+  {% else %}
+    <span>{{ u.full_name|default:u.username|slice:":1"|upper }}</span>
+  {% endif %}
+</div>

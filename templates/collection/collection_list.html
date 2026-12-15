@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Collections" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% trans "Collections" %}</h1>
+  {% if units %}
+  <form method="get" class="d-flex flex-wrap gap-2 align-items-center">
+    <select class="form-select form-select-sm w-auto" name="unit" onchange="this.form.submit()">
+      <option value="">{% trans "All units" %}</option>
+      {% for u in units %}<option value="{{ u.pk }}"{% if unit_filter == u.pk %} selected{% endif %}>{{ u.name }} — {{ u.panchayat.name }}</option>{% endfor %}
+    </select>
+  </form>
+  {% endif %}
+</div>
+<div class="text-muted small mb-2">{{ collections.paginator.count }} {% trans "total" %}</div>
+{% include "components/collection_table.html" with collections=collections %}
+{% include "components/pagination.html" with page_obj=collections %}
+{% endblock %}

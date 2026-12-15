@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Submit money" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-9 col-lg-7">
+  <h1 class="h4 mb-3">{% trans "Submit money" %}</h1>
+  <div class="card shadow-sm mb-3"><div class="card-body">
+    <div class="row text-center g-2">
+      <div class="col-6 col-md-3"><div class="small text-muted">{% trans "Total collected" %}</div><div class="fs-6 pf-num">{{ money.collected|inr }}</div></div>
+      <div class="col-6 col-md-3"><div class="small text-muted">{% trans "Money submitted" %}</div><div class="fs-6 pf-num">{{ money.submitted|inr }}</div></div>
+      <div class="col-6 col-md-3"><div class="small text-muted">{% trans "Awaiting approval" %}</div><div class="fs-6 pf-num">{{ money.awaiting|inr }}</div></div>
+      <div class="col-6 col-md-3"><div class="small text-muted">{% trans "Can submit now" %}</div><div class="fs-6 fw-bold pf-num">{{ money.requestable|inr }}</div></div>
+    </div>
+  </div></div>
+  <p class="text-muted small">{% trans "Your Admin will check the money you hand over and approve this request. Until then it stays in pending money." %}</p>
+  {% if money.requestable > 0 %}
+  <form method="post" novalidate data-once>{% csrf_token %}
+    {% include "components/form_errors.html" %}
+    <div class="card shadow-sm mb-3"><div class="card-body">
+      {% include "components/field.html" with field=form.amount %}
+      {% include "components/field.html" with field=form.note %}
+      {{ form.submission_key }}
+    </div></div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-success" type="submit">{% trans "Send request" %}</button>
+      <a class="btn btn-outline-secondary" href="{% url 'collection:submissions' %}">{% trans "Cancel" %}</a>
+    </div>
+  </form>
+  {% else %}
+  <div class="alert alert-warning">{% trans "There is no collected money left to submit." %}</div>
+  <a class="btn btn-outline-secondary" href="{% url 'collection:submissions' %}">{% trans "Back" %}</a>
+  {% endif %}
+</div></div>
+{% endblock %}

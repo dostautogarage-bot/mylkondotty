@@ -1,0 +1,65 @@
+{% load i18n pf_tags %}{% comment %}
+Encouraging circular SVG goal ring + linear progress bar.
+Context: percent (float), distributed (int, optional), allocated (int, optional), title (optional).
+{% endcomment %}
+<div class="card shadow-sm mb-3 pf-goal-card">
+  <div class="card-body d-flex flex-column flex-sm-row align-items-center gap-3 gap-md-4">
+    <div class="pf-ring-wrap flex-shrink-0" data-ring-wrap data-percent="{{ percent|percent }}">
+      <svg class="pf-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="pfRingGrad-{{ ring_id|default:'main' }}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34c38f"/>
+            <stop offset="100%" stop-color="#0a84ff"/>
+          </linearGradient>
+        </defs>
+        <circle class="pf-ring-track" cx="60" cy="60" r="50" fill="none" stroke-width="11"/>
+        <circle class="pf-ring-fill" cx="60" cy="60" r="50" fill="none" stroke-width="11"
+                stroke="url(#pfRingGrad-{{ ring_id|default:'main' }})"
+                stroke-linecap="round"
+                data-ring-circle/>
+      </svg>
+      <div class="pf-ring-center">
+        <span class="pf-ring-pct" data-ring-pct>{{ percent|percent }}%</span>
+      </div>
+    </div>
+    <div class="flex-grow-1 w-100 text-center text-sm-start">
+      <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-sm-between gap-2 mb-1">
+        <span class="small fw-semibold text-muted text-uppercase tracking-wide">{{ title|default:_("Distribution progress") }}</span>
+        {% if percent >= 100 %}
+          <span class="pf-milestone-pill is-complete">{% trans "Goal completed!" %}</span>
+        {% elif percent >= 75 %}
+          <span class="pf-milestone-pill is-high">{% trans "Final stretch" %}</span>
+        {% elif percent >= 50 %}
+          <span class="pf-milestone-pill is-mid">{% trans "Halfway milestone" %}</span>
+        {% elif percent >= 25 %}
+          <span class="pf-milestone-pill is-warm">{% trans "Great momentum" %}</span>
+        {% elif percent > 0 %}
+          <span class="pf-milestone-pill is-start">{% trans "Off to a start" %}</span>
+        {% else %}
+          <span class="pf-milestone-pill">{% trans "Ready to launch" %}</span>
+        {% endif %}
+      </div>
+      <div class="pf-goal-headline mb-2">
+        {% if percent >= 100 %}
+          {% trans "Every assigned coupon has been issued — remarkable teamwork!" %}
+        {% elif percent >= 75 %}
+          {% trans "Almost at 100%! Just a few more coupons to finish strong." %}
+        {% elif percent >= 50 %}
+          {% trans "Over halfway there! Keep this encouraging pace going." %}
+        {% elif percent >= 25 %}
+          {% trans "Quarter milestone crossed! Every coupon makes a difference." %}
+        {% elif percent > 0 %}
+          {% trans "Strong start! Keep reaching out and sharing the impact." %}
+        {% else %}
+          {% trans "Every campaign begins with the first coupon — ready when you are!" %}
+        {% endif %}
+      </div>
+      {% include "components/progress.html" with percent=percent %}
+      {% if allocated is not None and distributed is not None %}
+      <div class="small text-muted mt-2">
+        {% blocktrans with d=distributed a=allocated %}<strong>{{ d }}</strong> of <strong>{{ a }}</strong> coupons issued{% endblocktrans %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

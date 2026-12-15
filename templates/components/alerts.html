@@ -1,0 +1,13 @@
+{% load i18n pf_tags %}
+{% comment %}Unissued coupon alerts. Context: alerts{% endcomment %}
+{% if alerts.units or alerts.unassigned_pc or alerts.unallocated_admin %}
+<div class="alert alert-warning">
+  <div class="fw-semibold mb-1">{% trans "Unissued coupon alerts" %}</div>
+  <ul class="mb-0 small">
+    {% if alerts.unallocated_admin %}<li>{% blocktrans with n=alerts.unallocated_admin %}{{ n }} coupons are not yet assigned to any Admin.{% endblocktrans %}</li>{% endif %}
+    {% for r in alerts.unassigned_pc %}<li>{% blocktrans with n=r.unassigned name=r.obj %}{{ name }} has {{ n }} coupons not yet assigned to Unit Coordinators.{% endblocktrans %}</li>{% endfor %}
+    {% for r in alerts.units|slice:":10" %}<li>{% blocktrans with n=r.remaining name=r.obj unit=r.obj.unit_name %}{{ name }} ({{ unit }}) still holds {{ n }} unissued coupons.{% endblocktrans %}</li>{% endfor %}
+    {% if alerts.units|length > 10 %}<li>{% blocktrans with n=alerts.units|length|add:"-10" %}…and {{ n }} more units with unissued coupons.{% endblocktrans %}</li>{% endif %}
+  </ul>
+</div>
+{% endif %}
