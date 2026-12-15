@@ -5,7 +5,8 @@ ONE FLAG switches everything - put it in a ".env" file next to manage.py (the fi
     PRODUCTION=false  (default, laptop)  -> SQLite, debug on, plain http
     PRODUCTION=true   (server)           -> PostgreSQL, debug off, https
 
-On the server the .env file also needs the two secrets:  DJANGO_SECRET_KEY  and  DB_PASSWORD.
+On the server the .env file needs  DJANGO_SECRET_KEY  and  DB_PASSWORD;  DB_NAME / DB_USER / DB_HOST / DB_PORT
+are optional (defaults: pravarthana / pravarthana / 127.0.0.1 / 5432).
 """
 import os
 from pathlib import Path
@@ -25,10 +26,11 @@ PRODUCTION = os.environ.get("PRODUCTION", "false").strip().lower() in {"1", "tru
 
 # ---------------------------------------------------------------- Server details (used when PRODUCTION=true)
 DOMAIN = "mylkondottyconstituency.com"
-DB_NAME = "pravarthana"
-DB_USER = "pravarthana"
-DB_HOST = "127.0.0.1"
-DB_PORT = "5432"
+# Database: defaults below, each can be overridden in .env (DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT).
+DB_NAME = os.environ.get("DB_NAME", "pravarthana")
+DB_USER = os.environ.get("DB_USER", "pravarthana")
+DB_HOST = os.environ.get("DB_HOST", "127.0.0.1")
+DB_PORT = os.environ.get("DB_PORT", "5432")
 
 # ---------------------------------------------------------------- Core
 DEBUG = not PRODUCTION
