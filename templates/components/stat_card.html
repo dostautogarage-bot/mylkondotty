@@ -1,0 +1,10 @@
+{% comment %}Stat card: {% include "components/stat_card.html" with label=... value=... tone="success" %}{% endcomment %}
+<div class="col-6 col-md-4 col-xl">
+  <div class="card h-100 border-0 shadow-sm stat-card border-start border-4 border-{{ tone|default:'success' }}">
+    <div class="card-body py-3 d-flex flex-column justify-content-between">
+      <div class="text-muted small pe-3">{{ label }}</div>
+      <div class="fs-4 fw-bold pf-num mt-1">{{ value }}</div>
+      {% if sub %}<div class="small text-muted mt-1">{{ sub }}</div>{% endif %}
+    </div>
+  </div>
+</div>

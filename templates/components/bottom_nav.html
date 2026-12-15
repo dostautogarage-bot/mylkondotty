@@ -1,0 +1,156 @@
+{% load i18n %}
+{# Floating iOS-style Bottom Tab Bar (mobile & tablet) + Slide-up More Sheet #}
+<nav class="pf-tabbar d-lg-none" aria-label="{% trans 'Primary navigation' %}">
+  <div class="pf-tabbar-inner">
+    <a class="pf-tab" href="{% url 'dashboard:home' %}">
+      <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>{% trans "Home" %}</span>
+    </a>
+
+    {% if user.role == 'super_admin' %}
+      <a class="pf-tab" href="{% url 'collection:list' %}">
+        <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        <span>{% trans "Collections" %}</span>
+      </a>
+      <a class="pf-tab pf-tab-cta" href="{% url 'collection:create' %}" aria-label="{% trans 'New entry' %}">
+        <span class="pf-tab-cta-pill">
+          <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span>{% trans "New" %}</span>
+      </a>
+      <a class="pf-tab" href="{% url 'tickets:allocations' %}">
+        <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/><path d="M13 7v2m0 6v2"/></svg>
+        <span>{% trans "Coupons" %}</span>
+      </a>
+    {% elif user.role == 'admin' or user.role == 'panchayat' %}
+      <a class="pf-tab" href="{% url 'tickets:allocations' %}">
+        <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/><path d="M13 7v2m0 6v2"/></svg>
+        <span>{% trans "Coupons" %}</span>
+      </a>
+      <a class="pf-tab" href="{% url 'collection:list' %}">
+        <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        <span>{% trans "Collections" %}</span>
+      </a>
+      <a class="pf-tab" href="{% url 'reports:index' %}">
+        <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M7 15V9"/><path d="M12 15V5"/><path d="M17 15v-4"/></svg>
+        <span>{% trans "Reports" %}</span>
+      </a>
+    {% else %}
+      <a class="pf-tab" href="{% url 'collection:list' %}">
+        <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        <span>{% trans "Collections" %}</span>
+      </a>
+      <a class="pf-tab pf-tab-cta" href="{% url 'collection:create' %}" aria-label="{% trans 'New entry' %}">
+        <span class="pf-tab-cta-pill">
+          <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span>{% trans "New" %}</span>
+      </a>
+      <a class="pf-tab" href="{% url 'tickets:list' %}">
+        <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/><path d="M13 7v2m0 6v2"/></svg>
+        <span>{% trans "Coupons" %}</span>
+      </a>
+    {% endif %}
+
+    <button class="pf-tab pf-tab-btn" type="button" data-bs-toggle="modal" data-bs-target="#pfMoreSheet" aria-label="{% trans 'Menu' %}">
+      <span class="position-relative d-inline-flex">
+        <svg class="pf-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>
+        {% if unread_notification_count %}<span class="pf-tab-dot" aria-hidden="true"></span>{% endif %}
+      </span>
+      <span>{% trans "More" %}</span>
+    </button>
+  </div>
+</nav>
+
+{# Slide-up iOS Sheet for full navigation, preferences & profile #}
+<div class="modal fade pf-sheet d-lg-none" id="pfMoreSheet" tabindex="-1" aria-labelledby="pfMoreSheetLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="pf-sheet-grab" aria-hidden="true"><span></span></div>
+      <div class="modal-header border-0 pb-2 pt-1">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          {% include "components/user_avatar.html" with u=user %}
+          <div class="min-w-0">
+            <h5 class="modal-title fs-6 fw-bold text-truncate mb-0" id="pfMoreSheetLabel">{{ user.full_name }}</h5>
+            <div class="small text-muted text-truncate">{{ user.get_role_display }}{% if user.unit_name %} · {{ user.unit_name }}{% elif user.panchayat %} · {{ user.panchayat }}{% endif %}</div>
+          </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+      </div>
+      <div class="modal-body pt-1 pb-4">
+        <div class="pf-grouped-list mb-3">
+          <a class="pf-grouped-item" href="{% url 'search:search' %}">
+            <span class="pf-item-icon bg-primary-subtle text-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <span class="flex-grow-1">{% trans "Search" %}</span>
+            <span class="pf-chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="pf-grouped-item" href="{% url 'notifications:list' %}">
+            <span class="pf-item-icon bg-warning-subtle text-warning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <span class="flex-grow-1">{% trans "Notifications" %}</span>
+            {% if unread_notification_count %}<span class="badge text-bg-warning me-1">{{ unread_notification_count }}</span>{% endif %}
+            <span class="pf-chevron" aria-hidden="true">›</span>
+          </a>
+        </div>
+
+        <div class="pf-grouped-list mb-3">
+          {% if user.role == 'super_admin' %}
+            <a class="pf-grouped-item" href="{% url 'accounts:list' %}"><span>{% trans "Admins" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'accounts:directory' %}"><span>{% trans "All users" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'accounts:panchayats' %}"><span>{% trans "Panchayats" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'accounts:units' %}"><span>{% trans "Units" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'tickets:allocations' %}"><span>{% trans "Coupons" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'collection:recipients' %}"><span>{% trans "Recipients" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'collection:submissions' %}"><span>{% trans "Money" %}</span><span class="pf-chevron">›</span></a>
+
+            <a class="pf-grouped-item" href="{% url 'reports:index' %}"><span>{% trans "Reports" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'core:settings' %}"><span>{% trans "Coupon price" %}</span><span class="pf-chevron">›</span></a>
+          {% elif user.role == 'admin' %}
+            <a class="pf-grouped-item" href="{% url 'accounts:panchayats' %}"><span>{% trans "Panchayats" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'accounts:units' %}"><span>{% trans "Units" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'accounts:list' %}"><span>{% trans "Area Coordinators" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'accounts:directory' %}"><span>{% trans "Branch users" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'collection:submissions' %}"><span>{% trans "Money" %}</span><span class="pf-chevron">›</span></a>
+
+            <a class="pf-grouped-item" href="{% url 'reports:index' %}"><span>{% trans "Reports" %}</span><span class="pf-chevron">›</span></a>
+          {% elif user.role == 'panchayat' %}
+            <a class="pf-grouped-item" href="{% url 'accounts:units' %}"><span>{% trans "Units" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'accounts:list' %}"><span>{% trans "Unit Coordinators" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'collection:recipients' %}"><span>{% trans "Recipients" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'collection:submissions' %}"><span>{% trans "Money" %}</span><span class="pf-chevron">›</span></a>
+
+            <a class="pf-grouped-item" href="{% url 'reports:index' %}"><span>{% trans "Reports" %}</span><span class="pf-chevron">›</span></a>
+          {% else %}
+            <a class="pf-grouped-item" href="{% url 'collection:recipients' %}"><span>{% trans "Recipients" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'tickets:list' %}"><span>{% trans "My coupons" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'collection:submissions' %}"><span>{% trans "Money" %}</span><span class="pf-chevron">›</span></a>
+
+          {% endif %}
+        </div>
+
+        <div class="pf-grouped-list mb-3">
+          <div class="pf-grouped-item justify-content-between">
+            <span>{% trans "Appearance" %}</span>
+            <div class="btn-group btn-group-sm" role="group" aria-label="{% trans 'Appearance' %}" data-theme-group>
+              <button type="button" class="btn" data-theme-set="light">{% trans "Light" %}</button>
+              <button type="button" class="btn" data-theme-set="dark">{% trans "Dark" %}</button>
+              <button type="button" class="btn" data-theme-set="auto">{% trans "Auto" %}</button>
+            </div>
+          </div>
+          <div class="pf-grouped-item justify-content-between">
+            <span>{% trans "Language" %}</span>
+            {% include "components/language_switch.html" %}
+          </div>
+        </div>
+
+        <button class="btn btn-warning w-100 mb-2 d-none" type="button" data-pwa-install>{% trans "Install app" %}</button>
+        <form method="post" action="{% url 'accounts:logout' %}" class="m-0">{% csrf_token %}
+          <button class="btn btn-outline-danger w-100" type="submit">{% trans "Log out" %}</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

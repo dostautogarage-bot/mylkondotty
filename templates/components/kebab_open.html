@@ -1,0 +1,8 @@
+{% load i18n %}{% comment %}
+Opens a "three dots" actions menu. Put <li> items after it and close with components/kebab_close.html.
+Items: <li><a class="dropdown-item" ...>, <li><button class="dropdown-item" ...>, <li><hr class="dropdown-divider">.
+{% endcomment %}<div class="dropdown d-inline-block">
+  <button class="btn btn-outline-secondary btn-sm px-2" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="{% trans 'Actions' %}" title="{% trans 'Actions' %}">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 13a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m0-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/></svg>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end text-start">

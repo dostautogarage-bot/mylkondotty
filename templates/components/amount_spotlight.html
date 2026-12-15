@@ -1,0 +1,23 @@
+{% load i18n pf_tags %}{% comment %}
+Featured Total Collected spotlight card for dashboards.
+Context: amount, distributed (optional), allocated (optional).
+{% endcomment %}
+<div class="card border-0 shadow-sm mb-3 pf-amount-card">
+  <div class="card-body d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2 gap-sm-3 py-3 py-md-4 px-3 px-md-4">
+    <div>
+      <div class="pf-amount-kicker mb-1">
+        <span class="pf-amount-dot" aria-hidden="true"></span>
+        <span>{% trans "Total collected" %}</span>
+      </div>
+      <div class="pf-amount-value pf-num" data-amount-countup>{{ amount|inr }}</div>
+    </div>
+    {% if distributed is not None and allocated is not None %}
+    <div class="pf-amount-meta">
+      <div class="pf-amount-pill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/></svg>
+        <span class="pf-num"><strong>{{ distributed }}</strong> / {{ allocated }} {% trans "coupons" %}</span>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>

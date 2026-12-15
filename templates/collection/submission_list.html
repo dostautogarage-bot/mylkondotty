@@ -1,0 +1,76 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Money submissions" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% if user.role == 'unit' %}{% trans "My money submissions" %}{% else %}{% trans "Money submissions" %}{% endif %}</h1>
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <form method="get" class="d-flex gap-2 align-items-center">
+      {% if scope_all %}<input type="hidden" name="scope" value="all">{% endif %}
+      <select class="form-select form-select-sm w-auto" name="status" onchange="this.form.submit()">
+        <option value="">{% trans "All statuses" %}</option>
+        {% for value, label in statuses %}<option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </form>
+    {% if user.role == 'admin' %}
+      {% if scope_all %}<a class="btn btn-outline-secondary btn-sm" href="{% url 'collection:submissions' %}">{% trans "Only requests to me" %}</a>
+      {% else %}<a class="btn btn-outline-secondary btn-sm" href="{% url 'collection:submissions' %}?scope=all">{% trans "Show all Admins" %}</a>{% endif %}
+    {% endif %}
+    {% if user.role == 'unit' %}<a class="btn btn-success btn-sm" href="{% url 'collection:submission_new' %}">+ {% trans "Submit money" %}</a>{% endif %}
+  </div>
+</div>
+
+{% if money %}
+<div class="row g-3 mb-3">
+  {% trans "Total collected" as a %}{% include "components/stat_card.html" with label=a value=money.collected|inr tone="primary" %}
+  {% trans "Money submitted" as a %}{% include "components/stat_card.html" with label=a value=money.submitted|inr %}
+  {% trans "Pending money" as a %}{% include "components/stat_card.html" with label=a value=money.pending|inr tone="warning" %}
+  {% trans "Awaiting approval" as a %}{% include "components/stat_card.html" with label=a value=money.awaiting|inr tone="secondary" %}
+</div>
+{% endif %}
+
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-sm table-hover align-middle mb-0 table-stack">
+    <thead class="table-light"><tr>
+      <th>{% trans "Date" %}</th>
+      {% if user.role != 'unit' %}<th>{% trans "Unit Coordinator" %}</th><th>{% trans "Unit" %}</th><th>{% trans "Panchayat" %}</th><th>{% trans "Admin" %}</th>{% endif %}
+      <th class="text-end">{% trans "Amount" %}</th><th>{% trans "Note" %}</th><th>{% trans "Status" %}</th><th></th>
+    </tr></thead>
+    <tbody>
+    {% for s in submissions %}
+      <tr>
+        <td data-label="{% trans 'Date' %}">{{ s.created_at|date:"d-m-Y H:i" }}</td>
+        {% if user.role != 'unit' %}
+        <td data-label="{% trans 'Unit Coordinator' %}">{{ s.unit_coordinator.full_name }}</td>
+        <td data-label="{% trans 'Unit' %}">{{ s.unit_coordinator.unit_name }}</td>
+        <td data-label="{% trans 'Panchayat' %}">{{ s.unit_coordinator.panchayat }}</td>
+        <td data-label="{% trans 'Admin' %}">{{ s.admin.full_name }}</td>
+        {% endif %}
+        <td class="text-end" data-label="{% trans 'Amount' %}">{{ s.amount|inr }}</td>
+        <td data-label="{% trans 'Note' %}">{{ s.note|default:"—" }}</td>
+        <td data-label="{% trans 'Status' %}">
+          {% if s.status == 'approved' %}<span class="badge text-bg-success">{{ s.get_status_display }}</span>
+          {% elif s.status == 'rejected' %}<span class="badge text-bg-danger">{{ s.get_status_display }}</span>
+          {% else %}<span class="badge text-bg-warning">{{ s.get_status_display }}</span>{% endif %}
+          {% if s.decided_at %}<div class="small text-muted">{{ s.decided_at|date:"d-m-Y" }}</div>{% endif %}
+        </td>
+        <td class="text-end text-nowrap">
+          {% if can_decide and s.status == 'pending' and s.admin_id == user.pk %}
+          {% include "components/kebab_open.html" %}
+            <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                    data-confirm-action="{% url 'collection:submission_approve' s.pk %}" data-confirm-tone="success"
+                    data-confirm-title="{% trans 'Approve money submission' %}" data-confirm-submit="{% trans 'Approve' %}"
+                    data-confirm-message="{% blocktrans with a=s.amount n=s.unit_coordinator.full_name %}Confirm that you received ₹{{ a }} from {{ n }}?{% endblocktrans %}">{% trans "Approve" %}</button></li>
+            <li><button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                    data-confirm-action="{% url 'collection:submission_reject' s.pk %}" data-confirm-tone="danger"
+                    data-confirm-title="{% trans 'Reject money submission' %}" data-confirm-submit="{% trans 'Reject' %}"
+                    data-confirm-message="{% blocktrans with a=s.amount n=s.unit_coordinator.full_name %}Reject the request of ₹{{ a }} from {{ n }}?{% endblocktrans %}">{% trans "Reject" %}</button></li>
+          {% include "components/kebab_close.html" %}
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="9" class="text-center text-muted py-4">{% trans "No money submissions yet." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% include "components/pagination.html" with page_obj=submissions %}
+{% endblock %}

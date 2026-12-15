@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Users" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% trans "User directory" %}</h1>
+  {% if user.role == 'super_admin' %}
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-success btn-sm" href="{% url 'accounts:create' %}">+ {% trans "Admin" %}</a>
+    <a class="btn btn-success btn-sm" href="{% url 'accounts:create' %}?role=panchayat">+ {% trans "Area Coordinator" %}</a>
+    <a class="btn btn-success btn-sm" href="{% url 'accounts:create' %}?role=unit">+ {% trans "Unit Coordinator" %}</a>
+  </div>
+  {% endif %}
+</div>
+<form class="row g-2 mb-3" method="get">
+  {% if role_filter %}<input type="hidden" name="role" value="{{ role_filter }}">{% endif %}
+  <div class="col-12 col-md-6"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search name, username, unit or panchayat' %}"></div>
+  <div class="col-auto"><button class="btn btn-outline-success">{% trans "Search" %}</button></div>
+  {% if q %}<div class="col-auto"><a class="btn btn-outline-secondary" href="?{% if role_filter %}role={{ role_filter }}{% endif %}">{% trans "Clear" %}</a></div>{% endif %}
+</form>
+<div class="btn-group mb-3 flex-wrap" role="group">
+  <a class="btn btn-sm btn-outline-success {% if not role_filter %}active{% endif %}" href="?">{% trans "All" %}</a>
+  {% for value, label in roles.choices %}{% if value != 'super_admin' %}
+    <a class="btn btn-sm btn-outline-success {% if role_filter == value %}active{% endif %}" href="?role={{ value }}">{{ label }}</a>
+  {% endif %}{% endfor %}
+</div>
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0 table-stack">
+    <thead class="table-light"><tr><th>{% trans "Name" %}</th><th>{% trans "Designation" %}</th><th>{% trans "Phone number" %}</th><th>{% trans "Username" %}</th><th>{% trans "Role" %}</th><th>{% trans "Panchayat" %}</th><th>{% trans "Unit name" %}</th><th>{% trans "Created by" %}</th>{% if user.role == 'super_admin' or user.role == 'admin' %}<th></th>{% endif %}</tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td data-label="{% trans 'Name' %}">
+          <div class="d-flex align-items-center gap-2">
+            {% include "components/user_avatar.html" with u=u size="sm" %}
+            <span class="fw-semibold">{{ u.full_name }}</span>
+          </div>
+        </td>
+        <td data-label="{% trans 'Designation' %}">{{ u.designation|default:"—" }}</td>
+        <td data-label="{% trans 'Phone number' %}" class="text-nowrap">{% include "components/phone_contact.html" with u=u %}</td>
+        <td data-label="{% trans 'Username' %}">{{ u.username }}</td>
+        <td data-label="{% trans 'Role' %}">{{ u.get_role_display }}</td><td data-label="{% trans 'Panchayat' %}">{{ u.panchayat|default:"—" }}</td>
+        <td data-label="{% trans 'Unit name' %}">{{ u.unit_name|default:"—" }}</td><td data-label="{% trans 'Created by' %}">{{ u.parent|default:"—" }}</td>
+        {% if user.role == 'super_admin' or user.role == 'admin' %}<td class="text-end text-nowrap">{% include "components/account_actions.html" with u=u %}</td>{% endif %}
+      </tr>
+    {% empty %}<tr><td colspan="9" class="text-center text-muted py-4">{% trans "No users." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% include "components/pagination.html" with page_obj=users %}
+{% if user.role == 'super_admin' or user.role == 'admin' %}{% include "components/reallocate_modal.html" %}{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Edit recipient" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-9 col-lg-7">
+  <h1 class="h4 mb-3">{% blocktrans with n=recipient.name %}Edit recipient · {{ n }}{% endblocktrans %}</h1>
+  <form method="post" novalidate data-once>{% csrf_token %}
+    {% include "components/form_errors.html" %}
+    <div class="card shadow-sm mb-3"><div class="card-body">
+      {% include "components/field.html" with field=form.name %}
+      <div class="row">
+        <div class="col-12 col-sm-6">{% include "components/field.html" with field=form.phone %}</div>
+        <div class="col-12 col-sm-6">{% include "components/field.html" with field=form.whatsapp %}</div>
+      </div>
+      {% include "components/field.html" with field=form.address %}
+    </div></div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-success btn-lg flex-grow-1 flex-md-grow-0" type="submit">{% trans "Save changes" %}</button>
+      <a class="btn btn-outline-secondary btn-lg" href="{% url 'collection:recipient_detail' recipient.pk %}">{% trans "Cancel" %}</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

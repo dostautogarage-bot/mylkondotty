@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">{% trans "Notifications" %}</h1>
+  {% if unread_notification_count %}
+  <form method="post" action="{% url 'notifications:mark_all_read' %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm">{% trans "Mark all as read" %}</button></form>
+  {% endif %}
+</div>
+<div class="list-group shadow-sm">
+  {% for n in notifications %}
+  <div class="list-group-item {% if not n.is_read %}list-group-item-warning{% endif %}">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+      <div class="d-flex align-items-start gap-2">
+        {% if not n.is_read %}<span class="pf-unread-dot mt-2 flex-shrink-0" aria-hidden="true"></span>{% endif %}
+        <div>
+          <div class="fw-semibold">{% blocktrans with s=n.sender.full_name c=n.count %}{{ s }} assigned {{ c }} coupons to you.{% endblocktrans %}</div>
+          {% if n.books %}<div>{% trans "Coupon books" %}: <span class="ticket-serial fw-bold">{{ n.books }}</span></div>{% endif %}
+          <div>{% trans "Coupon numbers" %}: <span class="ticket-serial fw-bold">{{ n.range_display }}</span></div>
+          <div class="small text-muted">{% trans "Assignment date" %}: {{ n.created_at|date:"d-m-Y H:i" }} · {% if n.is_read %}{% trans "Read" %}{% else %}{% trans "Unread" %}{% endif %}</div>
+        </div>
+      </div>
+      {% if not n.is_read %}<form method="post" action="{% url 'notifications:mark_read' n.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-dark">{% trans "Mark as read" %}</button></form>{% endif %}
+    </div>
+  </div>
+  {% empty %}<div class="list-group-item text-center text-muted py-4">{% trans "No notifications." %}</div>{% endfor %}
+</div>
+{% include "components/pagination.html" with page_obj=notifications %}
+{% endblock %}

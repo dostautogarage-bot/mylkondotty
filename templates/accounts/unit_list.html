@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Units" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% trans "Units" %}</h1>
+  <a class="btn btn-success" href="{% url 'accounts:unit_create' %}">+ {% trans "New unit" %}</a>
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-12 col-md-5"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search unit or panchayat' %}"></div>
+  {% if panchayats|length > 1 %}
+  <div class="col-12 col-md-4">
+    <select class="form-select" name="panchayat" onchange="this.form.submit()">
+      <option value="">{% trans "All panchayats" %}</option>
+      {% for p in panchayats %}<option value="{{ p.pk }}"{% if panchayat_filter == p.pk|stringformat:"s" %} selected{% endif %}>{{ p.name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <div class="col-auto"><button class="btn btn-outline-success">{% trans "Filter" %}</button></div>
+</form>
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0 table-stack">
+    <thead class="table-light"><tr><th>{% trans "Unit" %}</th><th>{% trans "Panchayat" %}</th><th>{% trans "Coordinators" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for u in units %}
+      <tr>
+        <td data-label="{% trans 'Unit' %}">{{ u.name }}</td>
+        <td data-label="{% trans 'Panchayat' %}">{{ u.panchayat.name }}</td>
+        <td data-label="{% trans 'Coordinators' %}">{{ u.coordinator_count }}</td>
+        <td class="text-end text-nowrap">
+          {% include "components/kebab_open.html" %}
+          <li><a class="dropdown-item" href="{% url 'accounts:unit_edit' u.pk %}">{% trans "Rename" %}</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                  data-confirm-action="{% url 'accounts:unit_delete' u.pk %}" data-confirm-title="{% trans 'Delete unit' %}"
+                  data-confirm-message="{% blocktrans with n=u.name %}Delete the unit {{ n }}? This is refused while a Unit Coordinator is assigned to it.{% endblocktrans %}">{% trans "Delete" %}</button></li>
+          {% include "components/kebab_close.html" %}
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="4" class="text-center text-muted py-4">{% trans "No units yet." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% include "components/pagination.html" with page_obj=units %}
+{% endblock %}

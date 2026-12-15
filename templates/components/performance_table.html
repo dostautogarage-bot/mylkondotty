@@ -1,0 +1,49 @@
+{% load i18n pf_tags %}
+{% comment %}Performance table. Context: rows (list or Page), title, name_label, show_unassigned, page_param, anchor{% endcomment %}
+<div class="card shadow-sm mb-4"{% if anchor %} id="{{ anchor }}"{% endif %}>
+  <div class="card-header bg-white fw-semibold d-flex justify-content-between">
+    <span>{{ title }}</span>
+    {% if rows.paginator %}<span class="small fw-normal text-muted">{{ rows.paginator.count }}</span>{% endif %}
+  </div>
+  <div class="table-responsive">
+    <table class="table table-sm table-hover align-middle mb-0 table-stack">
+      <thead class="table-light">
+        <tr>
+          <th>{{ name_label }}</th>
+          {% if show_sub %}<th>{{ sub_label }}</th>{% endif %}
+          <th class="text-end">{% trans "Allocated" %}</th>
+          <th class="text-end">{% trans "Distributed" %}</th>
+          <th class="text-end">{% trans "Remaining" %}</th>
+          {% if show_unassigned %}<th class="text-end">{% trans "Not yet allocated down" %}</th>{% endif %}
+          <th class="text-end">{% trans "Collected" %}</th>
+          <th class="text-end">{% trans "Submitted" %}</th>
+          <th class="text-end">{% trans "Pending money" %}</th>
+          <th style="min-width:110px">{% trans "Progress" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td data-label="{{ name_label }}">
+            {% if highlight_user and r.obj.pk == highlight_user.pk %}<strong>{{ r.obj }}</strong> <span class="badge text-bg-success">{% trans "You" %}</span>{% else %}{{ r.obj }}{% endif %}
+          </td>
+          {% if show_sub %}<td data-label="{{ sub_label }}">{% if sub_attr == 'panchayat' %}{{ r.obj.panchayat|default:'—' }}{% elif sub_attr == 'unit_name' %}{{ r.obj.unit_name|default:'—' }}{% elif sub_attr == 'admin' %}{{ r.obj.admin }}{% endif %}</td>{% endif %}
+          <td class="text-end" data-label="{% trans 'Allocated' %}">{{ r.allocated }}</td>
+          <td class="text-end" data-label="{% trans 'Distributed' %}">{{ r.distributed }}</td>
+          <td class="text-end" data-label="{% trans 'Remaining' %}">{{ r.remaining }}</td>
+          {% if show_unassigned %}<td class="text-end" data-label="{% trans 'Not yet allocated down' %}">{{ r.unassigned }}</td>{% endif %}
+          <td class="text-end" data-label="{% trans 'Collected' %}">{{ r.amount|inr }}</td>
+          <td class="text-end" data-label="{% trans 'Submitted' %}">{{ r.submitted|inr }}</td>
+          <td class="text-end" data-label="{% trans 'Pending money' %}">{{ r.pending_money|inr }}</td>
+          <td data-label="{% trans 'Progress' %}">{% include "components/progress.html" with percent=r.percent %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="11" class="text-center text-muted py-3">{% trans "No data yet." %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if rows.paginator and rows.paginator.num_pages > 1 %}
+  <div class="card-footer bg-transparent pb-3">{% include "components/pagination.html" with page_obj=rows page_param=page_param anchor=anchor %}</div>
+  {% endif %}
+</div>

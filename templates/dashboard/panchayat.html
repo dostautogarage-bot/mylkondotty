@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block content %}
+{% include "components/hero.html" %}
+
+<h1 class="h4 mb-1">{% trans "Panchayat Dashboard" %}</h1>
+<p class="text-muted">{{ panchayat }}{% if my_books %} · {% trans "Your coupon books" %}: <span class="ticket-serial">{{ my_books }}</span>{% endif %}</p>
+{% include "components/amount_spotlight.html" with amount=amount distributed=distributed allocated=allocated %}
+<div class="row g-3 mb-3">
+  {% trans "Coupons assigned (panchayat)" as a %}{% include "components/stat_card.html" with label=a value=allocated tone="primary" %}
+  {% trans "Distributed" as a %}{% include "components/stat_card.html" with label=a value=distributed %}
+  {% trans "Remaining" as a %}{% include "components/stat_card.html" with label=a value=remaining tone="secondary" %}
+  {% trans "Money submitted" as a %}{% include "components/stat_card.html" with label=a value=submitted|inr tone="success" %}
+  {% trans "Pending money" as a %}{% include "components/stat_card.html" with label=a value=pending_money|inr tone="warning" %}
+  {% trans "Awaiting approval" as a %}{% include "components/stat_card.html" with label=a value=awaiting|inr tone="secondary" %}
+</div>
+<div class="mb-3"><a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a></div>
+{% trans "Distribution progress" as gt %}{% include "components/goal_ring.html" with percent=percent distributed=distributed allocated=allocated title=gt %}
+
+{% include "components/alerts.html" with alerts=alerts %}
+{% trans "Unit Coordinator-wise performance" as t %}{% trans "Unit Coordinator" as n %}{% trans "Unit" as s %}
+{% include "components/performance_table.html" with rows=unit_rows page_param="unit_page" anchor="t-unit" title=t name_label=n show_sub=True sub_label=s sub_attr="unit_name" %}
+{% trans "Area Coordinators in this panchayat" as t %}{% trans "Area Coordinator" as n %}
+{% include "components/performance_table.html" with rows=pc_rows page_param="pc_page" anchor="t-pc" title=t name_label=n show_unassigned=True highlight_user=user %}
+
+<h2 class="h5">{% trans "Recent recipient entries" %}</h2>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-sm mb-0 table-stack">
+  <thead class="table-light"><tr><th>{% trans "Coupon" %}</th><th>{% trans "Recipient" %}</th><th>{% trans "Phone number" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Unit" %}</th></tr></thead>
+  <tbody>{% for c in recent_recipients %}<tr>
+    <td data-label="{% trans 'Coupon' %}" class="ticket-serial">{{ c.ticket_id|ticket }}</td><td data-label="{% trans 'Recipient' %}">{{ c.recipient.name }}</td>
+    <td data-label="{% trans 'Phone number' %}">{{ c.recipient.phone }}</td><td data-label="{% trans 'Amount' %}">{{ c.amount|inr }}</td><td data-label="{% trans 'Unit' %}">{{ c.unit_coordinator.unit_name }}</td></tr>
+  {% empty %}<tr><td colspan="5" class="text-center text-muted py-3">{% trans "No entries yet." %}</td></tr>{% endfor %}</tbody>
+</table></div></div>
+<div class="mt-2 d-flex gap-2"><a class="btn btn-outline-success btn-sm" href="{% url 'collection:recipients' %}">{% trans "All recipients" %}</a><a class="btn btn-outline-success btn-sm" href="{% url 'collection:list' %}">{% trans "All collections" %}</a></div>
+{% endblock %}

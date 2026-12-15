@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Coupons" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h4 mb-0">{% trans "Coupons" %}</h1>
+    {% if own_books %}<div class="text-muted">{% trans "Your coupon books" %}: <span class="ticket-serial">{{ own_books }}</span></div>{% endif %}
+    {% if book %}<div class="text-muted">{% trans "Book" %} {{ book }} · <a href="?{% if status %}status={{ status }}{% endif %}">{% trans "Show all books" %}</a></div>{% endif %}
+  </div>
+  <div class="btn-group btn-group-sm">
+    <a class="btn btn-outline-success {% if not status %}active{% endif %}" href="?{% if book %}book={{ book }}{% endif %}">{% trans "All" %}</a>
+    <a class="btn btn-outline-success {% if status == 'distributed' %}active{% endif %}" href="?status=distributed{% if book %}&book={{ book }}{% endif %}">{% trans "Issued" %}</a>
+    <a class="btn btn-outline-success {% if status == 'available' %}active{% endif %}" href="?status=available{% if book %}&book={{ book }}{% endif %}">{% trans "Available" %}</a>
+  </div>
+</div>
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-sm table-hover align-middle mb-0 table-stack">
+    <thead class="table-light"><tr>
+      <th>{% trans "Coupon" %}</th><th>{% trans "Book" %}</th><th>{% trans "Status" %}</th><th>{% trans "Unit Coordinator" %}</th><th>{% trans "Recipient" %}</th><th>{% trans "Amount" %}</th><th></th>
+    </tr></thead>
+    <tbody>
+    {% for t in tickets %}
+      <tr>
+        <td data-label="{% trans 'Coupon' %}" class="ticket-serial fw-semibold">{{ t.number|ticket }}</td>
+        <td data-label="{% trans 'Book' %}">{{ t.book }}</td>
+        <td data-label="{% trans 'Status' %}">{% if t.status == 'distributed' %}<span class="badge text-bg-success">{% trans "Issued" %}</span>{% else %}<span class="badge text-bg-secondary">{% trans "Available" %}</span>{% endif %}</td>
+        <td data-label="{% trans 'Unit Coordinator' %}">{{ t.unit_coordinator|default:"—" }}</td>
+        <td data-label="{% trans 'Recipient' %}">{% if t.collection %}{{ t.collection.recipient.name }}{% else %}—{% endif %}</td>
+        <td data-label="{% trans 'Amount' %}">{% if t.collection %}{{ t.collection.amount|inr }}{% else %}—{% endif %}</td>
+        <td class="text-end">{% if t.collection %}{% include "components/kebab_open.html" %}<li><a class="dropdown-item" href="{% url 'collection:detail' t.collection.pk %}">{% trans "View" %}</a></li>{% include "components/kebab_close.html" %}{% endif %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="text-center text-muted py-4">{% trans "No coupons." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% include "components/pagination.html" with page_obj=tickets %}
+{% endblock %}

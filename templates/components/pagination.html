@@ -1,0 +1,28 @@
+{% load i18n pf_tags %}{% comment %}
+Pager. Context: page_obj; optional page_param (default "page") and anchor (element id to return to).
+{% endcomment %}
+{% if page_obj.paginator.num_pages > 1 %}
+{% with p=page_param|default:"page" %}
+<nav aria-label="{% trans 'Pagination' %}" class="mt-3">
+  <ul class="pagination pagination-sm flex-wrap justify-content-center mb-1">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?{% page_url p page_obj.previous_page_number %}{% if anchor %}#{{ anchor }}{% endif %}" aria-label="{% trans 'Previous' %}">‹</a></li>
+    {% endif %}
+    {% page_window page_obj as window %}
+    {% for n in window %}
+      {% if n == page_obj.paginator.ELLIPSIS %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% elif n == page_obj.number %}
+        <li class="page-item active" aria-current="page"><span class="page-link">{{ n }}</span></li>
+      {% else %}
+        <li class="page-item"><a class="page-link" href="?{% page_url p n %}{% if anchor %}#{{ anchor }}{% endif %}">{{ n }}</a></li>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?{% page_url p page_obj.next_page_number %}{% if anchor %}#{{ anchor }}{% endif %}" aria-label="{% trans 'Next' %}">›</a></li>
+    {% endif %}
+  </ul>
+  <div class="text-center small text-muted">{% blocktrans with a=page_obj.start_index b=page_obj.end_index total=page_obj.paginator.count %}Showing {{ a }}–{{ b }} of {{ total }}{% endblocktrans %}</div>
+</nav>
+{% endwith %}
+{% endif %}

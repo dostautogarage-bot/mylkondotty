@@ -1,0 +1,33 @@
+{% load i18n pf_tags %}{% comment %}
+Top performers bar chart. Context: rows (from dashboard.services.top_rows), title, sub_attr ('panchayat' or 'unit_name').
+{% endcomment %}
+<div class="card shadow-sm h-100 pf-podium-card">
+  <div class="card-header bg-white fw-semibold d-flex align-items-center justify-content-between">
+    <span>{{ title }}</span>
+    <span class="pf-header-chip">{% trans "Top 5" %}</span>
+  </div>
+  <div class="card-body">
+    {% for r in rows %}
+    <div class="pf-leader-row {% if forloop.last %}mb-0{% else %}mb-3{% endif %}">
+      <div class="d-flex justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <span class="pf-rank-badge pf-rank-{{ r.rank }}">{{ r.rank }}</span>
+          <div class="min-w-0">
+            <div class="fw-semibold text-truncate">{{ r.obj.full_name }}</div>
+            <div class="text-muted small text-truncate">{% if sub_attr == 'unit_name' %}{{ r.obj.unit_name|default:'—' }}{% else %}{{ r.obj.panchayat|default:'—' }}{% endif %}</div>
+          </div>
+        </div>
+        <div class="text-end text-nowrap small">
+          <div class="fw-bold pf-num">{{ r.distributed }} <span class="fw-normal text-muted">{% trans "coupons" %}</span></div>
+          <div class="text-muted pf-num">{{ r.amount|inr }}</div>
+        </div>
+      </div>
+      <div class="progress mt-2" role="progressbar" aria-valuenow="{{ r.bar|percent }}" aria-valuemin="0" aria-valuemax="100" style="height: .55rem">
+        <div class="progress-bar bg-success" style="width: {{ r.bar|percent }}%"></div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="text-center text-muted py-4">{% trans "No collections yet." %}</div>
+    {% endfor %}
+  </div>
+</div>

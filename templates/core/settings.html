@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Coupon price" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-8 col-lg-5">
+  <h1 class="h4 mb-3">{% trans "Coupon price" %}</h1>
+  <div class="card shadow-sm"><div class="card-body">
+    <p class="text-muted small">{% trans "One fixed price applies to every coupon. A change affects only entries recorded afterwards; existing collections keep the amount they were saved with." %}</p>
+    <p>{% trans "Current price" %}: <strong>{% if site.ticket_price %}{{ site.ticket_price|inr }}{% else %}{% trans "Not set" %}{% endif %}</strong></p>
+    <form method="post" novalidate data-once>{% csrf_token %}
+      {% include "components/form_errors.html" %}
+      {% for field in form %}{% include "components/field.html" with field=field %}{% endfor %}
+      <button class="btn btn-success" type="submit">{% trans "Save" %}</button>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

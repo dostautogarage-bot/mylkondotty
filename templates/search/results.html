@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Search" %}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">{% trans "Search" %}</h1>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-12 col-md-8 col-lg-6"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Coupon number, name, phone, or WhatsApp' %}" autofocus></div>
+  <div class="col-auto"><button class="btn btn-success" type="submit">{% trans "Search" %}</button></div>
+</form>
+
+{% if ticket %}
+<div class="card shadow-sm mb-4 border-success"><div class="card-header bg-success text-white">{% trans "Coupon" %} <span class="ticket-serial fw-bold">{{ ticket.number|ticket }}</span></div>
+  <div class="card-body"><dl class="row mb-0">
+    <dt class="col-sm-4">{% trans "Allocation status" %}</dt>
+    <dd class="col-sm-8">{% if ticket.unit_coordinator %}{% trans "Allocated to Unit Coordinator" %}{% elif ticket.panchayat_coordinator %}{% trans "Allocated to Area Coordinator" %}{% elif ticket.admin %}{% trans "Allocated to Admin" %}{% else %}{% trans "Not allocated" %}{% endif %}</dd>
+    <dt class="col-sm-4">{% trans "Admin" %}</dt><dd class="col-sm-8">{{ ticket.admin|default:"—" }}</dd>
+    <dt class="col-sm-4">{% trans "Panchayat" %}</dt><dd class="col-sm-8">{{ ticket.panchayat|default:"—" }}</dd>
+    <dt class="col-sm-4">{% trans "Area Coordinator" %}</dt><dd class="col-sm-8">{{ ticket.panchayat_coordinator|default:"—" }}</dd>
+    <dt class="col-sm-4">{% trans "Unit Coordinator" %}</dt><dd class="col-sm-8">{% if ticket.unit_coordinator %}{{ ticket.unit_coordinator }} ({{ ticket.unit_coordinator.unit_name }}){% else %}—{% endif %}</dd>
+    <dt class="col-sm-4">{% trans "Distribution status" %}</dt>
+    <dd class="col-sm-8">{% if ticket.status == 'distributed' %}<span class="badge text-bg-success">{% trans "Distributed" %}</span>{% else %}<span class="badge text-bg-secondary">{% trans "Not distributed" %}</span>{% endif %}</dd>
+    {% if ticket.collection %}
+      {% with c=ticket.collection %}
+      <dt class="col-sm-4">{% trans "Recipient name" %}</dt><dd class="col-sm-8">{{ c.recipient.name }}</dd>
+      <dt class="col-sm-4">{% trans "Phone number" %}</dt><dd class="col-sm-8">{{ c.recipient.phone }}</dd>
+      <dt class="col-sm-4">{% trans "WhatsApp number" %}</dt><dd class="col-sm-8">{{ c.recipient.whatsapp }}</dd>
+      <dt class="col-sm-4">{% trans "Full address" %}</dt><dd class="col-sm-8">{{ c.recipient.address|linebreaksbr }}</dd>
+      <dt class="col-sm-4">{% trans "Amount collected" %}</dt><dd class="col-sm-8">{{ c.amount|inr }}</dd>
+      <dt class="col-sm-4">{% trans "Collection date" %}</dt><dd class="col-sm-8">{{ c.collected_on|date:"d-m-Y" }}</dd>
+      {% endwith %}
+    {% endif %}
+  </dl></div></div>
+{% elif ticket_not_found %}
+<div class="alert alert-warning">{% trans "No coupon with this number was found in your permitted scope." %}</div>
+{% endif %}
+
+{% if searched %}
+  <h2 class="h5">{% trans "Matching records" %}</h2>
+  {% include "components/collection_table.html" with collections=results %}
+  {% include "components/pagination.html" with page_obj=results %}
+{% endif %}
+{% endblock %}

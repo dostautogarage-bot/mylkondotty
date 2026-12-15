@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block content %}
+{% include "components/hero.html" %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% trans "Super Admin Dashboard" %}</h1>
+  <a class="btn btn-success" href="{% url 'collection:create' %}">+ {% trans "New entry" %}</a>
+</div>
+{% include "components/amount_spotlight.html" with amount=amount distributed=distributed allocated=total %}
+<div class="row g-3 mb-3">
+  {% trans "Total coupons" as a %}{% include "components/stat_card.html" with label=a value=total %}
+  {% trans "Allocated to Admins" as a %}{% include "components/stat_card.html" with label=a value=allocated_to_admins tone="primary" %}
+  {% trans "Unallocated" as a %}{% include "components/stat_card.html" with label=a value=unallocated tone="warning" %}
+  {% trans "Distributed" as a %}{% include "components/stat_card.html" with label=a value=distributed %}
+  {% trans "Undistributed" as a %}{% include "components/stat_card.html" with label=a value=undistributed tone="secondary" %}
+  {% trans "Money submitted" as a %}{% include "components/stat_card.html" with label=a value=submitted|inr tone="success" %}
+  {% trans "Pending money" as a %}{% include "components/stat_card.html" with label=a value=pending_money|inr tone="warning" %}
+  {% trans "Awaiting approval" as a %}{% include "components/stat_card.html" with label=a value=awaiting|inr tone="secondary" %}
+</div>
+<div class="mb-3"><a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a></div>
+{% trans "Overall distribution" as gt %}{% include "components/goal_ring.html" with percent=percent distributed=distributed allocated=total title=gt %}
+
+<form class="row g-2 mb-4" action="{% url 'search:search' %}" method="get">
+  <div class="col-12 col-md-8"><input class="form-control" type="search" name="q" placeholder="{% trans 'Global coupon search: coupon number, name, phone, WhatsApp, house number' %}"></div>
+  <div class="col-auto"><button class="btn btn-success">{% trans "Search" %}</button></div>
+</form>
+
+<div class="row g-3 mb-4">
+  <div class="col-12 col-lg-6">{% trans "Top 5 Area Coordinators" as t %}{% include "components/top_performers.html" with rows=top_pc title=t sub_attr="panchayat" %}</div>
+  <div class="col-12 col-lg-6">{% trans "Top 5 Unit Coordinators" as t %}{% include "components/top_performers.html" with rows=top_units title=t sub_attr="unit_name" %}</div>
+</div>
+
+{% include "components/alerts.html" with alerts=alerts %}
+{% trans "Admin-wise performance" as t %}{% trans "Admin" as n %}
+{% include "components/performance_table.html" with rows=admin_rows page_param="admin_page" anchor="t-admin" title=t name_label=n show_unassigned=True %}
+{% trans "Panchayat-wise performance" as t %}{% trans "Panchayat" as n %}
+{% include "components/performance_table.html" with rows=panchayat_rows page_param="panchayat_page" anchor="t-panchayat" title=t name_label=n %}
+{% trans "Area Coordinator-wise performance" as t %}{% trans "Area Coordinator" as n %}{% trans "Panchayat" as s %}
+{% include "components/performance_table.html" with rows=pc_rows page_param="pc_page" anchor="t-pc" title=t name_label=n show_sub=True sub_label=s sub_attr="panchayat" show_unassigned=True %}
+{% trans "Unit Coordinator-wise performance" as t %}{% trans "Unit Coordinator" as n %}{% trans "Unit" as s %}
+{% include "components/performance_table.html" with rows=unit_rows page_param="unit_page" anchor="t-unit" title=t name_label=n show_sub=True sub_label=s sub_attr="unit_name" %}
+{% endblock %}

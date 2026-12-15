@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Create account" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-8 col-lg-6">
+  <h1 class="h4 mb-3">{% blocktrans with r=child_role_label %}Create {{ r }}{% endblocktrans %}</h1>
+  <div class="card shadow-sm"><div class="card-body">
+    <form method="post" novalidate data-once data-draft>{% csrf_token %}
+      {% include "components/form_errors.html" %}
+      {% for field in form %}{% include "components/field.html" with field=field %}{% endfor %}
+      {% if child_role == 'panchayat' %}<p class="small text-muted">{% trans "Pick an existing panchayat, or type a new name to create one. Duplicate names are rejected." %}</p>{% endif %}
+      {% if child_role == 'unit' %}<p class="small text-muted">{% trans "Pick an existing unit, or type a new name to create one. Duplicate names are rejected." %}</p>{% endif %}
+      <div class="d-flex gap-2">
+        <button class="btn btn-success" type="submit">{% trans "Create" %}</button>
+        <a class="btn btn-outline-secondary" href="{% url 'accounts:list' %}">{% trans "Cancel" %}</a>
+      </div>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

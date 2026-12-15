@@ -1,0 +1,4 @@
+{% load i18n pf_tags %}
+<div class="progress" role="progressbar" aria-valuenow="{{ percent|percent }}" aria-valuemin="0" aria-valuemax="100" style="height: 1.25rem">
+  <div class="progress-bar bg-success" style="width: {{ percent|percent }}%">{{ percent|percent }}%</div>
+</div>

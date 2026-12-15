@@ -1,0 +1,60 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Saved" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-9 col-lg-7">
+  <canvas class="pf-confetti" data-confetti aria-hidden="true"></canvas>
+
+  <div class="pf-celebrate-banner text-center mb-4">
+    <div class="pf-check-badge mx-auto mb-3" aria-hidden="true">
+      <svg viewBox="0 0 52 52" fill="none">
+        <circle class="pf-check-circle" cx="26" cy="26" r="24" stroke="currentColor" stroke-width="3"/>
+        <path class="pf-check-mark" d="M15 27l7.2 7.2L37 19.5" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 class="h4 fw-bold mb-1">{% trans "Saved successfully" %}</h1>
+    <p class="text-muted mb-0">{% trans "Recipient" %}: <strong class="text-body">{{ recipient.name }}</strong></p>
+  </div>
+
+  <div class="d-flex flex-column gap-3 mb-3">
+    {% for c in collections %}
+    <div class="pf-ticket-pass">
+      <div class="pf-ticket-pass-top">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <div class="pf-ticket-eyebrow">{% trans "Operational Fund" %}</div>
+            <div class="ticket-serial fs-2 fw-bold lh-sm mt-1">{{ c.ticket_id|ticket }}</div>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-3">
+          <div>
+            <div class="small text-muted">{% trans "Amount collected" %}</div>
+            <div class="fs-5 fw-bold pf-num">{{ c.amount|inr }}</div>
+          </div>
+          <div class="text-end">
+            <div class="small text-muted">{% trans "Collection date" %}</div>
+            <div class="fw-semibold">{{ c.collected_on|date:"d-m-Y" }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="pf-ticket-tear" aria-hidden="true"></div>
+      <div class="pf-ticket-pass-bottom">
+        <div class="d-flex flex-column flex-sm-row gap-2">
+          <a class="btn btn-success flex-grow-1" href="{{ c.whatsapp_url }}" target="_blank" rel="noopener noreferrer">{% trans "Share Receipt on WhatsApp" %}</a>
+          <a class="btn btn-outline-success" href="{{ c.whatsapp_url_other }}" target="_blank" rel="noopener noreferrer">
+            {% if other_language == 'ml' %}മലയാളം{% else %}English{% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <p class="small text-muted text-center">{% trans "WhatsApp opens with the receipt message filled in. Review it and press Send." %}</p>
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <a class="btn btn-primary" href="{% url 'collection:create' %}">+ {% trans "New entry" %}</a>
+    {% if user.role == 'unit' %}<a class="btn btn-outline-secondary" href="{% url 'collection:add_ticket' recipient.pk %}">{% trans "Add more coupons for this recipient" %}</a>{% endif %}
+    <a class="btn btn-outline-secondary" href="{% url 'dashboard:home' %}">{% trans "Dashboard" %}</a>
+  </div>
+  <div class="text-center text-muted mt-3">{% trans "Coupons remaining" %}: <strong class="pf-num">{{ remaining }}</strong></div>
+</div></div>
+{% endblock %}

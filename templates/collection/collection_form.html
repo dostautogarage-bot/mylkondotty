@@ -1,0 +1,86 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% if mode == 'edit' %}{% trans "Edit record" %}{% else %}{% trans "New entry" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-9 col-lg-7">
+  <h1 class="h4 mb-3">
+    {% if mode == 'edit' %}{% blocktrans with t=collection.ticket_id|ticket %}Edit record · Coupon {{ t }}{% endblocktrans %}
+    {% elif mode == 'add' %}{% blocktrans with n=recipient.name %}Add coupons for {{ n }}{% endblocktrans %}
+    {% else %}{% trans "New recipient & collection" %}{% endif %}
+  </h1>
+
+  {% if mode != 'edit' %}
+  <div class="alert alert-info py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    {% if remaining is not None %}<span>{% trans "Coupons remaining" %}: <strong class="pf-num">{{ remaining }}</strong></span>{% endif %}
+    <span class="small">{% trans "Pick the coupon numbers, or leave them empty to use the next available coupons." %}</span>
+  </div>
+  {% endif %}
+
+  <form method="post" novalidate data-once data-draft {% if price %}data-unit-price="{{ price }}"{% endif %}>{% csrf_token %}
+    {% include "components/form_errors.html" %}
+    {% if form.unit_coordinator %}
+    <div class="card shadow-sm mb-3"><div class="card-header bg-white fw-semibold">{% trans "Unit Coordinator" %}</div><div class="card-body">
+      {% include "components/field.html" with field=form.unit_coordinator %}
+    </div></div>
+    {% endif %}
+    {% if mode == 'create' or mode == 'edit' %}
+    <div class="card shadow-sm mb-3"><div class="card-header bg-white fw-semibold">{% trans "Recipient" %}</div><div class="card-body">
+      {% include "components/field.html" with field=form.name %}
+      <div class="row">
+        <div class="col-12 col-sm-6">{% include "components/field.html" with field=form.phone %}</div>
+        <div class="col-12 col-sm-6">
+          {% include "components/field.html" with field=form.whatsapp %}
+          <div class="mt-n2 mb-3">
+            <button type="button" class="btn btn-outline-success btn-sm rounded-pill py-1 px-3" data-copy-phone>{% trans "Same as phone" %}</button>
+          </div>
+        </div>
+      </div>
+      {% include "components/field.html" with field=form.address %}
+    </div></div>
+    {% endif %}
+    <div class="card shadow-sm mb-3"><div class="card-header bg-white fw-semibold">{% trans "Collection" %}</div><div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">{% trans "Amount per coupon" %}</label>
+        <div class="form-control bg-light fw-bold pf-num">{% if price %}{{ price|inr }}{% else %}<span class="text-danger">{% trans "Not set" %}</span>{% endif %}</div>
+      </div>
+      {% if form.quantity %}
+        {% include "components/field.html" with field=form.quantity %}
+        {% include "components/field.html" with field=form.coupon_numbers %}
+        {% if coupon_groups %}
+        <div class="mb-3">
+          <div class="small text-muted mb-1">{% trans "Available coupons in your books — tap to select" %}</div>
+          <div class="accordion" id="couponPicker">
+            {% for book, numbers in coupon_groups %}
+            <div class="accordion-item">
+              <h2 class="accordion-header"><button class="accordion-button {% if not forloop.first %}collapsed{% endif %} py-2" type="button" data-bs-toggle="collapse" data-bs-target="#cp{{ book }}">
+                {% trans "Book" %} {{ book }} <span class="badge text-bg-light border ms-2">{{ numbers|length }}</span></button></h2>
+              <div id="cp{{ book }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"><div class="accordion-body d-flex flex-wrap gap-1 py-2">
+                {% for n in numbers %}<button type="button" class="btn btn-outline-success btn-sm ticket-serial" data-coupon-chip="{{ n }}">{{ n|ticket }}</button>{% endfor %}
+              </div></div>
+            </div>
+            {% endfor %}
+          </div>
+          {% if coupon_books_more %}<div class="small text-muted mt-1">{% trans "More books are available — type the coupon numbers above." %}</div>{% endif %}
+        </div>
+        {% endif %}
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <div class="d-flex flex-wrap gap-2" role="group" aria-label="{% trans 'Quick quantity' %}">
+            <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" data-qty-chip="1">1</button>
+            <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" data-qty-chip="2">2</button>
+            <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" data-qty-chip="5">5</button>
+            <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3" data-qty-chip="10">10</button>
+          </div>
+          {% if price %}
+          <div class="pf-total-pill">{% trans "Total" %}: <strong class="pf-num" data-live-total>{{ price|inr }}</strong></div>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% include "components/field.html" with field=form.collected_on %}
+      {{ form.submission_key }}
+    </div></div>
+    <div class="d-flex gap-2">
+      <button class="btn btn-success btn-lg flex-grow-1 flex-md-grow-0" type="submit" {% if not price %}disabled{% endif %}>{% if mode == 'edit' %}{% trans "Save changes" %}{% else %}{% trans "Save & issue coupon" %}{% endif %}</button>
+      <a class="btn btn-outline-secondary btn-lg" href="{% url 'dashboard:home' %}">{% trans "Cancel" %}</a>
+    </div>
+  </form>
+</div></div>
+{% endblock %}

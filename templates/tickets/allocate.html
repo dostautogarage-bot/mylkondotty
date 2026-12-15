@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Assign coupon books" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-12 col-md-9 col-lg-7">
+  <h1 class="h4 mb-1">{% blocktrans with u=target.full_name %}Assign coupon books to {{ u }}{% endblocktrans %}</h1>
+  <p class="text-muted">{{ target.get_role_display }}{% if target.panchayat %} · {{ target.panchayat }}{% endif %}{% if target.unit_name %} · {{ target.unit_name }}{% endif %}</p>
+
+  {% if held_books %}
+    <div class="alert alert-info py-2">{% trans "Books already assigned to this account" %}: <strong class="ticket-serial">{{ held_books }}</strong></div>
+  {% endif %}
+
+  <div class="card shadow-sm mb-3"><div class="card-body">
+    <div class="row text-center g-2">
+      <div class="col-4"><div class="small text-muted">{% trans "Coupons you hold" %}</div><div class="fs-5 pf-num">{{ summary.owned_count }}</div></div>
+      <div class="col-4"><div class="small text-muted">{% trans "Given to subordinates" %}</div><div class="fs-5 pf-num">{{ summary.given_count }}</div></div>
+      <div class="col-4"><div class="small text-muted">{% trans "Still unassigned" %}</div><div class="fs-5 pf-num">{{ summary.free_count }}</div></div>
+    </div>
+    <hr>
+    <div class="small text-muted">{% blocktrans with n=book_size %}Available books (1 book = {{ n }} coupons) — tap to add{% endblocktrans %}</div>
+    {% if summary.free_books %}
+    <div class="d-flex flex-wrap gap-1 mt-2" data-book-chips>
+      {% for b in summary.free_books|slice:":300" %}<button type="button" class="btn btn-outline-success btn-sm" data-book-chip="{{ b }}">{{ b }}</button>{% endfor %}
+    </div>
+    {% if summary.free_books|length > 300 %}<div class="small text-muted mt-1">{% trans "Showing the first 300 books — type the rest in the box below." %}</div>{% endif %}
+    {% else %}
+    <div class="alert alert-warning mt-2 mb-0">{% trans "You have no unassigned books to give." %}</div>
+    {% endif %}
+  </div></div>
+
+  <form method="post" novalidate data-once data-draft>{% csrf_token %}
+    {% include "components/form_errors.html" %}
+    <div class="card shadow-sm"><div class="card-body">
+      {% include "components/field.html" with field=form.books %}
+      <div class="d-flex gap-2">
+        <button class="btn btn-success" type="submit" {% if not summary.free_books %}disabled{% endif %}>{% trans "Assign" %}</button>
+        <a class="btn btn-outline-secondary" href="{% url 'tickets:allocations' %}">{% trans "Cancel" %}</a>
+      </div>
+    </div></div>
+  </form>
+  {% if summary.free_books %}
+  <div class="card shadow-sm mt-3"><div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="small text-muted">{% blocktrans with c=summary.free_count %}Give all {{ c }} pending coupons in one go. Books you already gave to others are not changed.{% endblocktrans %}</div>
+    <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#confirmModal"
+            data-confirm-action="{% url 'tickets:allocate_pending' target.pk %}" data-confirm-tone="success"
+            data-confirm-title="{% trans 'Assign all pending coupons' %}" data-confirm-submit="{% trans 'Assign all' %}"
+            data-confirm-message="{% blocktrans with n=target.full_name b=summary.free_books_text c=summary.free_count %}Give {{ n }} all {{ c }} coupons you have not assigned yet (books {{ b }})? Books you already gave to others are not changed.{% endblocktrans %}">{% trans "Assign all pending" %}</button>
+  </div></div>
+  {% endif %}
+</div></div>
+{% endblock %}

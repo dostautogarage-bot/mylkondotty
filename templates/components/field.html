@@ -1,0 +1,19 @@
+{% load pf_tags %}{% comment %}Renders a form field with Bootstrap styling and errors. Usage: {% include "components/field.html" with field=form.name %}{% endcomment %}
+{% if field.is_hidden %}{{ field }}{% else %}
+<div class="mb-3">
+  {% if field.field.widget.input_type == 'radio' %}
+    <label class="form-label d-block">{{ field.label }}</label>
+    <div class="btn-group w-100" role="group">
+      {% for radio in field %}
+        {{ radio.tag }}
+        <label class="btn btn-outline-success py-2" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+      {% endfor %}
+    </div>
+  {% else %}
+    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}</label>
+    {{ field|bs }}
+  {% endif %}
+  {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+  {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+</div>
+{% endif %}

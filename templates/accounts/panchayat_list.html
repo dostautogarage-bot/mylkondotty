@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Panchayats" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h4 mb-0">{% trans "Panchayats" %}</h1>
+  {% if can_manage %}<a class="btn btn-success" href="{% url 'accounts:panchayat_create' %}">+ {% trans "New panchayat" %}</a>{% endif %}
+</div>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-12 col-md-6"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="{% trans 'Search panchayat or municipality' %}"></div>
+  <div class="col-auto"><button class="btn btn-outline-success">{% trans "Search" %}</button></div>
+  {% if q %}<div class="col-auto"><a class="btn btn-outline-secondary" href="?">{% trans "Clear" %}</a></div>{% endif %}
+</form>
+
+<div class="card shadow-sm"><div class="table-responsive">
+  <table class="table table-hover align-middle mb-0 table-stack">
+    <thead class="table-light"><tr><th>{% trans "Panchayat" %}</th><th>{% trans "Type" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for p in panchayats %}
+      <tr><td data-label="{% trans 'Panchayat' %}">{{ p.name }}</td><td data-label="{% trans 'Type' %}">{{ p.get_kind_display }}</td>
+        <td class="text-end text-nowrap">{% if can_manage or can_delete %}{% include "components/kebab_open.html" %}
+          {% if can_manage %}<li><a class="dropdown-item" href="{% url 'accounts:panchayat_edit' p.pk %}">{% trans "Rename" %}</a></li>{% endif %}
+          {% if can_delete %}
+          {% if can_manage %}<li><hr class="dropdown-divider"></li>{% endif %}
+          <li><button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#confirmModal"
+                  data-confirm-action="{% url 'accounts:panchayat_delete' p.pk %}" data-confirm-title="{% trans 'Delete panchayat' %}"
+                  data-confirm-message="{% blocktrans with n=p.name %}Delete the panchayat {{ n }}? This is refused if it still has accounts or assigned coupons.{% endblocktrans %}">{% trans "Delete" %}</button></li>
+          {% endif %}
+          {% include "components/kebab_close.html" %}{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="3" class="text-center text-muted py-4">{% trans "No panchayats yet." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% include "components/pagination.html" with page_obj=panchayats %}
+{% endblock %}
