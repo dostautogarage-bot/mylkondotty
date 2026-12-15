@@ -1,7 +1,7 @@
 """Concurrency tests.
 
 They use real threads and ``TransactionTestCase`` (commits are real). They run on SQLite by
-default and on PostgreSQL when started with ``DB_ENGINE=postgresql`` – see README
+default and on PostgreSQL when started with ``PRODUCTION=true`` – see README
 ("PostgreSQL concurrency test procedure"). Correctness never relies on SQLite locking:
 the conditional UPDATE + row-count check is what guarantees uniqueness.
 """

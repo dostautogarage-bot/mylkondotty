@@ -6,7 +6,7 @@ Youth League Kondotty Constituency  – Operational Fund Management System
 
 | App | Responsibility |
 |---|---|
-| `config` | Project package. `settings/base.py`, `development.py` (SQLite default), `production.py` (PostgreSQL, hardened). |
+| `config` | Project package. `settings.py` - the single settings file; the `PRODUCTION` flag in `.env` switches SQLite (laptop) / PostgreSQL (server). |
 | `core` | `SiteSettings` (singleton: ticket price), scope helpers (`core/scope.py`), role decorators (`core/permissions.py`), template tags, language switching, shared utils (phone normalisation, pagination). |
 | `accounts` | Custom `User` (role + parent + panchayat), `Panchayat`, login/logout, hierarchical account creation, password reset by parent, panchayat management. |
 | `tickets` | `Ticket` (one row per printed ticket, 30,000), `TicketAllocation` (one continuous range per user), allocation service + range picker UI, ticket list/detail, `init_tickets` command. |

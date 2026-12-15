@@ -17,7 +17,7 @@ env/
 # --- Secrets / local configuration (keep only the *.example files)
 .env
 .env.*
-!.env.*.example
+!.env.example
 
 # --- Databases and backups (they hold real user data and password hashes)
 *.sqlite3

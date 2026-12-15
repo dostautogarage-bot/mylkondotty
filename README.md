@@ -19,7 +19,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-copy .env.development.example .env        # optional – defaults already work for development
+copy .env.example .env                    # optional (default PRODUCTION=false = SQLite)
 python manage.py migrate                   # creates db.sqlite3
 python manage.py init_tickets              # creates ticket rows 00001..30000 (idempotent)
 python manage.py createsuperuser           # creates the initial Super Admin (see §2)
@@ -125,7 +125,8 @@ against PostgreSQL with the development settings switched to the PostgreSQL engi
 ```powershell
 # the DB user needs CREATEDB so Django can create/destroy "test_pravarthana"
 #   ALTER USER pravarthana CREATEDB;
-$env:DB_ENGINE   = "postgresql"
+$env:PRODUCTION  = "true"
+$env:DJANGO_SECRET_KEY = "any-long-text"
 $env:DB_NAME     = "pravarthana"
 $env:DB_USER     = "pravarthana"
 $env:DB_PASSWORD = "choose-a-strong-password"
@@ -153,14 +154,13 @@ Additional manual production checks on PostgreSQL:
 ## 8. Production deployment
 
 1. Provision PostgreSQL (§7.1) and a Linux host with Python 3.11+ (Django 5.2 supports 3.10–3.13).
-2. Create `.env`/environment from [`.env.production.example`](.env.production.example). **Required:** `DJANGO_SECRET_KEY`,
+2. Create `.env` on the server with `PRODUCTION=true`, `DJANGO_SECRET_KEY` and `DB_PASSWORD` (see [`.env.example`](.env.example)); the domain and database name are in `config/settings.py`. **Required:** `DJANGO_SECRET_KEY`,
    `DJANGO_ALLOWED_HOSTS`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` – the app refuses to start without them.
    Do not commit real values.
 3. Install and prepare:
    ```bash
    python -m venv .venv && . .venv/bin/activate
    pip install -r requirements.txt
-   export DJANGO_SETTINGS_MODULE=config.settings.production   # + the variables above
    python manage.py migrate
    python manage.py init_tickets
    python manage.py createsuperuser
@@ -182,7 +182,7 @@ refreshed session cookie (users stay logged in on several devices and log out ma
 ## 9. Project layout
 
 ```
-config/            settings/{base,development,production}.py, urls, wsgi/asgi
+config/            settings.py (one file; PRODUCTION flag in .env), urls, wsgi/asgi
 core/              SiteSettings (ticket price), scope helpers, role decorator, template tags, utils
 accounts/          User (role + parent + panchayat), Panchayat, login, account creation, password reset
 tickets/           Ticket, TicketAllocation, allocation service + range picker, init_tickets command

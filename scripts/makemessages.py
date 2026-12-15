@@ -15,7 +15,7 @@ import django
 import polib
 
 BASE = Path(__file__).resolve().parent.parent
-os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.development")
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 sys.path.insert(0, str(BASE))
 django.setup()
 
