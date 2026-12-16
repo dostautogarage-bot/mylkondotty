@@ -23,7 +23,6 @@
       <dt class="col-sm-4">{% trans "Recipient name" %}</dt><dd class="col-sm-8">{{ c.recipient.name }}</dd>
       <dt class="col-sm-4">{% trans "Phone number" %}</dt><dd class="col-sm-8">{{ c.recipient.phone }}</dd>
       <dt class="col-sm-4">{% trans "WhatsApp number" %}</dt><dd class="col-sm-8">{{ c.recipient.whatsapp }}</dd>
-      <dt class="col-sm-4">{% trans "Full address" %}</dt><dd class="col-sm-8">{{ c.recipient.address|linebreaksbr }}</dd>
       <dt class="col-sm-4">{% trans "Amount collected" %}</dt><dd class="col-sm-8">{{ c.amount|inr }}</dd>
       <dt class="col-sm-4">{% trans "Collection date" %}</dt><dd class="col-sm-8">{{ c.collected_on|date:"d-m-Y" }}</dd>
       {% endwith %}

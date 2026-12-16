@@ -22,7 +22,7 @@
   <table class="table table-sm table-hover align-middle mb-0 table-stack">
     <thead class="table-light"><tr>
       <th>{% trans "Recipient name" %}</th><th>{% trans "Phone number" %}</th><th>{% trans "WhatsApp number" %}</th>
-      <th>{% trans "Full address" %}</th><th>{% trans "Coupons" %}</th>
+      <th>{% trans "Coupons" %}</th>
       {% if user.role != 'unit' %}<th>{% trans "Unit" %}</th>{% endif %}<th></th>
     </tr></thead>
     <tbody>
@@ -30,7 +30,7 @@
       <tr>
         <td data-label="{% trans 'Recipient name' %}">{{ r.name }}</td><td data-label="{% trans 'Phone number' %}">{{ r.phone }}</td>
         <td data-label="{% trans 'WhatsApp number' %}">{{ r.whatsapp }}</td>
-        <td data-label="{% trans 'Full address' %}">{{ r.address|truncatechars:60 }}</td><td data-label="{% trans 'Coupons' %}">{{ r.ticket_count }}</td>
+        <td data-label="{% trans 'Coupons' %}">{{ r.ticket_count }}</td>
         {% if user.role != 'unit' %}<td data-label="{% trans 'Unit' %}">{{ r.unit_coordinator.unit_name }}</td>{% endif %}
         <td class="text-end text-nowrap">{% include "components/kebab_open.html" %}
           <li><a class="dropdown-item" href="{% url 'collection:recipient_detail' r.pk %}">{% trans "View" %}</a></li>

@@ -32,6 +32,14 @@ DB_USER = os.environ.get("DB_USER", "pravarthana")
 DB_HOST = os.environ.get("DB_HOST", "127.0.0.1")
 DB_PORT = os.environ.get("DB_PORT", "5432")
 
+# Android TWA / APK (Digital Asset Links at /.well-known/assetlinks.json)
+ANDROID_PACKAGE_NAME = os.environ.get("ANDROID_PACKAGE_NAME", "com.mylkondottyconstituency.twa")
+ANDROID_SHA256_FINGERPRINTS = [
+    fp.strip()
+    for fp in os.environ.get("ANDROID_SHA256_FINGERPRINTS", "").split(",")
+    if fp.strip()
+]
+
 # ---------------------------------------------------------------- Core
 DEBUG = not PRODUCTION
 if PRODUCTION:

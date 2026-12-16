@@ -186,7 +186,7 @@ def collection_edit(request, pk):
     r = collection.recipient
     initial = {
         "name": r.name, "phone": r.phone, "whatsapp": r.whatsapp,
-        "address": r.address, "collected_on": collection.collected_on,
+        "collected_on": collection.collected_on,
     }
     form = CollectionEditForm(request.POST or None, initial=initial)
     form.price = collection.amount
@@ -230,7 +230,7 @@ def collection_delete(request, pk):
 @role_required(Role.SUPER_ADMIN)
 def recipient_edit(request, pk):
     recipient = get_object_or_404(Recipient, pk=pk)
-    initial = {k: getattr(recipient, k) for k in ("name", "phone", "whatsapp", "address")}
+    initial = {k: getattr(recipient, k) for k in ("name", "phone", "whatsapp")}
     form = RecipientEditForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         try:

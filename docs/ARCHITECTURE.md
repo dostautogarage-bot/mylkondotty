@@ -31,7 +31,7 @@ User(role, parent -> User, panchayat -> Panchayat, unit_name, language)
 Panchayat(admin -> User, name, name_key)          unique (admin, name_key)  -> duplicate-safe
 TicketAllocation(user 1:1, allocated_by, start_number, end_number)   one range per user
 Ticket(number unique, status, admin, panchayat, panchayat_coordinator, unit_coordinator, distributed_at)
-Recipient(unit_coordinator, name, phone, whatsapp, house_number, address)
+Recipient(unit_coordinator, name, phone, whatsapp)
 Collection(ticket 1:1, recipient, unit_coordinator, amount, payment_method,
            transaction_reference, collected_on, submission_key, created_at, updated_at)
 Notification(recipient, sender, start_number, end_number, is_read, created_at)

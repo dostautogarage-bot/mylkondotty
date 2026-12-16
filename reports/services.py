@@ -120,9 +120,9 @@ def build_report(user):
     recipients = recipients_for(user).select_related("unit_coordinator__panchayat").annotate(n=Count("collections")).order_by("name", "id")
     sections.append({
         "title": "Recipient details",
-        "headers": ["Recipient", "Phone", "WhatsApp", "Address", "Coupons", "Unit", "Panchayat"],
+        "headers": ["Recipient", "Phone", "WhatsApp", "Coupons", "Unit", "Panchayat"],
         "rows": [
-            [r.name, r.phone, r.whatsapp, r.address, r.n, r.unit_coordinator.unit_name,
+            [r.name, r.phone, r.whatsapp, r.n, r.unit_coordinator.unit_name,
              r.unit_coordinator.panchayat.name]
             for r in recipients
         ],
@@ -135,14 +135,14 @@ def build_report(user):
     sections.append({
         "title": "Coupon-level collection details",
         "headers": [
-            "Coupon", "Book", "Recipient", "Phone", "WhatsApp", "Address", "Amount (₹)",
+            "Coupon", "Book", "Recipient", "Phone", "WhatsApp", "Amount (₹)",
             "Collection date", "Unit", "Unit Coordinator",
             "Area Coordinator", "Panchayat", "Admin",
         ],
         "rows": [
             [
                 format_ticket(c.ticket_id), c.ticket.book, c.recipient.name, c.recipient.phone, c.recipient.whatsapp,
-                c.recipient.address, c.amount,
+                c.amount,
                 c.collected_on.strftime("%d-%m-%Y"),
                 c.unit_coordinator.unit_name, c.unit_coordinator.full_name,
                 c.unit_coordinator.parent.full_name, c.unit_coordinator.panchayat.name,

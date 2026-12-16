@@ -11,7 +11,6 @@ class Recipient(models.Model):
     name = models.CharField(_("Recipient name"), max_length=150)
     phone = models.CharField(_("Phone number"), max_length=20)
     whatsapp = models.CharField(_("WhatsApp number"), max_length=20)
-    address = models.TextField(_("Full address"))
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

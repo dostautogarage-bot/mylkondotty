@@ -3,7 +3,7 @@
  * - Pages: always network; when offline, a generic offline page is shown.
  * - Authenticated HTML / POST requests are NEVER cached (data stays private and fresh).
  */
-const VERSION = "pf-v4";
+const VERSION = "pf-v5";
 const STATIC_CACHE = VERSION + "-static";
 const OFFLINE_URL = "{% url 'core:offline' %}";
 const PRECACHE = [

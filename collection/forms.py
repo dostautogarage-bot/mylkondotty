@@ -30,7 +30,6 @@ class RecipientFieldsMixin(forms.Form):
     name = forms.CharField(label=_("Recipient name"), max_length=150)
     phone = forms.CharField(label=_("Phone number"), max_length=20, widget=forms.TextInput(attrs={"type": "tel", "inputmode": "tel", "autocomplete": "off"}))
     whatsapp = forms.CharField(label=_("WhatsApp number"), max_length=20, widget=forms.TextInput(attrs={"type": "tel", "inputmode": "tel", "autocomplete": "off"}))
-    address = forms.CharField(label=_("Full address"), widget=forms.Textarea(attrs={"rows": 3}))
 
     def _clean_required_text(self, field):
         value = clean_text(self.cleaned_data[field])
@@ -41,9 +40,6 @@ class RecipientFieldsMixin(forms.Form):
     def clean_name(self):
         return self._clean_required_text("name")
 
-    def clean_address(self):
-        return self._clean_required_text("address")
-
     def clean_phone(self):
         return normalize_phone(self.cleaned_data["phone"])
 
@@ -52,7 +48,7 @@ class RecipientFieldsMixin(forms.Form):
 
     def recipient_data(self):
         c = self.cleaned_data
-        return {k: c[k] for k in ("name", "phone", "whatsapp", "address")}
+        return {k: c[k] for k in ("name", "phone", "whatsapp")}
 
 
 class AmountDisplayMixin(forms.Form):
@@ -100,7 +96,7 @@ class CollectionCreateForm(RecipientFieldsMixin, CouponChoiceMixin, CollectionDa
     submission_key = forms.UUIDField(widget=forms.HiddenInput, initial=uuid.uuid4)
 
     field_order = [
-        "name", "phone", "whatsapp", "address",
+        "name", "phone", "whatsapp",
         "quantity", "coupon_numbers", "collected_on", "submission_key",
     ]
 
@@ -115,7 +111,7 @@ class SuperCollectionCreateForm(CollectionCreateForm):
 
     unit_coordinator = forms.ModelChoiceField(label=_("Unit Coordinator"), queryset=User.objects.none())
     field_order = [
-        "unit_coordinator", "name", "phone", "whatsapp", "address",
+        "unit_coordinator", "name", "phone", "whatsapp",
         "quantity", "coupon_numbers", "collected_on", "submission_key",
     ]
 
@@ -143,7 +139,7 @@ class AddTicketForm(CouponChoiceMixin, CollectionDateMixin, AmountDisplayMixin):
 
 
 class CollectionEditForm(RecipientFieldsMixin, CollectionDateMixin, AmountDisplayMixin):
-    field_order = ["name", "phone", "whatsapp", "address", "collected_on"]
+    field_order = ["name", "phone", "whatsapp", "collected_on"]
 
 
 class MoneySubmissionForm(forms.Form):

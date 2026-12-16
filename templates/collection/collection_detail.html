@@ -44,7 +44,6 @@
         <dt class="col-sm-4">{% trans "Recipient name" %}</dt><dd class="col-sm-8"><a href="{% url 'collection:recipient_detail' c.recipient.pk %}">{{ c.recipient.name }}</a></dd>
         <dt class="col-sm-4">{% trans "Phone number" %}</dt><dd class="col-sm-8"><a class="text-decoration-none" href="tel:{{ c.recipient.phone }}">{{ c.recipient.phone }}</a></dd>
         <dt class="col-sm-4">{% trans "WhatsApp number" %}</dt><dd class="col-sm-8">{{ c.recipient.whatsapp }}</dd>
-        <dt class="col-sm-4">{% trans "Full address" %}</dt><dd class="col-sm-8">{{ c.recipient.address|linebreaksbr }}</dd>
         <dt class="col-sm-4">{% trans "Panchayat" %}</dt><dd class="col-sm-8">{{ c.unit_coordinator.panchayat }}</dd>
         <dt class="col-sm-4">{% trans "Unit" %}</dt><dd class="col-sm-8">{{ c.unit_coordinator.unit_name }} ({{ c.unit_coordinator.full_name }})</dd>
         <dt class="col-sm-4">{% trans "Area Coordinator" %}</dt><dd class="col-sm-8">{{ c.unit_coordinator.parent.full_name }}</dd>

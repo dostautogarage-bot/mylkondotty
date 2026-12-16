@@ -18,7 +18,7 @@ from .helpers import BaseCase
 
 FORM = {
     "name": "Mohammed", "phone": "9876543210", "whatsapp": "98765 43210",
-    "address": "Main Road, Kondotty", "quantity": 1,
+    "quantity": 1,
     "collected_on": date.today().isoformat(),
 }
 
@@ -228,10 +228,18 @@ class CollectionValidationTests(BaseCase):
             Collection.objects.filter(pk=c.pk).update(amount=0)
 
     def test_required_fields(self):
-        for field in ("name", "phone", "whatsapp", "address", "collected_on"):
+        for field in ("name", "phone", "whatsapp", "collected_on"):
             r = self.post(**{field: ""})
             self.assertEqual(r.status_code, 200, field)
         self.assertEqual(Collection.objects.count(), 0)
+
+    def test_no_address_needed(self):
+        from django.urls import reverse
+        self.login(self.u1a)
+        r = self.client.get(reverse("collection:create"))
+        self.assertNotContains(r, 'name="address"')
+        self.assertEqual(self.post().status_code, 302)  # entry works without an address
+        self.assertFalse(hasattr(Recipient.objects.get(), "address"))
 
     def test_phone_validation(self):
         for bad in ("12345", "abcdefghij", "5876543210", "+0123456789", "98765432101234"):
@@ -247,11 +255,10 @@ class CollectionValidationTests(BaseCase):
         self.assertEqual(self.post(collected_on=tomorrow).status_code, 200)
 
     def test_malayalam_text_supported(self):
-        r = self.post(name="മുഹമ്മദ് ഫനീഷ്", address="കൊണ്ടോട്ടി, മലപ്പുറം")
+        r = self.post(name="മുഹമ്മദ് ഫനീഷ്")
         self.assertEqual(r.status_code, 302)
         rec = Recipient.objects.get()
         self.assertEqual(rec.name, "മുഹമ്മദ് ഫനീഷ്")
-        self.assertIn("മലപ്പുറം", rec.address)
 
     def test_entry_blocked_until_price_set(self):
         SiteSettings.objects.update(ticket_price=None)
@@ -277,7 +284,6 @@ class EditPermissionTests(BaseCase):
 
     def payload(self, **kw):
         return {"name": "Alice Edited", "phone": "9876543210", "whatsapp": "9876543210",
-                "address": "New address",
                 "collected_on": date.today().isoformat(), **kw}
 
     def test_owner_can_edit(self):

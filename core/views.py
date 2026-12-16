@@ -1,4 +1,6 @@
+from django.conf import settings
 from django.contrib import messages
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 
@@ -36,6 +38,21 @@ def service_worker(request):
 
 def offline(request):
     return render(request, "pwa/offline.html")
+
+
+def assetlinks(request):
+    """Digital Asset Links for Android TWA / APK fullscreen verification."""
+    payload = [
+        {
+            "relation": ["delegate_permission/common.handle_all_urls"],
+            "target": {
+                "namespace": "android_app",
+                "package_name": settings.ANDROID_PACKAGE_NAME,
+                "sha256_cert_fingerprints": settings.ANDROID_SHA256_FINGERPRINTS,
+            },
+        }
+    ]
+    return JsonResponse(payload, safe=False)
 
 
 def permission_denied(request, exception=None):

@@ -80,7 +80,6 @@ class HierarchyMixin:
         collected_on = extra.pop("collected_on", date.today())
         recipient_data = extra.pop("recipient_data", {
             "name": name, "phone": "+919876543210", "whatsapp": "+919876543210",
-            "address": "Main Road, Kondotty"
         })
         return col.record_collection(
             unit,

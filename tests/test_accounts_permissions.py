@@ -407,7 +407,6 @@ class VisibilityTests(BaseCase):
             self.assertContains(r, "+919876543210")      # phone / whatsapp
             detail = self.client.get(reverse("collection:detail", args=[self.c1a[0].pk if pc == self.pc1b else self.c1b[0].pk]))
             self.assertEqual(detail.status_code, 200)
-            self.assertContains(detail, "Main Road, Kondotty")  # address
             r = self.client.get(reverse("collection:recipients"))
             self.assertEqual(self.names(r), {"Alice", "Bob"})
 
