@@ -146,9 +146,9 @@
 
 <div class="offline-banner d-none" role="status" data-offline-banner>{% trans "You are offline. Some actions will not work until you reconnect." %}</div>
 
-<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
-<script src="{% static 'js/app.js' %}?v={{ ASSET_VERSION }}"></script>
-<script src="{% static 'js/pwa.js' %}?v={{ ASSET_VERSION }}" data-sw-url="{% url 'core:service_worker' %}"></script>
+<script defer src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<script defer src="{% static 'js/app.js' %}?v={{ ASSET_VERSION }}"></script>
+<script defer src="{% static 'js/pwa.js' %}?v={{ ASSET_VERSION }}" data-sw-url="{% url 'core:service_worker' %}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

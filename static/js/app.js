@@ -198,7 +198,6 @@
       var target = parseInt(text.replace(/,/g, ""), 10);
       if (!isFinite(target) || target < 2) { return; }
       var start = null, dur = 700;
-      el.style.minWidth = el.offsetWidth + "px";
       function step(ts) {
         if (start === null) { start = ts; }
         var p = Math.min((ts - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
@@ -493,7 +492,7 @@
       if (!ctx) { return; }
 
       var maxAmp = H * 0.055;
-      var active = true, rafId = 0, startTs = 0;
+      var active = true, rafId = 0, startTs = 0, lastDraw = 0;
       var TWO_PI = Math.PI * 2;
 
       // Cloth height offset at normalised position t (0 = hoist, 1 = fly) and time.
@@ -508,6 +507,12 @@
 
       function render(ts) {
         if (!startTs) { startTs = ts; }
+        if (!reduceMotion && lastDraw && ts - lastDraw < 32) {
+          if (active && !document.hidden) { rafId = requestAnimationFrame(render); }
+          else { rafId = 0; }
+          return;
+        }
+        lastDraw = ts;
         var tSec = reduceMotion ? 0.8 : (ts - startTs) / 1000;
         var gust = reduceMotion ? 1 : (0.92 + 0.08 * Math.sin(tSec * 0.9) + 0.04 * Math.sin(tSec * 2.3));
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -526,15 +531,15 @@
         ctx.arc(hoistX - 1.5, padY - 11, 4.5, 0, Math.PI * 2);
         ctx.fill();
 
-        // Draw waving cloth in 2px strips. Steeper folds pull the cloth inward
+        // Draw waving cloth in 4px strips. Steeper folds pull the cloth inward
         // (foreshortening) and tilt slightly, so it reads as fabric, not a sliding image.
         var sx = hoistX;
-        for (var x = 0; x < W - 1; x += 2) {
+        for (var x = 0; x < W - 1; x += 4) {
           var t = x / W;
           var dy = clothDy(t, tSec, gust);
-          var slope = (clothDy((x + 2) / W, tSec, gust) - dy) / 2;
-          ctx.drawImage(off, x, 0, 2, H, sx, padY + dy, 2.6, H);
-          sx += 2 / Math.sqrt(1 + slope * slope * 2.2);
+          var slope = (clothDy((x + 4) / W, tSec, gust) - dy) / 4;
+          ctx.drawImage(off, x, 0, 4, H, sx, padY + dy, 4.6, H);
+          sx += 4 / Math.sqrt(1 + slope * slope * 2.2);
         }
 
         // Soft shading from the fold slope: lit on one side of each crest, shaded on the other.

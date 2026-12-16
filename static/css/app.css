@@ -855,6 +855,17 @@ textarea.form-control { min-height: 96px; }
 .app-offline { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
 
 /* Installed app (standalone) & mobile scrollbar suppression */
+@media (max-width: 991.98px) {
+  .card::before, .alert, .list-group, .app-footer,
+  .btn[class*="btn-outline-"], .btn-light {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .card { background: rgba(255, 255, 255, .86); }
+  :root[data-theme="dark"] .card { background: rgba(18, 32, 26, .9); }
+  .hero-media .pf-flag-canvas { filter: none; }
+  .app-page > .card { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+}
 @media (max-width: 991.98px), (display-mode: standalone) {
   html, body, .table-responsive, .modal-body {
     scrollbar-width: none;

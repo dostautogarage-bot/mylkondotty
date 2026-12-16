@@ -3,7 +3,7 @@
  * - Pages: always network; when offline, a generic offline page is shown.
  * - Authenticated HTML / POST requests are NEVER cached (data stays private and fresh).
  */
-const VERSION = "pf-v5";
+const VERSION = "pf-v7";
 const STATIC_CACHE = VERSION + "-static";
 const OFFLINE_URL = "{% url 'core:offline' %}";
 const PRECACHE = [
@@ -46,16 +46,18 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  // Static files: network-first (revalidate with the server), cache only as offline fallback.
+  // Static files: stale-while-revalidate (instant from cache, refreshed in background).
   if (url.pathname.indexOf("{% get_static_prefix %}") === 0) {
     event.respondWith(
-      fetch(req, { cache: "no-cache" }).then(function (res) {
-        if (res && res.status === 200) {
-          var copy = res.clone();
-          caches.open(STATIC_CACHE).then(function (cache) { cache.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return caches.match(req, { ignoreSearch: true }); })
+      caches.open(STATIC_CACHE).then(function (cache) {
+        return cache.match(req, { ignoreSearch: true }).then(function (cached) {
+          var network = fetch(req).then(function (res) {
+            if (res && res.status === 200) { cache.put(req, res.clone()); }
+            return res;
+          }).catch(function () { return cached; });
+          return cached || network;
+        });
+      })
     );
   }
 });
