@@ -1,0 +1,91 @@
+{% load i18n pf_tags %}
+{% comment %}Unit Coordinator Clubs card. Context: clubs (from dashboard.services.unit_clubs), show_full_link (optional bool).{% endcomment %}
+<div class="card shadow-sm mb-4 pf-clubs-card">
+  <div class="card-header bg-white fw-semibold d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <span>{% trans "Unit Coordinator Clubs" %}</span>
+      <span class="pf-header-chip pf-num">{{ clubs.total_members }} {% trans "members" %}</span>
+    </div>
+    {% if show_full_link %}
+      <a class="btn btn-outline-success btn-sm" href="{% url 'dashboard:clubs' %}">{% trans "View clubs" %}</a>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    {% if clubs.my_club %}
+      <div class="pf-my-club-banner mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2">
+          {% if clubs.my_club.tier %}
+            <span class="pf-club-icon pf-club-{{ clubs.my_club.tier.key }}">{% include "components/club_icon.html" with key=clubs.my_club.tier.key %}</span>
+            <div>
+              <div class="fw-semibold">{% blocktrans with club=clubs.my_club.tier.name %}You are in {{ club }}{% endblocktrans %}</div>
+              <div class="small text-muted pf-num">{% trans "Your collection" %}: {{ clubs.my_club.amount|inr }}</div>
+            </div>
+          {% else %}
+            <span class="pf-club-icon pf-club-silver">{% include "components/club_icon.html" with key="silver" %}</span>
+            <div>
+              <div class="fw-semibold">{% trans "Not in a club yet" %}</div>
+              <div class="small text-muted pf-num">{% trans "Your collection" %}: {{ clubs.my_club.amount|inr }}</div>
+            </div>
+          {% endif %}
+        </div>
+        {% if clubs.my_club.next_tier %}
+          <span class="badge text-bg-light border pf-num">
+            {% blocktrans with needed=clubs.my_club.needed|inr next_club=clubs.my_club.next_tier.name %}{{ needed }} more for {{ next_club }}{% endblocktrans %}
+          </span>
+        {% else %}
+          <span class="badge text-bg-success">{% trans "Top Club Achieved" %}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="d-flex flex-column gap-3">
+      {% for tier in clubs.tiers %}
+        <div class="pf-club-tier pf-club-{{ tier.key }}">
+          <div class="pf-club-tier-head d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="pf-club-icon pf-club-{{ tier.key }}">
+                {% include "components/club_icon.html" with key=tier.key %}
+              </span>
+              <div>
+                <div class="fw-bold">{{ tier.name }}</div>
+                <div class="small text-muted pf-num">{{ tier.label }}</div>
+              </div>
+            </div>
+            <span class="pf-club-count pf-num">{{ tier.count }}</span>
+          </div>
+
+          <div class="pf-club-tier-body">
+            {% if tier.members %}
+              <div class="row g-2">
+                {% for m in tier.members %}
+                  <div class="col-12 col-md-6 col-xl-4">
+                    <div class="pf-club-member{% if m.is_self %} is-self{% endif %}">
+                      <div class="d-flex align-items-center gap-2 min-w-0">
+                        {% include "components/user_avatar.html" with u=m.obj size="xs" %}
+                        <div class="min-w-0">
+                          <div class="fw-semibold text-truncate">
+                            {{ m.obj.full_name|default:m.obj }}
+                            {% if m.is_self %}<span class="badge text-bg-success ms-1">{% trans "You" %}</span>{% endif %}
+                          </div>
+                          <div class="small text-muted text-truncate">
+                            {{ m.obj.unit_name|default:"—" }}{% if m.obj.panchayat %} · {{ m.obj.panchayat }}{% endif %}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="text-end text-nowrap ms-2">
+                        <div class="fw-bold pf-num small">{{ m.amount|inr }}</div>
+                        <div class="text-muted pf-num" style="font-size: .72rem;">{{ m.coupons }} {% trans "coupons" %}</div>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="small text-muted">{% trans "No qualifiers yet." %}</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

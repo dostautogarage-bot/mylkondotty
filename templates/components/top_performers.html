@@ -4,7 +4,7 @@ Top performers bar chart. Context: rows (from dashboard.services.top_rows), titl
 <div class="card shadow-sm h-100 pf-podium-card">
   <div class="card-header bg-white fw-semibold d-flex align-items-center justify-content-between">
     <span>{{ title }}</span>
-    <span class="pf-header-chip">{% trans "Top 5" %}</span>
+    <span class="pf-header-chip">{% if chip %}{{ chip }}{% else %}{% trans "Top 5" %}{% endif %}</span>
   </div>
   <div class="card-body">
     {% for r in rows %}
@@ -13,8 +13,8 @@ Top performers bar chart. Context: rows (from dashboard.services.top_rows), titl
         <div class="d-flex align-items-center gap-2 min-w-0">
           <span class="pf-rank-badge pf-rank-{{ r.rank }}">{{ r.rank }}</span>
           <div class="min-w-0">
-            <div class="fw-semibold text-truncate">{{ r.obj.full_name }}</div>
-            <div class="text-muted small text-truncate">{% if sub_attr == 'unit_name' %}{{ r.obj.unit_name|default:'—' }}{% else %}{{ r.obj.panchayat|default:'—' }}{% endif %}</div>
+            <div class="fw-semibold text-truncate">{{ r.obj.full_name|default:r.obj }}</div>
+            <div class="text-muted small text-truncate">{% if sub_attr == 'unit_name' %}{{ r.obj.unit_name|default:'—' }}{% elif sub_attr == 'kind' %}{{ r.obj.get_kind_display|default:r.obj.kind|default:'—' }}{% else %}{{ r.obj.panchayat|default:'—' }}{% endif %}</div>
           </div>
         </div>
         <div class="text-end text-nowrap small">

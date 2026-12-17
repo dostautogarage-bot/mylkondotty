@@ -28,6 +28,23 @@
 </div>
 {% endif %}
 
+{% if user.role == 'unit' and site_settings.qr_code %}
+<div class="card shadow-sm mb-3 border-success-subtle">
+  <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <a href="{{ site_settings.qr_code.url }}" target="_blank" rel="noopener noreferrer">
+        <img src="{{ site_settings.qr_code.url }}" alt="{% trans 'Payment QR Code' %}" class="rounded border p-1 bg-white shadow-sm" style="width: 56px; height: 56px; object-fit: contain;">
+      </a>
+      <div>
+        <div class="fw-bold text-success-emphasis">{% trans "Payment QR Code Available" %}</div>
+        <div class="small text-muted">{% trans "Scan and pay collected money via UPI before submitting your request." %}</div>
+      </div>
+    </div>
+    <a class="btn btn-outline-success btn-sm" href="{% url 'collection:submission_new' %}">{% trans "View QR & Submit Money" %}</a>
+  </div>
+</div>
+{% endif %}
+
 <div class="card shadow-sm"><div class="table-responsive">
   <table class="table table-sm table-hover align-middle mb-0 table-stack">
     <thead class="table-light"><tr>
@@ -46,7 +63,12 @@
         <td data-label="{% trans 'Admin' %}">{{ s.admin.full_name }}</td>
         {% endif %}
         <td class="text-end" data-label="{% trans 'Amount' %}">{{ s.amount|inr }}</td>
-        <td data-label="{% trans 'Note' %}">{{ s.note|default:"—" }}</td>
+        <td data-label="{% trans 'Note' %}">
+          {{ s.note|default:"—" }}
+          {% if s.payment_screenshot %}
+            <div class="mt-1"><a href="{{ s.payment_screenshot.url }}" target="_blank" rel="noopener noreferrer" class="badge text-bg-light border text-decoration-none">🖼️ {% trans "View Screenshot" %}</a></div>
+          {% endif %}
+        </td>
         <td data-label="{% trans 'Status' %}">
           {% if s.status == 'approved' %}<span class="badge text-bg-success">{{ s.get_status_display }}</span>
           {% elif s.status == 'rejected' %}<span class="badge text-bg-danger">{{ s.get_status_display }}</span>

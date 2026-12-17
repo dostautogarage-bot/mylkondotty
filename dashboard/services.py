@@ -2,15 +2,25 @@
 from decimal import Decimal
 
 from django.db.models import Count, Q, Sum
+from django.utils.translation import gettext_lazy as _
 
 from accounts.models import Panchayat, Role, User
 from core.models import SiteSettings
-from collection.models import SubmissionStatus
+from collection.models import Collection, MoneySubmission, SubmissionStatus
 from core.scope import collections_for, submissions_for, tickets_for, users_for
-from tickets.models import TicketStatus
+from tickets.models import Ticket, TicketStatus
 from tickets.services import books_text_for
 
 DISTRIBUTED = TicketStatus.DISTRIBUTED
+
+# Highest tier first so each Unit Coordinator is placed in their highest achieved club.
+CLUB_TIERS = (
+    {"key": "diamond", "name": _("Diamond Club"), "min_amount": Decimal("30000"), "label": "₹30,000+"},
+    {"key": "platinum", "name": _("Platinum Club"), "min_amount": Decimal("25000"), "label": "₹25,000+"},
+    {"key": "ruby", "name": _("Ruby Club"), "min_amount": Decimal("20000"), "label": "₹20,000+"},
+    {"key": "gold", "name": _("Gold Club"), "min_amount": Decimal("15000"), "label": "₹15,000+"},
+    {"key": "silver", "name": _("Silver Club"), "min_amount": Decimal("10000"), "label": "₹10,000+"},
+)
 
 
 def pct(part, whole):
@@ -148,14 +158,99 @@ def alerts(unit_rows, pc_rows=None):
     return out
 
 
-def build_dashboard(user):
-    """Return the context for ``user``'s dashboard (role specific, scoped)."""
-    tickets = tickets_for(user)
-    collections = collections_for(user)
-    subs = submissions_for(user)
-    ctx = {"role": user.role}
+def unit_clubs(viewer=None):
+    """Group all Unit Coordinators into collection clubs (Silver 10k+ .. Diamond 30k+).
 
-    if user.role in (Role.SUPER_ADMIN, Role.ADMIN):
+    Visible to every authenticated user in the application. Each coordinator is placed
+    in their highest achieved club.
+    """
+    totals_qs = (
+        Collection.objects.filter(unit_coordinator__role=Role.UNIT)
+        .order_by()
+        .values("unit_coordinator")
+        .annotate(amount=Sum("amount"), coupons=Count("ticket_id"))
+        .filter(amount__gte=CLUB_TIERS[-1]["min_amount"])
+    )
+    rows_by_id = {row["unit_coordinator"]: row for row in totals_qs}
+    users = User.objects.select_related("panchayat").in_bulk(rows_by_id.keys())
+
+    buckets = {t["key"]: [] for t in CLUB_TIERS}
+    viewer_id = getattr(viewer, "pk", None)
+    for uid, row in rows_by_id.items():
+        u = users.get(uid)
+        if not u:
+            continue
+        amt = row["amount"] or ZERO
+        for tier in CLUB_TIERS:
+            if amt >= tier["min_amount"]:
+                buckets[tier["key"]].append(
+                    {
+                        "obj": u,
+                        "amount": amt,
+                        "coupons": row["coupons"],
+                        "is_self": uid == viewer_id,
+                    }
+                )
+                break
+
+    tiers = []
+    total_members = 0
+    for tier in CLUB_TIERS:
+        members = sorted(
+            buckets[tier["key"]],
+            key=lambda m: (-m["amount"], -m["coupons"], str(m["obj"]).lower()),
+        )
+        total_members += len(members)
+        tiers.append(
+            {
+                "key": tier["key"],
+                "name": tier["name"],
+                "min_amount": tier["min_amount"],
+                "label": tier["label"],
+                "members": members,
+                "count": len(members),
+            }
+        )
+
+    my_club = None
+    if viewer is not None and getattr(viewer, "role", None) == Role.UNIT:
+        my_amount = (
+            Collection.objects.filter(unit_coordinator_id=viewer.pk).aggregate(t=Sum("amount"))["t"]
+            or ZERO
+        )
+        current_tier = None
+        next_tier = None
+        for idx, tier in enumerate(CLUB_TIERS):
+            if my_amount >= tier["min_amount"]:
+                current_tier = tier
+                next_tier = CLUB_TIERS[idx - 1] if idx > 0 else None
+                break
+        if current_tier is None:
+            next_tier = CLUB_TIERS[-1]
+        my_club = {
+            "amount": my_amount,
+            "tier": current_tier,
+            "next_tier": next_tier,
+            "needed": (next_tier["min_amount"] - my_amount) if next_tier else ZERO,
+        }
+
+    return {"tiers": tiers, "total_members": total_members, "my_club": my_club}
+
+
+def build_dashboard(user, as_admin=False):
+    """Return the context for ``user``'s dashboard (role specific, scoped)."""
+    is_admin_view = user.role in (Role.SUPER_ADMIN, Role.ADMIN) or (as_admin and getattr(user, "has_admin_readonly", False))
+    if is_admin_view:
+        tickets = Ticket.objects.all()
+        collections = Collection.objects.all()
+        subs = MoneySubmission.objects.all()
+    else:
+        tickets = tickets_for(user)
+        collections = collections_for(user)
+        subs = submissions_for(user)
+    ctx = {"role": Role.ADMIN if (as_admin and getattr(user, "has_admin_readonly", False)) else user.role}
+
+    if is_admin_view:
         # Admins are not part of any panchayat: like the Super Admin they see every ticket.
         total = SiteSettings.current_total()
         to_admins = tickets.filter(admin__isnull=False).count()
@@ -199,9 +294,16 @@ def build_dashboard(user):
         ctx["recent_recipients"] = (
             collections.select_related("recipient", "ticket", "unit_coordinator").order_by("-created_at", "-ticket_id")[:10]
         )
-    else:  # Unit Coordinator – only their own data
+    else:  # Unit Coordinator – their own data + constituency top 10 rankings
         t = totals(tickets, collections, submissions=subs)
         ctx.update(t)
         ctx["my_books"] = books_text_for([user]).get(user.pk, "")
         ctx["recent_collections"] = collections.select_related("recipient", "ticket").order_by("-created_at", "-ticket_id")[:10]
+        all_tickets = Ticket.objects.all()
+        all_collections = Collection.objects.all()
+        unit_rows = performance(all_tickets, all_collections, "unit_coordinator")
+        panchayat_rows = performance(all_tickets, all_collections, "panchayat")
+        ctx["top_units"] = top_rows(unit_rows, n=10)
+        ctx["top_panchayats"] = top_rows(panchayat_rows, n=10)
+    ctx["clubs"] = unit_clubs(user)
     return ctx

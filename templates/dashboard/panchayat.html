@@ -3,7 +3,14 @@
 {% block content %}
 {% include "components/hero.html" %}
 
-<h1 class="h4 mb-1">{% trans "Panchayat Dashboard" %}</h1>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+  <h1 class="h4 mb-0">{% trans "Panchayat Dashboard" %}</h1>
+  {% if user.has_admin_readonly %}
+  <a class="btn btn-outline-primary btn-sm" href="{% url 'dashboard:home' %}?view=admin">
+    <svg class="me-1" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>{% trans "Admin Overview (Read-Only)" %}
+  </a>
+  {% endif %}
+</div>
 <p class="text-muted">{{ panchayat }}{% if my_books %} · {% trans "Your coupon books" %}: <span class="ticket-serial">{{ my_books }}</span>{% endif %}</p>
 {% include "components/amount_spotlight.html" with amount=amount distributed=distributed allocated=allocated %}
 <div class="row g-3 mb-3">
@@ -16,6 +23,8 @@
 </div>
 <div class="mb-3"><a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a></div>
 {% trans "Distribution progress" as gt %}{% include "components/goal_ring.html" with percent=percent distributed=distributed allocated=allocated title=gt %}
+
+{% include "components/clubs.html" with clubs=clubs show_full_link=True %}
 
 {% include "components/alerts.html" with alerts=alerts %}
 {% trans "Unit Coordinator-wise performance" as t %}{% trans "Unit Coordinator" as n %}{% trans "Unit" as s %}

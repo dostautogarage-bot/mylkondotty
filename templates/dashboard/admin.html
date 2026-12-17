@@ -3,6 +3,19 @@
 {% block content %}
 {% include "components/hero.html" %}
 
+{% if is_admin_readonly %}
+<div class="alert alert-info d-flex flex-wrap align-items-center justify-content-between mb-3 shadow-sm py-2 px-3 gap-2">
+  <div class="d-flex align-items-center gap-2">
+    <span class="badge text-bg-info text-dark">{% trans "Read-Only View" %}</span>
+    <span class="fw-semibold">{% trans "Admin Overview" %}</span>
+    <span class="text-muted small d-none d-md-inline">— {% trans "Read-only access granted by Admin." %}</span>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'dashboard:home' %}">
+    {% trans "Back to Area Dashboard" %}
+  </a>
+</div>
+{% endif %}
+
 <h1 class="h4 mb-3">{% trans "Admin Dashboard" %}</h1>
 {% include "components/amount_spotlight.html" with amount=amount distributed=distributed allocated=total %}
 <div class="row g-3 mb-3">
@@ -18,7 +31,7 @@
 </div>
 <div class="mb-3 d-flex flex-wrap gap-2 align-items-center">
   <a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a>
-  {% if to_approve %}<a class="btn btn-warning btn-sm" href="{% url 'collection:submissions' %}?status=pending">{% blocktrans with n=to_approve %}Requests awaiting your approval: {{ n }}{% endblocktrans %}</a>{% endif %}
+  {% if to_approve and not is_admin_readonly %}<a class="btn btn-warning btn-sm" href="{% url 'collection:submissions' %}?status=pending">{% blocktrans with n=to_approve %}Requests awaiting your approval: {{ n }}{% endblocktrans %}</a>{% endif %}
 </div>
 {% trans "Overall distribution" as gt %}{% include "components/goal_ring.html" with percent=percent distributed=distributed allocated=total title=gt %}
 
@@ -31,6 +44,8 @@
   <div class="col-12 col-lg-6">{% trans "Top 5 Area Coordinators" as t %}{% include "components/top_performers.html" with rows=top_pc title=t sub_attr="panchayat" %}</div>
   <div class="col-12 col-lg-6">{% trans "Top 5 Unit Coordinators" as t %}{% include "components/top_performers.html" with rows=top_units title=t sub_attr="unit_name" %}</div>
 </div>
+
+{% include "components/clubs.html" with clubs=clubs show_full_link=True %}
 
 {% include "components/alerts.html" with alerts=alerts %}
 {% trans "Admin-wise performance" as t %}{% trans "Admin" as n %}

@@ -26,6 +26,21 @@
 </div>
 {% trans "Distribution progress" as gt %}{% include "components/goal_ring.html" with percent=percent distributed=distributed allocated=allocated title=gt %}
 
+<div class="row g-3 mb-4">
+  <div class="col-12 col-lg-6">
+    {% trans "Top 10 Unit Coordinators" as t10u %}
+    {% trans "Top 10" as chip10 %}
+    {% include "components/top_performers.html" with rows=top_units title=t10u sub_attr="unit_name" chip=chip10 %}
+  </div>
+  <div class="col-12 col-lg-6">
+    {% trans "Top 10 Panchayats / Municipalities" as t10p %}
+    {% trans "Top 10" as chip10 %}
+    {% include "components/top_performers.html" with rows=top_panchayats title=t10p sub_attr="kind" chip=chip10 %}
+  </div>
+</div>
+
+{% include "components/clubs.html" with clubs=clubs show_full_link=True %}
+
 <form class="row g-2 mb-4" action="{% url 'search:search' %}" method="get">
   <div class="col-12 col-md-8"><input class="form-control" type="search" name="q" placeholder="{% trans 'Search coupon, name, phone…' %}"></div>
   <div class="col-auto"><button class="btn btn-outline-success">{% trans "Search" %}</button></div>

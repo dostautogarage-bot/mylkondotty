@@ -308,7 +308,7 @@ class RolePermissionTests(BaseCase):
             "reports:index": {Role.SUPER_ADMIN, Role.ADMIN, Role.PANCHAYAT},
             "reports:excel": {Role.SUPER_ADMIN, Role.ADMIN, Role.PANCHAYAT},
             "reports:pdf": {Role.SUPER_ADMIN, Role.ADMIN, Role.PANCHAYAT},
-            "core:settings": {Role.SUPER_ADMIN},
+            "core:settings": {Role.SUPER_ADMIN, Role.ADMIN},
             "collection:create": {Role.UNIT, Role.SUPER_ADMIN},
             "accounts:panchayat_create": {Role.ADMIN, Role.SUPER_ADMIN},
         }
@@ -322,16 +322,165 @@ class RolePermissionTests(BaseCase):
                 else:
                     self.assertEqual(status, 403, f"{name} as {role}")
 
-    def test_only_super_admin_sets_price(self):
-        self.login(self.admin1)
+    def test_admin_and_super_admin_can_update_settings(self):
+        self.login(self.pc1a)
         self.assertEqual(self.client.post(reverse("core:settings"), {"ticket_price": "5"}).status_code, 403)
-        self.login(self.super)
-        self.assertEqual(self.client.post(reverse("core:settings"), {"ticket_price": "250"}).status_code, 302)
+        self.login(self.admin1)
+        self.assertEqual(self.client.post(reverse("core:settings"), {"ticket_price": "250", "payment_window_enabled": "on"}).status_code, 302)
         from core.models import SiteSettings
         self.assertEqual(str(SiteSettings.current_price()), "250.00")
 
+    def test_super_admin_qr_code_and_payment_instructions(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        from core.models import SiteSettings
+
+        # Non-super admin cannot access settings
+        self.login(self.u1a)
+        self.assertEqual(self.client.get(reverse("core:settings")).status_code, 403)
+
+        # Give admin a phone number and make an entry so u1a has requestable money
+        self.admin1.phone = "+919876543210"
+        self.admin1.save(update_fields=["phone"])
+        self.entry(self.u1a, "Payer", quantity=1)
+
+        # Super admin uploads QR code, sets account holder name, and payment instructions
+        self.login(self.super)
+        gif = b"GIF89a\x01\x00\x01\x00\x80\x00\x00\xff\xff\xff\x00\x00\x00!\xf9\x04\x01\x00\x00\x00\x00,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;"
+        qr_file = SimpleUploadedFile("qr.gif", gif, content_type="image/gif")
+        instructions = "1. Scan QR with GPay.\n2. Pay amount.\n3. Enter UTR reference."
+
+        r = self.client.post(
+            reverse("core:settings"),
+            {
+                "ticket_price": "100",
+                "payment_window_enabled": "on",
+                "account_holder_name": "Kondotty Youth League",
+                "qr_code": qr_file,
+                "payment_instructions": instructions,
+            },
+        )
+        self.assertEqual(r.status_code, 302)
+
+        site = SiteSettings.load()
+        self.assertTrue(bool(site.qr_code))
+        self.assertEqual(site.account_holder_name, "Kondotty Youth League")
+        self.assertEqual(site.payment_instructions, instructions)
+
+        # Unit Coordinator sees QR code, account holder name, and admin contact details on submit money page
+        self.login(self.u1a)
+        r = self.client.get(reverse("collection:submission_new"))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, site.qr_code.url)
+        self.assertContains(r, "Kondotty Youth League")
+        self.assertContains(r, "Scan QR with GPay.")
+        self.assertContains(r, self.admin1.phone)
+
+        # Unit Coordinator sees QR info card on submissions list page
+        r = self.client.get(reverse("collection:submissions"))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, site.qr_code.url)
+
+        # Unit Coordinator submits money with optional payment screenshot
+        screenshot_file = SimpleUploadedFile("proof.gif", gif, content_type="image/gif")
+        import uuid
+        r = self.client.post(
+            reverse("collection:submission_new"),
+            {
+                "amount": "100",
+                "note": "Paid via UPI UTR 123456",
+                "payment_screenshot": screenshot_file,
+                "submission_key": str(uuid.uuid4()),
+            },
+        )
+        self.assertEqual(r.status_code, 302)
+        from collection.models import MoneySubmission
+        sub = MoneySubmission.objects.filter(unit_coordinator=self.u1a).first()
+        self.assertIsNotNone(sub)
+        self.assertTrue(bool(sub.payment_screenshot))
+
+        # Admin sees the submission and screenshot
+        self.login(self.admin1)
+        r = self.client.get(reverse("collection:submissions"))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, sub.payment_screenshot.url)
+
+        # Super Admin can remove the QR code
+        self.login(self.super)
+        r = self.client.post(
+            reverse("core:settings"),
+            {
+                "ticket_price": "100",
+                "payment_window_enabled": "on",
+                "account_holder_name": "Kondotty Youth League",
+                "clear_qr_code": "on",
+                "payment_instructions": "Pay in cash only.",
+            },
+        )
+        self.assertEqual(r.status_code, 302)
+        site = SiteSettings.load()
+        self.assertFalse(bool(site.qr_code))
+        self.assertEqual(site.payment_instructions, "Pay in cash only.")
+
     def test_no_other_roles_exist(self):
         self.assertEqual({r.value for r in Role}, {"super_admin", "admin", "panchayat", "unit"})
+
+    def test_area_coordinator_admin_readonly_privilege(self):
+        # By default, area coordinator has_admin_readonly is False
+        self.assertFalse(self.pc1a.has_admin_readonly)
+
+        # Non-privileged area coordinator visiting home?view=admin gets normal panchayat dashboard
+        self.login(self.pc1a)
+        r = self.client.get(reverse("dashboard:home"), {"view": "admin"})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Panchayat Dashboard")
+        self.assertNotContains(r, "Admin Overview (Read-Only)")
+
+        # Admin grants read-only Admin overview to pc1a via toggle
+        self.login(self.admin1)
+        r = self.client.post(reverse("accounts:toggle_admin_readonly", kwargs={"pk": self.pc1a.pk}))
+        self.assertEqual(r.status_code, 302)
+        self.pc1a.refresh_from_db()
+        self.assertTrue(self.pc1a.has_admin_readonly)
+
+        # Now pc1a visits dashboard home with view=admin and sees the Admin Overview (Read-Only)
+        self.login(self.pc1a)
+        r = self.client.get(reverse("dashboard:home"), {"view": "admin"})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Admin Dashboard")
+        self.assertContains(r, "Read-Only View")
+        self.assertContains(r, "Admin Overview")
+        self.assertContains(r, "Back to Area Dashboard")
+
+        # pc1a visits reports and sees the option to download Admin Overview report
+        r = self.client.get(reverse("reports:index"))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Admin Overview Report")
+
+        r_admin_rep = self.client.get(reverse("reports:index"), {"scope": "admin"})
+        self.assertEqual(r_admin_rep.status_code, 200)
+        self.assertContains(r_admin_rep, "All branches")
+
+        r_excel = self.client.get(reverse("reports:excel"), {"scope": "admin"})
+        self.assertEqual(r_excel.status_code, 200)
+
+        r_pdf = self.client.get(reverse("reports:pdf"), {"scope": "admin"})
+        self.assertEqual(r_pdf.status_code, 200)
+
+        # But pc1a CANNOT perform Admin write operations
+        # Cannot access Site Settings
+        r = self.client.get(reverse("core:settings"))
+        self.assertEqual(r.status_code, 403)
+
+        # Cannot decide money submissions
+        r = self.client.post(reverse("collection:submission_approve", kwargs={"pk": 1}))
+        self.assertEqual(r.status_code, 403)
+
+        # Admin can revoke the privilege via toggle
+        self.login(self.admin1)
+        r = self.client.post(reverse("accounts:toggle_admin_readonly", kwargs={"pk": self.pc1a.pk}))
+        self.assertEqual(r.status_code, 302)
+        self.pc1a.refresh_from_db()
+        self.assertFalse(self.pc1a.has_admin_readonly)
 
 
 class UserPhotoTests(BaseCase):
@@ -360,6 +509,21 @@ class UserPhotoTests(BaseCase):
         # Remove photo
         self.login(self.u1a)
         r = self.client.post(reverse("accounts:upload_photo"), {"remove_photo": "1"})
+        self.assertEqual(r.status_code, 302)
+        self.u1a.refresh_from_db()
+        self.assertFalse(bool(self.u1a.photo))
+
+    def test_upload_photo_size_limit(self):
+        import io
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        self.login(self.u1a)
+        buf = io.BytesIO()
+        img = Image.new("RGB", (2000, 2000), color="green")
+        img.save(buf, format="BMP")
+        large_photo = SimpleUploadedFile("large.bmp", buf.getvalue(), content_type="image/bmp")
+        r = self.client.post(reverse("accounts:upload_photo"), {"photo": large_photo})
         self.assertEqual(r.status_code, 302)
         self.u1a.refresh_from_db()
         self.assertFalse(bool(self.u1a.photo))

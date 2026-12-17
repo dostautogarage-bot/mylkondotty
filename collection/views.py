@@ -336,18 +336,26 @@ def submission_list(request):
     }
     if request.user.role == Role.UNIT:
         context["money"] = services.money_summary(request.user)
+        context["site_settings"] = SiteSettings.load()
     return render(request, "collection/submission_list.html", context)
 
 
 @role_required(Role.UNIT)
 def submission_create(request):
     money = services.money_summary(request.user)
-    form = MoneySubmissionForm(request.POST or None)
+    form = MoneySubmissionForm(request.POST or None, request.FILES or None)
+    site_settings = SiteSettings.load()
+    parent = request.user.parent
+    admin = parent.parent if parent and parent.parent and parent.parent.role == Role.ADMIN else None
     if request.method == "POST" and form.is_valid():
         c = form.cleaned_data
         try:
             _sub, created = services.request_submission(
-                request.user, amount=c["amount"], note=c["note"], submission_key=c["submission_key"]
+                request.user,
+                amount=c["amount"],
+                note=c["note"],
+                submission_key=c["submission_key"],
+                payment_screenshot=c.get("payment_screenshot"),
             )
         except ServiceError as exc:
             form.add_error(None, exc.message)
@@ -355,7 +363,16 @@ def submission_create(request):
             if created:
                 messages.success(request, _("Request sent. It is pending approval by your Admin."))
             return redirect("collection:submissions")
-    return render(request, "collection/submission_form.html", {"form": form, "money": money})
+    return render(
+        request,
+        "collection/submission_form.html",
+        {
+            "form": form,
+            "money": money,
+            "site_settings": site_settings,
+            "admin": admin,
+        },
+    )
 
 
 @role_required(Role.ADMIN)

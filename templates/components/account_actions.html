@@ -10,6 +10,21 @@ Needs the reallocate modal on the page (components/reallocate_modal.html).
     {% endif %}
     <li><a class="dropdown-item" href="{% url 'accounts:edit' u.pk %}">{% trans "Edit" %}</a></li>
     <li><a class="dropdown-item" href="{% url 'accounts:reset_password' u.pk %}">{% trans "Reset password" %}</a></li>
+    {% if u.role == 'panchayat' and user.role in 'super_admin,admin' %}
+      {% if user.role == 'super_admin' or u.parent_id == user.pk %}
+      <li>
+        <form method="post" action="{% url 'accounts:toggle_admin_readonly' u.pk %}">{% csrf_token %}
+          <button type="submit" class="dropdown-item">
+            {% if u.has_admin_readonly %}
+              {% trans "Revoke Admin Overview" %}
+            {% else %}
+              {% trans "Grant Admin Overview" %}
+            {% endif %}
+          </button>
+        </form>
+      </li>
+      {% endif %}
+    {% endif %}
     {% if u.books %}
       {% if user.role == 'super_admin' or u.parent_id == user.pk %}
       <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#confirmModal"

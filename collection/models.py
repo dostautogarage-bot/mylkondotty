@@ -69,6 +69,13 @@ class MoneySubmission(models.Model):
     admin = models.ForeignKey("accounts.User", on_delete=models.PROTECT, related_name="money_approvals")
     amount = models.DecimalField(_("Amount"), max_digits=12, decimal_places=2)
     note = models.CharField(_("Note"), max_length=200, blank=True)
+    payment_screenshot = models.ImageField(
+        _("Payment screenshot"),
+        upload_to="payment_screenshots/",
+        null=True,
+        blank=True,
+        help_text=_("Optional screenshot of the payment receipt or transaction confirmation."),
+    )
     status = models.CharField(_("Status"), max_length=10, choices=SubmissionStatus.choices, default=SubmissionStatus.PENDING)
     # Idempotency token for a form submission (prevents duplicate requests).
     submission_key = models.UUIDField(null=True, blank=True, editable=False)

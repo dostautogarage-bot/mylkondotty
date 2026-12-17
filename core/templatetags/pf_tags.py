@@ -67,8 +67,10 @@ def bs(bound_field):
     """Render a form field with the right Bootstrap 5 class for its widget."""
     widget = bound_field.field.widget
     input_type = getattr(widget, "input_type", "")
-    if input_type in ("radio", "checkbox"):
+    if input_type == "radio":
         css = "btn-check"
+    elif input_type == "checkbox":
+        css = "form-check-input"
     elif input_type == "select":
         css = "form-select"
     else:

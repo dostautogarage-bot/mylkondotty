@@ -24,24 +24,24 @@ msgstr ""
 msgid "Access denied"
 msgstr "പ്രവേശനം നിഷേധിച്ചു"
 
-#: accounts\views.py:145
+#: accounts\views.py:147
 msgid "Account “%(u)s” created."
 msgstr "അക്കൗണ്ട് “%(u)s” സൃഷ്ടിച്ചു."
 
-#: accounts\forms.py:137 accounts\models.py:10
+#: accounts\forms.py:147 accounts\models.py:10
 #: templates\accounts\directory.html:8
 msgid "Admin"
 msgstr "അഡ്മിൻ"
 
-#: templates\dashboard\admin.html:6
+#: templates\dashboard\admin.html:19
 msgid "Admin Dashboard"
 msgstr "അഡ്മിൻ ഡാഷ്ബോർഡ്"
 
-#: templates\dashboard\admin.html:36 templates\dashboard\super_admin.html:35
+#: templates\dashboard\admin.html:51 templates\dashboard\super_admin.html:37
 msgid "Admin-wise performance"
 msgstr "അഡ്മിൻ തിരിച്ചുള്ള പ്രകടനം"
 
-#: templates\components\bottom_nav.html:101
+#: templates\components\bottom_nav.html:108
 #: templates\components\nav_links.html:5
 msgid "Admins"
 msgstr "അഡ്മിനുകൾ"
@@ -50,7 +50,7 @@ msgstr "അഡ്മിനുകൾ"
 msgid "All"
 msgstr "എല്ലാം"
 
-#: templates\dashboard\panchayat.html:34
+#: templates\dashboard\panchayat.html:43
 msgid "All collections"
 msgstr "എല്ലാ പിരിവുകളും"
 
@@ -58,11 +58,11 @@ msgstr "എല്ലാ പിരിവുകളും"
 msgid "All notifications marked as read."
 msgstr "എല്ലാ അറിയിപ്പുകളും വായിച്ചതായി അടയാളപ്പെടുത്തി."
 
-#: templates\dashboard\panchayat.html:34 templates\dashboard\unit.html:52
+#: templates\dashboard\panchayat.html:43 templates\dashboard\unit.html:67
 msgid "All recipients"
 msgstr "എല്ലാ സ്വീകർത്താക്കളും"
 
-#: templates\components\bottom_nav.html:102
+#: templates\components\bottom_nav.html:109
 #: templates\components\nav_links.html:6
 #: templates\components\nav_links.html:20
 msgid "All users"
@@ -77,7 +77,7 @@ msgstr "അനുവദിച്ചത്"
 msgid "Allocated to Admin"
 msgstr "അഡ്മിന് അനുവദിച്ചു"
 
-#: templates\dashboard\admin.html:10 templates\dashboard\super_admin.html:13
+#: templates\dashboard\admin.html:23 templates\dashboard\super_admin.html:13
 msgid "Allocated to Admins"
 msgstr "അഡ്മിൻമാർക്ക് അനുവദിച്ചത്"
 
@@ -93,16 +93,16 @@ msgstr "യൂണിറ്റ് കോർഡിനേറ്റർക്ക് �
 msgid "Allocation status"
 msgstr "അനുവദിക്കൽ നില"
 
-#: collection\models.py:71 templates\collection\recipient_detail.html:28
-#: templates\collection\recipient_detail.html:30
+#: collection\models.py:70 templates\collection\recipient_detail.html:27
+#: templates\collection\recipient_detail.html:29
 msgid "Amount"
 msgstr "തുക"
 
-#: collection\services.py:303
+#: collection\services.py:335
 msgid "Amount Received: ₹%(v)s"
 msgstr "ലഭിച്ച തുക: ₹%(v)s"
 
-#: collection\models.py:37 templates\collection\collection_detail.html:32
+#: collection\models.py:36 templates\collection\collection_detail.html:32
 #: templates\collection\collection_done.html:30
 msgid "Amount collected"
 msgstr "പിരിച്ച തുക"
@@ -113,20 +113,21 @@ msgstr "പിരിച്ച തുക"
 msgid "Available"
 msgstr "ലഭ്യം"
 
-#: templates\errors\403.html:5 templates\errors\404.html:5
+#: templates\dashboard\clubs.html:9 templates\errors\403.html:5
+#: templates\errors\404.html:5
 msgid "Back to dashboard"
 msgstr "ഡാഷ്ബോർഡിലേക്ക് മടങ്ങുക"
 
-#: templates\components\bottom_nav.html:115
+#: templates\components\bottom_nav.html:122
 msgid "Branch users"
 msgstr "ബ്രാഞ്ച് ഉപയോക്താക്കൾ"
 
-#: templates\base.html:139 templates\accounts\account_edit.html:12
+#: templates\base.html:141 templates\accounts\account_edit.html:12
 #: templates\accounts\account_form.html:14
 msgid "Cancel"
 msgstr "റദ്ദാക്കുക"
 
-#: accounts\forms.py:85
+#: accounts\forms.py:95
 msgid "Choose an existing panchayat or enter a new name, not both."
 msgstr ""
 "നിലവിലുള്ള പഞ്ചായത്ത് തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ പുതിയ പേര് നൽകുക, രണ്ടും "
@@ -138,11 +139,11 @@ msgid "Collected"
 msgstr "പിരിച്ചത്"
 
 #: templates\collection\collection_detail.html:2
-#: templates\collection\collection_form.html:40
+#: templates\collection\collection_form.html:39
 msgid "Collection"
 msgstr "പിരിവ്"
 
-#: collection\forms.py:18 collection\models.py:38
+#: collection\forms.py:18 collection\models.py:37
 #: templates\collection\collection_detail.html:36
 msgid "Collection date"
 msgstr "പിരിവ് തീയതി"
@@ -167,11 +168,11 @@ msgid "Create account"
 msgstr "അക്കൗണ്ട് സൃഷ്ടിക്കുക"
 
 #: accounts\models.py:52 templates\accounts\account_list.html:20
-#: templates\accounts\account_list.html:37
+#: templates\accounts\account_list.html:40
 msgid "Created by"
 msgstr "സൃഷ്ടിച്ചത്"
 
-#: templates\core\settings.html:8
+#: templates\core\settings.html:14
 msgid "Current price"
 msgstr "നിലവിലെ വില"
 
@@ -180,19 +181,19 @@ msgstr "നിലവിലെ വില"
 msgid "Dashboard"
 msgstr "ഡാഷ്ബോർഡ്"
 
-#: templates\collection\recipient_detail.html:28
-#: templates\collection\recipient_detail.html:31
-#: templates\collection\submission_list.html:34
+#: templates\collection\recipient_detail.html:27
+#: templates\collection\recipient_detail.html:30
+#: templates\collection\submission_list.html:51
 msgid "Date"
 msgstr "തീയതി"
 
 #: templates\components\performance_table.html:16
 #: templates\components\performance_table.html:33
-#: templates\dashboard\admin.html:12
+#: templates\dashboard\admin.html:25
 msgid "Distributed"
 msgstr "വിതരണം ചെയ്തത്"
 
-#: templates\dashboard\panchayat.html:18 templates\dashboard\unit.html:27
+#: templates\dashboard\panchayat.html:25 templates\dashboard\unit.html:27
 msgid "Distribution progress"
 msgstr "വിതരണ പുരോഗതി"
 
@@ -200,11 +201,11 @@ msgstr "വിതരണ പുരോഗതി"
 msgid "Distribution status"
 msgstr "വിതരണ നില"
 
-#: templates\reports\index.html:17
+#: templates\reports\index.html:23
 msgid "Download Excel"
 msgstr "Excel ഡൗൺലോഡ് ചെയ്യുക"
 
-#: templates\reports\index.html:27
+#: templates\reports\index.html:33
 msgid "Download PDF"
 msgstr "PDF ഡൗൺലോഡ് ചെയ്യുക"
 
@@ -226,16 +227,11 @@ msgstr ""
 "ശരിയായ ഫോൺ നമ്പർ നൽകുക: 10 അക്ക ഇന്ത്യൻ മൊബൈൽ നമ്പർ, അല്ലെങ്കിൽ +<രാജ്യ "
 "കോഡ്><നമ്പർ>."
 
-#: accounts\forms.py:69
+#: accounts\forms.py:75
 msgid "Existing panchayat"
 msgstr "നിലവിലുള്ള പഞ്ചായത്ത്"
 
-#: collection\forms.py:33 collection\models.py:14
-#: templates\collection\collection_detail.html:47
-msgid "Full address"
-msgstr "പൂർണ്ണ വിലാസം"
-
-#: accounts\forms.py:56 accounts\forms.py:176 accounts\models.py:43
+#: accounts\forms.py:56 accounts\forms.py:186 accounts\models.py:43
 msgid "Full name"
 msgstr "പൂർണ്ണ പേര്"
 
@@ -252,7 +248,7 @@ msgstr "ആദ്യ പാസ്‌വേഡ്"
 msgid "Invalid username or password."
 msgstr "ഉപയോക്തൃനാമമോ പാസ്‌വേഡോ തെറ്റാണ്."
 
-#: templates\components\bottom_nav.html:144
+#: templates\components\bottom_nav.html:151
 #: templates\components\language_switch.html:6
 msgid "Language"
 msgstr "ഭാഷ"
@@ -261,7 +257,7 @@ msgstr "ഭാഷ"
 msgid "Log in"
 msgstr "ലോഗിൻ ചെയ്യുക"
 
-#: templates\base.html:77 templates\components\bottom_nav.html:151
+#: templates\base.html:77 templates\components\bottom_nav.html:158
 msgid "Log out"
 msgstr "ലോഗ് ഔട്ട്"
 
@@ -277,7 +273,7 @@ msgstr "എല്ലാം വായിച്ചതായി അടയാളപ�
 msgid "Mark as read"
 msgstr "വായിച്ചതായി അടയാളപ്പെടുത്തുക"
 
-#: templates\search\results.html:37
+#: templates\search\results.html:36
 msgid "Matching records"
 msgstr "പൊരുത്തപ്പെടുന്ന റെക്കോർഡുകൾ"
 
@@ -285,11 +281,11 @@ msgstr "പൊരുത്തപ്പെടുന്ന റെക്കോർ�
 msgid "My Dashboard"
 msgstr "എന്റെ ഡാഷ്ബോർഡ്"
 
-#: templates\components\nav_links.html:35
+#: templates\components\nav_links.html:36
 msgid "My collections"
 msgstr "എന്റെ പിരിവുകൾ"
 
-#: accounts\forms.py:236 templates\accounts\account_list.html:17
+#: accounts\forms.py:256 templates\accounts\account_list.html:17
 #: templates\accounts\account_list.html:25
 msgid "Name"
 msgstr "പേര്"
@@ -305,7 +301,7 @@ msgstr "പുതിയ എൻട്രി"
 msgid "New panchayat"
 msgstr "പുതിയ പഞ്ചായത്ത്"
 
-#: accounts\forms.py:231
+#: accounts\forms.py:251
 msgid "New password"
 msgstr "പുതിയ പാസ്‌വേഡ്"
 
@@ -313,7 +309,7 @@ msgstr "പുതിയ പാസ്‌വേഡ്"
 msgid "New recipient & collection"
 msgstr "പുതിയ സ്വീകർത്താവും പിരിവും"
 
-#: templates\accounts\account_list.html:44
+#: templates\accounts\account_list.html:47
 msgid "No accounts yet."
 msgstr "ഇതുവരെ അക്കൗണ്ടുകളില്ല."
 
@@ -321,7 +317,7 @@ msgstr "ഇതുവരെ അക്കൗണ്ടുകളില്ല."
 msgid "No data yet."
 msgstr "ഇതുവരെ ഡാറ്റയില്ല."
 
-#: templates\dashboard\panchayat.html:32 templates\dashboard\unit.html:41
+#: templates\dashboard\panchayat.html:41 templates\dashboard\unit.html:56
 msgid "No entries yet."
 msgstr "ഇതുവരെ എൻട്രികളില്ല."
 
@@ -333,7 +329,7 @@ msgstr "അറിയിപ്പുകളില്ല."
 msgid "No panchayats yet."
 msgstr "ഇതുവരെ പഞ്ചായത്തുകളില്ല."
 
-#: templates\dashboard\unit.html:50
+#: templates\dashboard\unit.html:65
 msgid "No recipients yet."
 msgstr "ഇതുവരെ സ്വീകർത്താക്കളില്ല."
 
@@ -349,11 +345,11 @@ msgstr "റെക്കോർഡുകളില്ല."
 msgid "No subordinates yet. Create accounts first."
 msgstr "ഇതുവരെ ഉപ അക്കൗണ്ടുകളില്ല. ആദ്യം അക്കൗണ്ടുകൾ സൃഷ്ടിക്കുക."
 
-#: templates\accounts\directory.html:45
+#: templates\accounts\directory.html:48
 msgid "No users."
 msgstr "ഉപയോക്താക്കളില്ല."
 
-#: templates\accounts\account_list.html:58
+#: templates\accounts\account_list.html:61
 msgid "None"
 msgstr "ഒന്നുമില്ല"
 
@@ -369,7 +365,8 @@ msgstr "വിതരണം ചെയ്തിട്ടില്ല"
 msgid "Not found"
 msgstr "കണ്ടെത്തിയില്ല"
 
-#: templates\collection\collection_form.html:43 templates\core\settings.html:8
+#: templates\collection\collection_form.html:42
+#: templates\core\settings.html:14
 msgid "Not set"
 msgstr "സജ്ജമാക്കിയിട്ടില്ല"
 
@@ -378,12 +375,12 @@ msgstr "സജ്ജമാക്കിയിട്ടില്ല"
 msgid "Not yet allocated down"
 msgstr "താഴേക്ക് അനുവദിക്കാത്തത്"
 
-#: templates\dashboard\admin.html:14
+#: templates\dashboard\admin.html:27
 msgid "Not yet given to Area Coordinators"
 msgstr "ഏരിയ കോർഡിനേറ്റർമാർക്ക് ഇതുവരെ നൽകാത്തത്"
 
-#: templates\base.html:53 templates\components\bottom_nav.html:93
-#: templates\components\nav_links.html:40
+#: templates\base.html:53 templates\components\bottom_nav.html:100
+#: templates\components\nav_links.html:42
 msgid "Notifications"
 msgstr "അറിയിപ്പുകൾ"
 
@@ -391,11 +388,11 @@ msgstr "അറിയിപ്പുകൾ"
 msgid "Only Unit Coordinators can record collections."
 msgstr "യൂണിറ്റ് കോർഡിനേറ്റർമാർക്ക് മാത്രമേ പിരിവ് രേഖപ്പെടുത്താൻ കഴിയൂ."
 
-#: templates\accounts\account_list.html:53
+#: templates\accounts\account_list.html:56
 msgid "Other Area Coordinators in your panchayat"
 msgstr "നിങ്ങളുടെ പഞ്ചായത്തിലെ മറ്റ് ഏരിയ കോർഡിനേറ്റർമാർ"
 
-#: templates\dashboard\admin.html:23 templates\dashboard\super_admin.html:22
+#: templates\dashboard\admin.html:36 templates\dashboard\super_admin.html:22
 msgid "Overall distribution"
 msgstr "മൊത്തം വിതരണം"
 
@@ -403,37 +400,37 @@ msgstr "മൊത്തം വിതരണം"
 msgid "Pagination"
 msgstr "പേജ് തിരിക്കൽ"
 
-#: accounts\forms.py:221 accounts\models.py:61 accounts\models.py:169
+#: accounts\forms.py:241 accounts\models.py:61 accounts\models.py:174
 msgid "Panchayat"
 msgstr "പഞ്ചായത്ത്"
 
-#: accounts\forms.py:148 accounts\models.py:11
+#: accounts\forms.py:158 accounts\models.py:11
 #: templates\accounts\directory.html:9
 msgid "Area Coordinator"
 msgstr "ഏരിയ കോർഡിനേറ്റർ"
 
-#: templates\dashboard\admin.html:40 templates\dashboard\super_admin.html:39
+#: templates\dashboard\admin.html:55 templates\dashboard\super_admin.html:41
 msgid "Area Coordinator-wise performance"
 msgstr "ഏരിയ കോർഡിനേറ്റർ തിരിച്ചുള്ള പ്രകടനം"
 
-#: templates\components\bottom_nav.html:114
+#: templates\components\bottom_nav.html:121
 #: templates\components\nav_links.html:19
 msgid "Area Coordinators"
 msgstr "ഏരിയ കോർഡിനേറ്റർമാർ"
 
-#: templates\dashboard\panchayat.html:23
+#: templates\dashboard\panchayat.html:32
 msgid "Area Coordinators in this panchayat"
 msgstr "ഈ പഞ്ചായത്തിലെ ഏരിയ കോർഡിനേറ്റർമാർ"
 
-#: templates\dashboard\panchayat.html:6
+#: templates\dashboard\panchayat.html:7
 msgid "Panchayat Dashboard"
 msgstr "പഞ്ചായത്ത് ഡാഷ്ബോർഡ്"
 
-#: accounts\views.py:281
+#: accounts\views.py:306
 msgid "Panchayat created."
 msgstr "പഞ്ചായത്ത് സൃഷ്ടിച്ചു."
 
-#: accounts\models.py:172
+#: accounts\models.py:177
 msgid "Panchayat name"
 msgstr "പഞ്ചായത്തിന്റെ പേര്"
 
@@ -441,21 +438,21 @@ msgstr "പഞ്ചായത്തിന്റെ പേര്"
 msgid "Panchayat name is required."
 msgstr "പഞ്ചായത്തിന്റെ പേര് ആവശ്യമാണ്."
 
-#: accounts\views.py:312
+#: accounts\views.py:337
 msgid "Panchayat updated."
 msgstr "പഞ്ചായത്ത് പുതുക്കി."
 
-#: templates\dashboard\admin.html:38 templates\dashboard\super_admin.html:37
+#: templates\dashboard\admin.html:53 templates\dashboard\super_admin.html:39
 msgid "Panchayat-wise performance"
 msgstr "പഞ്ചായത്ത് തിരിച്ചുള്ള പ്രകടനം"
 
-#: collection\services.py:305
+#: collection\services.py:337
 msgid "Panchayat: %(v)s"
 msgstr "പഞ്ചായത്ത്: %(v)s"
 
 #: templates\accounts\panchayat_list.html:2
 #: templates\accounts\panchayat_list.html:5
-#: templates\components\bottom_nav.html:103
+#: templates\components\bottom_nav.html:110
 msgid "Panchayats"
 msgstr "പഞ്ചായത്തുകൾ"
 
@@ -463,11 +460,11 @@ msgstr "പഞ്ചായത്തുകൾ"
 msgid "Password"
 msgstr "പാസ്‌വേഡ്"
 
-#: accounts\views.py:170
+#: accounts\views.py:172
 msgid "Password for “%(u)s” has been reset."
 msgstr "“%(u)s” ന്റെ പാസ്‌വേഡ് പുനഃക്രമീകരിച്ചു."
 
-#: collection\services.py:304
+#: collection\services.py:336
 msgid "Payment Date: %(v)s"
 msgstr "പണമടച്ച തീയതി: %(v)s"
 
@@ -492,11 +489,11 @@ msgstr "പുരോഗതി"
 msgid "Read"
 msgstr "വായിച്ചു"
 
-#: templates\dashboard\unit.html:34
+#: templates\dashboard\unit.html:49
 msgid "Recent collection entries"
 msgstr "സമീപകാല പിരിവ് എൻട്രികൾ"
 
-#: templates\dashboard\panchayat.html:26
+#: templates\dashboard\panchayat.html:35
 msgid "Recent recipient entries"
 msgstr "സമീപകാല സ്വീകർത്താവ് എൻട്രികൾ"
 
@@ -506,11 +503,11 @@ msgstr "സമീപകാല സ്വീകർത്താവ് എൻട്�
 msgid "Recipient"
 msgstr "സ്വീകർത്താവ്"
 
-#: collection\services.py:302
+#: collection\services.py:334
 msgid "Recipient Name: %(v)s"
 msgstr "സ്വീകർത്താവിന്റെ പേര്: %(v)s"
 
-#: templates\dashboard\unit.html:44
+#: templates\dashboard\unit.html:59
 msgid "Recipient list"
 msgstr "സ്വീകർത്താക്കളുടെ പട്ടിക"
 
@@ -521,7 +518,7 @@ msgstr "സ്വീകർത്താവിന്റെ പേര്"
 
 #: templates\collection\recipient_list.html:2
 #: templates\collection\recipient_list.html:5
-#: templates\components\bottom_nav.html:106
+#: templates\components\bottom_nav.html:113
 msgid "Recipients"
 msgstr "സ്വീകർത്താക്കൾ"
 
@@ -529,13 +526,13 @@ msgstr "സ്വീകർത്താക്കൾ"
 msgid "Record updated."
 msgstr "റെക്കോർഡ് പുതുക്കി."
 
-#: templates\collection\collection_detail.html:51
+#: templates\collection\collection_detail.html:50
 msgid "Recorded"
 msgstr "രേഖപ്പെടുത്തിയത്"
 
 #: templates\components\performance_table.html:17
 #: templates\components\performance_table.html:34
-#: templates\dashboard\panchayat.html:12
+#: templates\dashboard\panchayat.html:19
 msgid "Remaining"
 msgstr "ബാക്കി"
 
@@ -549,8 +546,8 @@ msgid "Rename panchayat"
 msgstr "പഞ്ചായത്തിന്റെ പേര് മാറ്റുക"
 
 #: templates\components\bottom_nav.html:36
-#: templates\components\bottom_nav.html:109
-#: templates\components\bottom_nav.html:118
+#: templates\components\bottom_nav.html:116
+#: templates\components\bottom_nav.html:125
 msgid "Reports"
 msgstr "റിപ്പോർട്ടുകൾ"
 
@@ -565,18 +562,18 @@ msgid "Reset password: %(u)s"
 msgstr "പാസ്‌വേഡ് പുനഃക്രമീകരിക്കുക: %(u)s"
 
 #: accounts\models.py:49 templates\accounts\directory.html:28
-#: templates\accounts\directory.html:41
+#: templates\accounts\directory.html:44
 msgid "Role"
 msgstr "പദവി"
 
 #: templates\accounts\panchayat_form.html:10
-#: templates\accounts\unit_form.html:10 templates\core\settings.html:12
+#: templates\accounts\unit_form.html:10 templates\tickets\configure.html:12
 msgid "Save"
 msgstr "സേവ് ചെയ്യുക"
 
 #: templates\accounts\account_edit.html:11
-#: templates\collection\collection_form.html:81
-#: templates\collection\recipient_form.html:17
+#: templates\collection\collection_form.html:75
+#: templates\collection\recipient_form.html:16
 msgid "Save changes"
 msgstr "മാറ്റങ്ങൾ സേവ് ചെയ്യുക"
 
@@ -588,7 +585,7 @@ msgstr "സേവ് ചെയ്തു"
 msgid "Saved successfully"
 msgstr "വിജയകരമായി സേവ് ചെയ്തു"
 
-#: templates\reports\index.html:7
+#: templates\reports\index.html:13
 msgid "Scope"
 msgstr "പരിധി"
 
@@ -596,19 +593,19 @@ msgstr "പരിധി"
 msgid "Search"
 msgstr "തിരയുക"
 
-#: accounts\forms.py:87 accounts\services.py:201
+#: accounts\forms.py:97 accounts\services.py:202
 msgid "Select an existing panchayat or enter a new panchayat name."
 msgstr ""
 "നിലവിലുള്ള പഞ്ചായത്ത് തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ പുതിയ പഞ്ചായത്തിന്റെ പേര് "
 "നൽകുക."
 
-#: templates\collection\collection_detail.html:58
+#: templates\collection\collection_detail.html:57
 #: templates\collection\collection_done.html:42
 msgid "Share Receipt on WhatsApp"
 msgstr "രസീത് വാട്സ്ആപ്പിൽ പങ്കിടുക"
 
-#: collection\models.py:73 templates\collection\submission_list.html:36
-#: templates\collection\submission_list.html:50
+#: collection\models.py:79 templates\collection\submission_list.html:53
+#: templates\collection\submission_list.html:72
 msgid "Status"
 msgstr "നില"
 
@@ -620,7 +617,7 @@ msgstr "സൂപ്പർ അഡ്മിൻ"
 msgid "Super Admin Dashboard"
 msgstr "സൂപ്പർ അഡ്മിൻ ഡാഷ്ബോർഡ്"
 
-#: collection\services.py:308
+#: collection\services.py:340
 msgid "Thank you for your contribution."
 msgstr "നിങ്ങളുടെ സംഭാവനയ്ക്ക് നന്ദി."
 
@@ -640,7 +637,7 @@ msgstr "ഈ അക്കൗണ്ട് സജീവമല്ല."
 msgid "This field is required."
 msgstr "ഈ ഫീൽഡ് ആവശ്യമാണ്."
 
-#: accounts\services.py:184 accounts\services.py:247 accounts\services.py:213
+#: accounts\services.py:184 accounts\services.py:249 accounts\services.py:214
 msgid "This username is already taken."
 msgstr "ഈ ഉപയോക്തൃനാമം ഇതിനകം ഉപയോഗത്തിലാണ്."
 
@@ -650,35 +647,35 @@ msgstr "ഈ ഉപയോക്തൃനാമം ഇതിനകം ഉപയോ
 msgid "Total collected"
 msgstr "ആകെ പിരിച്ചത്"
 
-#: templates\dashboard\admin.html:11 templates\dashboard\super_admin.html:14
+#: templates\dashboard\admin.html:24 templates\dashboard\super_admin.html:14
 msgid "Unallocated"
 msgstr "അനുവദിക്കാത്തത്"
 
-#: templates\dashboard\admin.html:13 templates\dashboard\super_admin.html:16
+#: templates\dashboard\admin.html:26 templates\dashboard\super_admin.html:16
 msgid "Undistributed"
 msgstr "വിതരണം ചെയ്യാത്തത്"
 
-#: accounts\forms.py:94 accounts\models.py:70
+#: accounts\forms.py:104 accounts\models.py:70
 #: templates\accounts\unit_form.html:2
 msgid "Unit"
 msgstr "യൂണിറ്റ്"
 
-#: accounts\models.py:12 collection\forms.py:116
+#: accounts\models.py:12 collection\forms.py:112
 #: templates\accounts\directory.html:10
 msgid "Unit Coordinator"
 msgstr "യൂണിറ്റ് കോർഡിനേറ്റർ"
 
-#: templates\dashboard\admin.html:42 templates\dashboard\panchayat.html:21
-#: templates\dashboard\super_admin.html:41
+#: templates\dashboard\admin.html:57 templates\dashboard\panchayat.html:30
+#: templates\dashboard\super_admin.html:43
 msgid "Unit Coordinator-wise performance"
 msgstr "യൂണിറ്റ് കോർഡിനേറ്റർ തിരിച്ചുള്ള പ്രകടനം"
 
-#: templates\components\bottom_nav.html:121
-#: templates\components\nav_links.html:28
+#: templates\components\bottom_nav.html:128
+#: templates\components\nav_links.html:29
 msgid "Unit Coordinators"
 msgstr "യൂണിറ്റ് കോർഡിനേറ്റർമാർ"
 
-#: accounts\forms.py:209 accounts\models.py:78 accounts\models.py:196
+#: accounts\forms.py:229 accounts\models.py:78 accounts\models.py:201
 msgid "Unit name"
 msgstr "യൂണിറ്റിന്റെ പേര്"
 
@@ -686,7 +683,7 @@ msgstr "യൂണിറ്റിന്റെ പേര്"
 msgid "Unit name is required."
 msgstr "യൂണിറ്റിന്റെ പേര് ആവശ്യമാണ്."
 
-#: collection\services.py:306
+#: collection\services.py:338
 msgid "Unit: %(v)s"
 msgstr "യൂണിറ്റ്: %(v)s"
 
@@ -694,7 +691,7 @@ msgstr "യൂണിറ്റ്: %(v)s"
 msgid "Unread"
 msgstr "വായിക്കാത്തത്"
 
-#: templates\collection\collection_detail.html:51
+#: templates\collection\collection_detail.html:50
 msgid "Updated"
 msgstr "പുതുക്കിയത്"
 
@@ -702,11 +699,11 @@ msgstr "പുതുക്കിയത്"
 msgid "User directory"
 msgstr "ഉപയോക്തൃ ഡയറക്ടറി"
 
-#: accounts\forms.py:12 accounts\forms.py:57 accounts\forms.py:177
+#: accounts\forms.py:12 accounts\forms.py:57 accounts\forms.py:187
 msgid "Username"
 msgstr "ഉപയോക്തൃനാമം"
 
-#: accounts\services.py:182 accounts\services.py:245
+#: accounts\services.py:182 accounts\services.py:247
 msgid "Username is required."
 msgstr "ഉപയോക്തൃനാമം ആവശ്യമാണ്."
 
@@ -714,7 +711,7 @@ msgstr "ഉപയോക്തൃനാമം ആവശ്യമാണ്."
 msgid "Users"
 msgstr "ഉപയോക്താക്കൾ"
 
-#: templates\collection\recipient_detail.html:32
+#: templates\collection\recipient_detail.html:31
 #: templates\collection\recipient_list.html:36
 #: templates\components\collection_table.html:20
 msgid "View"
@@ -732,6 +729,7 @@ msgstr ""
 "രസീത് സന്ദേശം പൂരിപ്പിച്ച നിലയിൽ വാട്സ്ആപ്പ് തുറക്കും. പരിശോധിച്ച് Send "
 "അമർത്തുക."
 
+#: templates\components\clubs.html:69
 #: templates\components\performance_table.html:29
 msgid "You"
 msgstr "നിങ്ങൾ"
@@ -748,7 +746,7 @@ msgstr "ഈ റെക്കോർഡ് തിരുത്താൻ കഴിയ
 msgid "You cannot modify this panchayat."
 msgstr "ഈ പഞ്ചായത്ത് മാറ്റാൻ കഴിയില്ല."
 
-#: accounts\services.py:222
+#: accounts\services.py:223
 msgid "You cannot reset the password of this account."
 msgstr "ഈ അക്കൗണ്ടിന്റെ പാസ്‌വേഡ് പുനഃക്രമീകരിക്കാൻ കഴിയില്ല."
 
@@ -760,7 +758,7 @@ msgstr "ഈ സ്വീകർത്താവിനെ ഉപയോഗിക്�
 msgid "You do not have permission to view this page."
 msgstr "ഈ പേജ് കാണാൻ നിങ്ങൾക്ക് അനുമതിയില്ല."
 
-#: accounts\forms.py:69
+#: accounts\forms.py:75
 msgid "— Select existing panchayat —"
 msgstr "— നിലവിലുള്ള പഞ്ചായത്ത് തിരഞ്ഞെടുക്കുക —"
 
@@ -769,302 +767,321 @@ msgid ""
 "A unit with this name already exists in this panchayat. Select the existing "
 "unit instead."
 msgstr ""
+"ഈ പഞ്ചായത്തിൽ ഈ പേരിൽ ഒരു യൂണിറ്റ് നിലവിലുണ്ട്. പകരം നിലവിലുള്ള യൂണിറ്റ് "
+"തിരഞ്ഞെടുക്കുക."
 
-#: accounts\views.py:227
+#: accounts\views.py:252
 msgid "Account “%(u)s” deleted."
-msgstr ""
+msgstr "അക്കൗണ്ട് “%(u)s” ഇല്ലാതാക്കി."
 
-#: accounts\views.py:210
+#: accounts\views.py:216
 msgid "Account “%(u)s” updated."
-msgstr ""
+msgstr "അക്കൗണ്ട് “%(u)s” പുതുക്കി."
 
 #: templates\accounts\unit_list.html:13
 msgid "All panchayats"
-msgstr ""
+msgstr "എല്ലാ പഞ്ചായത്തുകളും"
 
 #: templates\collection\collection_list.html:9
 #: templates\collection\recipient_list.html:13
 msgid "All units"
-msgstr ""
+msgstr "എല്ലാ യൂണിറ്റുകളും"
 
-#: templates\components\account_actions.html:27
+#: templates\components\account_actions.html:42
 msgid "Are you sure you want to delete %(n)s? This cannot be undone."
-msgstr ""
+msgstr "%(n)s ഇല്ലാതാക്കാൻ തീർച്ചയാണോ? ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല."
 
 #: templates\pwa\offline.html:24
 msgid ""
 "Check your internet connection and try again. Your data is safe and nothing "
 "has been lost."
 msgstr ""
+"നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക. നിങ്ങളുടെ "
+"വിവരങ്ങൾ സുരക്ഷിതമാണ്."
 
-#: accounts\forms.py:107
+#: accounts\forms.py:117
 msgid "Choose an existing unit or enter a new name, not both."
 msgstr ""
+"നിലവിലുള്ള യൂണിറ്റ് തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ പുതിയ പേര് നൽകുക, രണ്ടും "
+"ഒന്നിച്ച് ചെയ്യരുത്."
 
 #: templates\accounts\account_list.html:11
 #: templates\accounts\directory.html:18
 #: templates\accounts\panchayat_list.html:11
 msgid "Clear"
-msgstr ""
+msgstr "മായ്ക്കുക"
 
-#: templates\base.html:135 templates\components\bottom_nav.html:78
+#: templates\base.html:137 templates\components\bottom_nav.html:78
 #: templates\components\hero.html:39
 msgid "Close"
-msgstr ""
+msgstr "അടയ്ക്കുക"
 
 #: templates\accounts\unit_list.html:22 templates\accounts\unit_list.html:28
 msgid "Coordinators"
-msgstr ""
+msgstr "കോർഡിനേറ്റർമാർ"
 
-#: templates\base.html:140 templates\base.html:140
+#: templates\base.html:142 templates\base.html:142
 #: templates\accounts\panchayat_list.html:26
 msgid "Delete"
-msgstr ""
+msgstr "ഇല്ലാതാക്കുക"
 
-#: templates\components\account_actions.html:26
+#: templates\components\account_actions.html:41
 msgid "Delete account"
-msgstr ""
+msgstr "അക്കൗണ്ട് ഇല്ലാതാക്കുക"
 
 #: templates\collection\collection_detail.html:14
 #: templates\components\collection_table.html:25
 msgid "Delete collection"
-msgstr ""
+msgstr "കളക്ഷൻ ഇല്ലാതാക്കുക"
 
 #: templates\accounts\panchayat_list.html:25
 msgid "Delete panchayat"
-msgstr ""
+msgstr "പഞ്ചായത്ത് ഇല്ലാതാക്കുക"
 
 #: templates\collection\recipient_detail.html:14
 #: templates\collection\recipient_list.html:41
 msgid "Delete recipient"
-msgstr ""
+msgstr "സ്വീകർത്താവിനെ ഇല്ലാതാക്കുക"
 
 #: templates\accounts\unit_list.html:35
 msgid ""
 "Delete the unit %(n)s? This is refused while a Unit Coordinator is assigned "
 "to it."
 msgstr ""
+"യൂണിറ്റ് %(n)s ഇല്ലാതാക്കണോ? ഒരു യൂണിറ്റ് കോർഡിനേറ്ററെ "
+"ചുമതലപ്പെടുത്തിയിട്ടുണ്ടെങ്കിൽ ഇത് അനുവദിക്കില്ല."
 
 #: templates\accounts\unit_list.html:34
 msgid "Delete unit"
-msgstr ""
+msgstr "യൂണിറ്റ് ഇല്ലാതാക്കുക"
 
 #: templates\accounts\account_edit.html:2
 msgid "Edit account"
-msgstr ""
+msgstr "അക്കൗണ്ട് എഡിറ്റ് ചെയ്യുക"
 
 #: templates\accounts\account_edit.html:5
 msgid "Edit account: %(u)s"
-msgstr ""
+msgstr "അക്കൗണ്ട് എഡിറ്റ് ചെയ്യുക: %(u)s"
 
 #: templates\collection\recipient_form.html:2
 msgid "Edit recipient"
-msgstr ""
+msgstr "സ്വീകർത്താവിനെ എഡിറ്റ് ചെയ്യുക"
 
 #: templates\collection\recipient_form.html:5
 msgid "Edit recipient · %(n)s"
-msgstr ""
+msgstr "സ്വീകർത്താവിനെ എഡിറ്റ് ചെയ്യുക · %(n)s"
 
 #: templates\accounts\unit_list.html:18
 #: templates\collection\recipient_list.html:18
 msgid "Filter"
-msgstr ""
+msgstr "ഫിൽട്ടർ"
 
-#: accounts\services.py:243
+#: accounts\services.py:245
 msgid "Full name is required."
-msgstr ""
+msgstr "പൂർണ്ണമായ പേര് നൽകണം."
 
-#: templates\base.html:71 templates\components\bottom_nav.html:149
+#: templates\base.html:71 templates\components\bottom_nav.html:156
 msgid "Install app"
-msgstr ""
+msgstr "ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക"
 
-#: accounts\models.py:170
+#: accounts\models.py:175
 msgid "Municipality"
 msgstr "നഗരസഭ"
 
 #: templates\accounts\unit_form.html:5 templates\accounts\unit_list.html:6
 msgid "New unit"
-msgstr ""
+msgstr "പുതിയ യൂണിറ്റ്"
 
 #: templates\components\pagination.html:22
 msgid "Next"
-msgstr ""
+msgstr "അടുത്തത്"
 
 #: templates\components\top_performers.html:30
 msgid "No collections yet."
-msgstr ""
+msgstr "കളക്ഷനുകൾ ഒന്നും ലഭ്യമല്ല."
 
 #: templates\accounts\unit_list.html:39
 msgid "No units yet."
-msgstr ""
+msgstr "യൂണിറ്റുകൾ ഒന്നും ലഭ്യമല്ല."
 
-#: accounts\forms.py:95
+#: accounts\forms.py:105
 msgid "Or create a new unit"
-msgstr ""
+msgstr "അല്ലെങ്കിൽ ഒരു പുതിയ യൂണിറ്റ് ഉണ്ടാക്കുക"
 
-#: accounts\views.py:298
+#: accounts\views.py:323
 msgid "Panchayat “%(p)s” deleted."
-msgstr ""
+msgstr "പഞ്ചായത്ത് “%(p)s” ഇല്ലാതാക്കി."
 
 #: templates\accounts\account_form.html:11
 msgid ""
 "Pick an existing unit, or type a new name to create one. Duplicate names are"
 " rejected."
 msgstr ""
+"നിലവിലുള്ള ഒരു യൂണിറ്റ് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ പുതിയ പേര് ടൈപ്പ് "
+"ചെയ്യുക. ഇരട്ടപ്പേരുകൾ നിരസിക്കപ്പെടും."
 
 #: templates\components\pagination.html:9
 msgid "Previous"
-msgstr ""
+msgstr "മുമ്പത്തേത്"
 
 #: collection\views.py:241
 msgid "Recipient updated."
-msgstr ""
+msgstr "സ്വീകർത്താവിന്റെ വിവരങ്ങൾ പുതുക്കി."
 
-#: templates\components\account_actions.html:17
+#: templates\components\account_actions.html:32
 #: templates\tickets\allocation_overview.html:53
 #: templates\tickets\allocation_overview.html:54
 msgid "Release"
-msgstr ""
+msgstr "റിലീസ് ചെയ്യുക"
 
 #: templates\accounts\unit_form.html:5
 msgid "Rename unit"
-msgstr ""
+msgstr "യൂണിറ്റിന്റെ പേര് മാറ്റുക"
 
 #: templates\accounts\account_list.html:9 templates\accounts\directory.html:16
 msgid "Search name, username, unit or panchayat"
-msgstr ""
+msgstr "പേര്, യൂസർനെയിം, യൂണിറ്റ് അല്ലെങ്കിൽ പഞ്ചായത്ത് തിരയുക"
 
 #: templates\accounts\unit_list.html:9
 msgid "Search unit or panchayat"
-msgstr ""
+msgstr "യൂണിറ്റ് അല്ലെങ്കിൽ പഞ്ചായത്ത് തിരയുക"
 
-#: accounts\forms.py:170 accounts\services.py:154
+#: accounts\forms.py:180 accounts\services.py:154
 msgid "Select a unit from this panchayat."
-msgstr ""
+msgstr "ഈ പഞ്ചായത്തിൽ നിന്ന് ഒരു യൂണിറ്റ് തിരഞ്ഞെടുക്കുക."
 
-#: accounts\forms.py:109 accounts\services.py:158
+#: accounts\forms.py:119 accounts\services.py:158
 msgid "Select an existing unit or enter a new unit name."
 msgstr ""
+"നിലവിലുള്ള ഒരു യൂണിറ്റ് തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ പുതിയ യൂണിറ്റ് പേര് നൽകുക."
 
 #: templates\components\pagination.html:25
 msgid "Showing %(a)s–%(b)s of %(total)s"
-msgstr ""
+msgstr "%(total)s ൽ %(a)s–%(b)s കാണിക്കുന്നു"
 
 #: templates\base.html:36
 msgid "Skip to content"
-msgstr ""
+msgstr "ഉള്ളടക്കത്തിലേക്ക് പോകുക"
 
-#: templates\dashboard\admin.html:31 templates\dashboard\super_admin.html:30
+#: templates\dashboard\admin.html:44 templates\dashboard\super_admin.html:30
 msgid "Top 5 Area Coordinators"
-msgstr ""
+msgstr "മികച്ച 5 ഏരിയ കോർഡിനേറ്റർമാർ"
 
-#: templates\dashboard\admin.html:32 templates\dashboard\super_admin.html:31
+#: templates\dashboard\admin.html:45 templates\dashboard\super_admin.html:31
 msgid "Top 5 Unit Coordinators"
-msgstr ""
+msgstr "മികച്ച 5 യൂണിറ്റ് കോർഡിനേറ്റർമാർ"
 
 #: templates\pwa\offline.html:25
 msgid "Try again"
-msgstr ""
+msgstr "വീണ്ടും ശ്രമിക്കുക"
 
-#: accounts\forms.py:235 accounts\models.py:173
+#: accounts\forms.py:255 accounts\models.py:178
 #: templates\accounts\panchayat_list.html:16
 msgid "Type"
 msgstr "തരം"
 
-#: accounts\views.py:365
+#: accounts\views.py:390
 msgid "Unit created."
-msgstr ""
+msgstr "യൂണിറ്റ് സൃഷ്ടിച്ചു."
 
-#: accounts\views.py:380
+#: accounts\views.py:405
 msgid "Unit updated."
-msgstr ""
+msgstr "യൂണിറ്റ് പുതുക്കി."
 
-#: accounts\views.py:397
+#: accounts\views.py:422
 msgid "Unit “%(u)s” deleted."
-msgstr ""
+msgstr "യൂണിറ്റ് “%(u)s” ഇല്ലാതാക്കി."
 
 #: templates\accounts\unit_list.html:2 templates\accounts\unit_list.html:5
-#: templates\components\bottom_nav.html:104
+#: templates\components\bottom_nav.html:111
 msgid "Units"
 msgstr "യൂണിറ്റുകൾ"
 
 #: templates\components\hero.html:20
 msgid "Welcome, %(n)s · %(r)s"
-msgstr ""
+msgstr "സ്വാഗതം, %(n)s · %(r)s"
 
 #: templates\pwa\offline.html:7 templates\pwa\offline.html:23
 msgid "You are offline"
-msgstr ""
+msgstr "നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്"
 
-#: templates\base.html:147
+#: templates\base.html:149
 msgid "You are offline. Some actions will not work until you reconnect."
 msgstr ""
+"നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. വീണ്ടും ബന്ധിപ്പിക്കുന്നതുവരെ ചില പ്രവർത്തനങ്ങൾ "
+"പ്രവർത്തിക്കില്ല."
 
 #: accounts\services.py:98
 msgid "You cannot add units to this panchayat."
-msgstr ""
+msgstr "ഈ പഞ്ചായത്തിലേക്ക് യൂണിറ്റുകൾ ചേർക്കാൻ കഴിയില്ല."
 
-#: accounts\services.py:272
+#: accounts\services.py:276
 msgid "You cannot delete this account."
-msgstr ""
+msgstr "ഈ അക്കൗണ്ട് ഇല്ലാതാക്കാൻ കഴിയില്ല."
 
 #: accounts\services.py:46 accounts\services.py:49
 msgid "You cannot delete this panchayat."
-msgstr ""
+msgstr "ഈ പഞ്ചായത്ത് ഇല്ലാതാക്കാൻ കഴിയില്ല."
 
 #: collection\services.py:201 collection\services.py:204
 msgid "You cannot delete this recipient."
-msgstr ""
+msgstr "ഈ സ്വീകർത്താവിനെ ഇല്ലാതാക്കാൻ കഴിയില്ല."
 
 #: collection\services.py:171 collection\services.py:174
 msgid "You cannot delete this record."
-msgstr ""
+msgstr "ഈ റെക്കോർഡ് ഇല്ലാതാക്കാൻ കഴിയില്ല."
 
 #: accounts\services.py:135
 msgid "You cannot delete this unit."
-msgstr ""
+msgstr "ഈ യൂണിറ്റ് ഇല്ലാതാക്കാൻ കഴിയില്ല."
 
-#: accounts\services.py:239
+#: accounts\services.py:241
 msgid "You cannot edit this account."
-msgstr ""
+msgstr "ഈ അക്കൗണ്ട് എഡിറ്റ് ചെയ്യാൻ കഴിയില്ല."
 
 #: collection\services.py:187 collection\services.py:190
 msgid "You cannot edit this recipient."
-msgstr ""
+msgstr "ഈ സ്വീകർത്താവിനെ എഡിറ്റ് ചെയ്യാൻ കഴിയില്ല."
 
 #: accounts\services.py:115
 msgid "You cannot modify this unit."
-msgstr ""
+msgstr "ഈ യൂണിറ്റ് പരിഷ്കരിക്കാൻ കഴിയില്ല."
 
 #: templates\collection\collection_list.html:15
 #: templates\collection\recipient_list.html:6
 msgid "total"
-msgstr ""
+msgstr "ആകെ"
 
-#: accounts\forms.py:94
+#: accounts\forms.py:104
 msgid "— Select unit —"
-msgstr ""
+msgstr "— യൂണിറ്റ് തിരഞ്ഞെടുക്കുക —"
 
 #: accounts\services.py:52
 msgid ""
 "“%(p)s” still has coordinators. Delete them before deleting this panchayat."
 msgstr ""
+"“%(p)s” ന് ഇപ്പോഴും കോർഡിനേറ്റർമാരുണ്ട്. ഈ പഞ്ചായത്ത് ഇല്ലാതാക്കുന്നതിന് "
+"മുമ്പ് അവരെ ഇല്ലാതാക്കുക."
 
-#: accounts\services.py:145 accounts\services.py:290
+#: accounts\services.py:145 accounts\services.py:294
 msgid "“%(u)s” has related records and cannot be deleted."
-msgstr ""
+msgstr "“%(u)s” ന് അനുബന്ധ റെക്കോർഡുകൾ ഉണ്ട്, ഇല്ലാതാക്കാൻ കഴിയില്ല."
 
 #: accounts\services.py:138
 msgid ""
 "“%(u)s” still has a Unit Coordinator assigned. Reassign or delete them "
 "first."
 msgstr ""
+"“%(u)s” ന് ഇപ്പോഴും യൂണിറ്റ് കോർഡിനേറ്ററെ ചുമതലപ്പെടുത്തിയിട്ടുണ്ട്. ആദ്യം "
+"അവരെ പുനർനിയമിക്കുകയോ ഇല്ലാതാക്കുകയോ ചെയ്യുക."
 
-#: accounts\services.py:281
+#: accounts\services.py:285
 msgid ""
 "“%(u)s” still has subordinate accounts. Delete them before deleting this "
 "account."
 msgstr ""
+"“%(u)s” ന് കീഴിൽ അക്കൗണ്ടുകൾ ഉണ്ട്. ഈ അക്കൗണ്ട് ഇല്ലാതാക്കുന്നതിന് മുമ്പ് അവ"
+" ഇല്ലാതാക്കുക."
 
 #: accounts\forms.py:35 accounts\models.py:46
 msgid "Address"
@@ -1074,13 +1091,13 @@ msgstr "വിലാസം"
 msgid "Chat on WhatsApp"
 msgstr "വാട്സ്ആപ്പ് ചാറ്റ്"
 
-#: accounts\forms.py:70
+#: accounts\forms.py:76
 msgid "Or create a new panchayat / municipality"
-msgstr ""
+msgstr "അല്ലെങ്കിൽ ഒരു പുതിയ പഞ്ചായത്ത് / നഗരസഭ ഉണ്ടാക്കുക"
 
-#: accounts\forms.py:72
+#: accounts\forms.py:78
 msgid "Type of the new one"
-msgstr ""
+msgstr "പുതിയതിന്റെ തരം"
 
 #: templates\components\phone_contact.html:6
 msgid "WhatsApp"
@@ -1091,16 +1108,16 @@ msgstr "വാട്സ്ആപ്പ്"
 msgid "Actions"
 msgstr "പ്രവൃത്തികൾ"
 
-#: templates\components\bottom_nav.html:136
-#: templates\components\bottom_nav.html:137
+#: templates\components\bottom_nav.html:143
+#: templates\components\bottom_nav.html:144
 msgid "Appearance"
 msgstr "രൂപം"
 
-#: templates\components\bottom_nav.html:140
+#: templates\components\bottom_nav.html:147
 msgid "Auto"
 msgstr "ഓട്ടോ"
 
-#: templates\components\bottom_nav.html:139
+#: templates\components\bottom_nav.html:146
 msgid "Dark"
 msgstr "ഡാർക്ക്"
 
@@ -1136,7 +1153,7 @@ msgstr "പകുതി നാഴികക്കല്ല്"
 msgid "Home"
 msgstr "ഹോം"
 
-#: templates\components\bottom_nav.html:138
+#: templates\components\bottom_nav.html:145
 msgid "Light"
 msgstr "ലൈറ്റ്"
 
@@ -1165,10 +1182,6 @@ msgstr "പകുതിയിലധികം പിന്നിട്ടു! ഈ
 msgid "Primary navigation"
 msgstr "പ്രധാന നാവിഗേഷൻ"
 
-#: templates\collection\collection_form.html:66
-msgid "Quick quantity"
-msgstr "വേഗത്തിലുള്ള എണ്ണം"
-
 #: templates\components\goal_ring.html:39
 msgid "Ready to launch"
 msgstr "തുടങ്ങാൻ തയ്യാർ"
@@ -1189,7 +1202,7 @@ msgstr "രൂപം മാറ്റുക"
 msgid "Top 5"
 msgstr "മികച്ച 5"
 
-#: templates\collection\collection_form.html:73
+#: templates\collection\collection_form.html:67
 msgid "Total"
 msgstr "ആകെ"
 
@@ -1197,11 +1210,11 @@ msgstr "ആകെ"
 msgid "Welcome"
 msgstr "സ്വാഗതം"
 
-#: collection\services.py:298 core\context_processors.py:22
+#: collection\services.py:330 core\context_processors.py:22
 msgid "Youth League Kondotty Constituency "
 msgstr "കൊണ്ടോട്ടി മണ്ഡലം യൂത്ത് ലീഗ്"
 
-#: collection\services.py:299 core\context_processors.py:23
+#: collection\services.py:331 core\context_processors.py:23
 #: templates\base.html:7
 msgid "Operational Fund"
 msgstr "പ്രവർത്തന ഫണ്ട്"
@@ -1215,17 +1228,17 @@ msgstr "അഡ്മിന് മാത്രമേ പഞ്ചായത്ത�
 msgid "Designation"
 msgstr "പദവി"
 
-#: accounts\forms.py:117
+#: accounts\forms.py:127
 msgid "Panchayat / Municipality"
-msgstr ""
+msgstr "പഞ്ചായത്ത് / നഗരസഭ"
 
 #: templates\accounts\panchayat_list.html:9
 msgid "Search panchayat or municipality"
-msgstr ""
+msgstr "പഞ്ചായത്ത് അല്ലെങ്കിൽ നഗരസഭ തിരയുക"
 
-#: accounts\forms.py:168
+#: accounts\forms.py:178
 msgid "The Area Coordinator belongs to a different panchayat / municipality."
-msgstr ""
+msgstr "ഏരിയ കോർഡിനേറ്റർ മറ്റൊരു പഞ്ചായത്ത് / നഗരസഭയിൽപ്പെട്ടയാളാണ്."
 
 #: templates\components\alerts.html:8
 msgid "%(n)s coupons are not yet assigned to any Admin."
@@ -1272,7 +1285,7 @@ msgstr "എല്ലാ ബുക്കുകളും"
 msgid "Almost at 100%%! Just a few more coupons to finish strong."
 msgstr "ഏകദേശം 100%% ആയി! ഇനി കുറച്ച് കൂപ്പണുകൾ കൂടി മതി."
 
-#: templates\collection\collection_form.html:42
+#: templates\collection\collection_form.html:41
 msgid "Amount per coupon"
 msgstr "ഒരു കൂപ്പണിന്റെ തുക"
 
@@ -1314,11 +1327,11 @@ msgstr "നൽകിയ തീയതി"
 msgid "Available books (1 book = %(n)s coupons) — tap to add"
 msgstr "ലഭ്യമായ ബുക്കുകൾ (1 ബുക്ക് = %(n)s കൂപ്പണുകൾ) — ചേർക്കാൻ അമർത്തുക"
 
-#: templates\collection\collection_form.html:50
+#: templates\collection\collection_form.html:49
 msgid "Available coupons in your books — tap to select"
 msgstr "നിങ്ങളുടെ ബുക്കുകളിലെ ലഭ്യമായ കൂപ്പണുകൾ — തിരഞ്ഞെടുക്കാൻ അമർത്തുക"
 
-#: templates\collection\collection_form.html:55
+#: templates\collection\collection_form.html:54
 #: templates\tickets\books.html:11 templates\tickets\books.html:20
 msgid "Book"
 msgstr "ബുക്ക്"
@@ -1348,12 +1361,12 @@ msgid "Collection for coupon %(t)s deleted. The coupon is available again."
 msgstr "കൂപ്പൺ %(t)s ന്റെ കളക്ഷൻ ഇല്ലാതാക്കി. കൂപ്പൺ വീണ്ടും ലഭ്യമാണ്."
 
 #: templates\collection\collection_detail.html:6
-#: templates\collection\recipient_detail.html:28
-#: templates\collection\recipient_detail.html:30
+#: templates\collection\recipient_detail.html:27
+#: templates\collection\recipient_detail.html:29
 msgid "Coupon"
 msgstr "കൂപ്പൺ"
 
-#: collection\services.py:301
+#: collection\services.py:333
 msgid "Coupon Serial Number: %(v)s"
 msgstr "കൂപ്പൺ സീരിയൽ നമ്പർ: %(v)s"
 
@@ -1367,7 +1380,7 @@ msgid "Coupon assignment conflict. Please try again."
 msgstr "കൂപ്പൺ നൽകുന്നതിൽ പൊരുത്തക്കേട്. ദയവായി വീണ്ടും ശ്രമിക്കുക."
 
 #: templates\accounts\account_list.html:20
-#: templates\accounts\account_list.html:36 templates\dashboard\unit.html:9
+#: templates\accounts\account_list.html:39 templates\dashboard\unit.html:9
 msgid "Coupon books"
 msgstr "കൂപ്പൺ ബുക്കുകൾ"
 
@@ -1375,24 +1388,15 @@ msgstr "കൂപ്പൺ ബുക്കുകൾ"
 msgid "Coupon numbers"
 msgstr "കൂപ്പൺ നമ്പറുകൾ"
 
-#: collection\forms.py:74
+#: collection\forms.py:70
 msgid "Coupon numbers (optional)"
 msgstr "കൂപ്പൺ നമ്പറുകൾ (ഓപ്ഷണൽ)"
-
-#: templates\components\bottom_nav.html:110
-#: templates\components\nav_links.html:15 templates\core\settings.html:2
-msgid "Coupon price"
-msgstr "കൂപ്പൺ വില"
 
 #: core\models.py:12
 msgid "Coupon price (₹)"
 msgstr "കൂപ്പൺ വില (₹)"
 
-#: core\views.py:19
-msgid "Coupon price saved."
-msgstr "കൂപ്പൺ വില സേവ് ചെയ്തു."
-
-#: templates\collection\recipient_detail.html:26
+#: templates\collection\recipient_detail.html:25
 #: templates\collection\recipient_list.html:25
 #: templates\collection\recipient_list.html:33
 msgid "Coupons"
@@ -1412,7 +1416,7 @@ msgstr ""
 " = 00001–00050, ബുക്ക് 2 = 00051–00100, …). എണ്ണം കൂട്ടിയാൽ പുതിയ ബുക്കുകൾ "
 "ചേർക്കും; കുറച്ചാൽ ആർക്കും നൽകിയിട്ടില്ലാത്ത ബുക്കുകൾ മാത്രം ഒഴിവാക്കും."
 
-#: templates\dashboard\panchayat.html:10
+#: templates\dashboard\panchayat.html:17
 msgid "Coupons assigned (panchayat)"
 msgstr "നൽകിയ കൂപ്പണുകൾ (പഞ്ചായത്ത്)"
 
@@ -1461,7 +1465,7 @@ msgstr "റെക്കോർഡ് എഡിറ്റ് ചെയ്യുക 
 msgid "Enter a valid number of coupons."
 msgstr "കൂപ്പണുകളുടെ ശരിയായ എണ്ണം നൽകുക."
 
-#: collection\forms.py:95
+#: collection\forms.py:91
 msgid "Enter the number of coupons or the coupon numbers."
 msgstr "കൂപ്പണുകളുടെ എണ്ണമോ കൂപ്പൺ നമ്പറുകളോ നൽകുക."
 
@@ -1473,7 +1477,7 @@ msgstr "ശരിയായ ബുക്ക് നമ്പറുകൾ നൽക
 msgid "Enter valid book numbers."
 msgstr "ശരിയായ ബുക്ക് നമ്പറുകൾ നൽകുക."
 
-#: collection\forms.py:87
+#: collection\forms.py:83
 msgid "Enter valid coupon numbers (at most %(n)s per entry), e.g. 12, 15-17."
 msgstr ""
 "ശരിയായ കൂപ്പൺ നമ്പറുകൾ നൽകുക (ഒരു എൻട്രിയിൽ പരമാവധി %(n)s), ഉദാ. 12, 15-17."
@@ -1491,7 +1495,7 @@ msgid "Every campaign begins with the first coupon — ready when you are!"
 msgstr ""
 "ഓരോ ക്യാമ്പയിനും ആദ്യ കൂപ്പണിൽ തുടങ്ങുന്നു — നിങ്ങൾ തയ്യാറാകുമ്പോൾ തുടങ്ങാം!"
 
-#: templates\dashboard\admin.html:26 templates\dashboard\super_admin.html:25
+#: templates\dashboard\admin.html:39 templates\dashboard\super_admin.html:25
 msgid ""
 "Global coupon search: coupon number, name, phone, WhatsApp, house number"
 msgstr "ആഗോള കൂപ്പൺ തിരയൽ: കൂപ്പൺ നമ്പർ, പേര്, ഫോൺ, വാട്സ്ആപ്പ്, വീട്ടു നമ്പർ"
@@ -1511,7 +1515,7 @@ msgstr "വിതരണം ചെയ്തത്"
 msgid "Mixed"
 msgstr "സമ്മിശ്രം"
 
-#: templates\collection\collection_form.html:62
+#: templates\collection\collection_form.html:61
 msgid "More books are available — type the coupon numbers above."
 msgstr "കൂടുതൽ ബുക്കുകൾ ലഭ്യമാണ് — കൂപ്പൺ നമ്പറുകൾ മുകളിൽ ടൈപ്പ് ചെയ്യുക."
 
@@ -1521,8 +1525,8 @@ msgstr ""
 "%(n)s ന്റെ ഗുണിതമായിരിക്കണം: കൂപ്പണുകൾ %(n)s വീതമുള്ള ബുക്കുകളായാണ് "
 "സൃഷ്ടിക്കുന്നത്."
 
-#: templates\components\bottom_nav.html:128
-#: templates\components\nav_links.html:37 templates\dashboard\unit.html:52
+#: templates\components\bottom_nav.html:135
+#: templates\components\nav_links.html:38 templates\dashboard\unit.html:67
 msgid "My coupons"
 msgstr "എന്റെ കൂപ്പണുകൾ"
 
@@ -1534,7 +1538,7 @@ msgstr "നിങ്ങൾക്ക് ഇതുവരെ കൂപ്പൺ ബ
 msgid "No coupon books."
 msgstr "കൂപ്പൺ ബുക്കുകളില്ല."
 
-#: templates\search\results.html:33
+#: templates\search\results.html:32
 msgid "No coupon with this number was found in your permitted scope."
 msgstr "ഈ നമ്പറിലുള്ള കൂപ്പൺ നിങ്ങളുടെ അനുവദനീയ പരിധിയിൽ കണ്ടെത്തിയില്ല."
 
@@ -1546,7 +1550,7 @@ msgstr "നിങ്ങൾക്ക് ഇതുവരെ കൂപ്പണു�
 msgid "No coupons."
 msgstr "കൂപ്പണുകളില്ല."
 
-#: templates\accounts\account_list.html:36
+#: templates\accounts\account_list.html:39
 msgid "Not assigned"
 msgstr "നൽകിയിട്ടില്ല"
 
@@ -1554,7 +1558,7 @@ msgstr "നൽകിയിട്ടില്ല"
 msgid "Not enough coupons remaining. Remaining: %(n)s."
 msgstr "മതിയായ കൂപ്പണുകൾ ബാക്കിയില്ല. ബാക്കി: %(n)s."
 
-#: collection\forms.py:70
+#: collection\forms.py:66
 msgid "Number of coupons"
 msgstr "കൂപ്പണുകളുടെ എണ്ണം"
 
@@ -1562,7 +1566,7 @@ msgstr "കൂപ്പണുകളുടെ എണ്ണം"
 msgid "Number of coupons must be between 1 and %(max)s."
 msgstr "കൂപ്പണുകളുടെ എണ്ണം 1 നും %(max)s നും ഇടയിലായിരിക്കണം."
 
-#: templates\core\settings.html:7
+#: templates\core\settings.html:13
 msgid ""
 "One fixed price applies to every coupon. A change affects only entries "
 "recorded afterwards; existing collections keep the amount they were saved "
@@ -1575,7 +1579,7 @@ msgstr ""
 msgid "Operational Fund coupon assignment and collection tracking"
 msgstr "ഓപ്പറേഷണൽ ഫണ്ട് കൂപ്പൺ വിതരണവും കളക്ഷൻ ട്രാക്കിംഗും"
 
-#: collection\forms.py:75
+#: collection\forms.py:71
 msgid ""
 "Pick any available coupons from your books, e.g. 12, 15-17. Leave empty to "
 "use the next available coupons."
@@ -1607,8 +1611,8 @@ msgstr "കാൽ ഭാഗം പിന്നിട്ടു! ഓരോ കൂ�
 msgid "Recipient “%(n)s” deleted. %(c)s coupon(s) are available again."
 msgstr "സ്വീകർത്താവ് “%(n)s” ഇല്ലാതാക്കി. %(c)s കൂപ്പൺ(കൾ) വീണ്ടും ലഭ്യമാണ്."
 
-#: templates\components\account_actions.html:17
-#: templates\components\account_actions.html:18
+#: templates\components\account_actions.html:32
+#: templates\components\account_actions.html:33
 #: templates\tickets\allocation_overview.html:53
 msgid "Release coupon books"
 msgstr "കൂപ്പൺ ബുക്കുകൾ തിരിച്ചെടുക്കുക"
@@ -1625,11 +1629,11 @@ msgstr ""
 msgid "Same price for every coupon. Leave unset until the price is confirmed."
 msgstr "എല്ലാ കൂപ്പണുകൾക്കും ഒരേ വില. വില ഉറപ്പാകുന്നതുവരെ ഒഴിച്ചിടുക."
 
-#: templates\collection\collection_form.html:81
+#: templates\collection\collection_form.html:75
 msgid "Save & issue coupon"
 msgstr "സേവ് ചെയ്ത് കൂപ്പൺ നൽകുക"
 
-#: templates\base.html:63 templates\dashboard\unit.html:30
+#: templates\base.html:63 templates\dashboard\unit.html:45
 msgid "Search coupon, name, phone…"
 msgstr "കൂപ്പൺ, പേര്, ഫോൺ… തിരയുക"
 
@@ -1667,7 +1671,7 @@ msgstr ""
 msgid "Still unassigned"
 msgstr "ഇപ്പോഴും നൽകിയിട്ടില്ലാത്തത്"
 
-#: templates\components\account_actions.html:18
+#: templates\components\account_actions.html:33
 msgid ""
 "Take back the coupon books %(r)s from %(n)s? They can then be assigned "
 "again."
@@ -1696,7 +1700,7 @@ msgid "The coupon price has not been set yet. Please contact the Super Admin."
 msgstr ""
 "കൂപ്പൺ വില ഇതുവരെ നിശ്ചയിച്ചിട്ടില്ല. ദയവായി സൂപ്പർ അഡ്മിനെ ബന്ധപ്പെടുക."
 
-#: templates\reports\index.html:8
+#: templates\reports\index.html:14
 msgid ""
 "The report contains assignment summaries by level, recipient details and "
 "coupon-level collection details within your scope."
@@ -1725,8 +1729,8 @@ msgstr ""
 msgid "This account has no coupons assigned."
 msgstr "ഈ അക്കൗണ്ടിന് കൂപ്പണുകൾ നൽകിയിട്ടില്ല."
 
-#: core\models.py:21 templates\dashboard\admin.html:9
-#: templates\dashboard\super_admin.html:12
+#: core\models.py:21 templates\collection\collection_form.html:65
+#: templates\dashboard\admin.html:22
 msgid "Total coupons"
 msgstr "ആകെ കൂപ്പണുകൾ"
 
@@ -1766,11 +1770,12 @@ msgstr "ഈ അക്കൗണ്ടിൽ നിന്ന് കൂപ്പണ
 msgid "You have no unassigned books to give."
 msgstr "നൽകാൻ നിങ്ങളുടെ പക്കൽ ബുക്കുകളൊന്നും ബാക്കിയില്ല."
 
-#: templates\dashboard\panchayat.html:7 templates\tickets\ticket_list.html:7
+#: templates\dashboard\panchayat.html:14 templates\tickets\ticket_list.html:7
 msgid "Your coupon books"
 msgstr "നിങ്ങളുടെ കൂപ്പൺ ബുക്കുകൾ"
 
 #: templates\components\amount_spotlight.html:18
+#: templates\components\clubs.html:78
 #: templates\components\top_performers.html:21
 msgid "coupons"
 msgstr "കൂപ്പണുകൾ"
@@ -1791,7 +1796,7 @@ msgstr ""
 "“%(u)s” ഈ കൂപ്പണുകളിൽ ചിലത് ഇതിനകം വിതരണം ചെയ്തിട്ടുണ്ട്. ആദ്യം ആ കളക്ഷനുകൾ "
 "ഇല്ലാതാക്കുക."
 
-#: accounts\services.py:275
+#: accounts\services.py:279
 msgid ""
 "“%(u)s” has coupons assigned. Release the books before deleting this "
 "account."
@@ -1844,7 +1849,7 @@ msgstr "ഫോട്ടോ തിരഞ്ഞെടുക്കുക"
 
 #: templates\search\results.html:6
 msgid "Coupon number, name, phone, or WhatsApp"
-msgstr ""
+msgstr "കൂപ്പൺ നമ്പർ, പേര്, ഫോൺ അല്ലെങ്കിൽ വാട്സ്ആപ്പ്"
 
 #: templates\tickets\allocate.html:46
 #: templates\tickets\allocation_overview.html:48
@@ -1865,13 +1870,13 @@ msgstr ""
 
 #: accounts\models.py:45
 msgid "Photo"
-msgstr ""
+msgstr "ഫോട്ടോ"
 
-#: accounts\views.py:411
+#: accounts\views.py:436
 msgid "Photo removed."
 msgstr "ഫോട്ടോ ഒഴിവാക്കി."
 
-#: accounts\views.py:417
+#: accounts\views.py:442
 msgid "Photo updated successfully."
 msgstr "ഫോട്ടോ വിജയകരമായി പുതുക്കി."
 
@@ -1889,7 +1894,7 @@ msgstr "ഫോട്ടോ സേവ് ചെയ്യുക"
 
 #: templates\collection\recipient_list.html:9
 msgid "Search name, phone, or WhatsApp"
-msgstr ""
+msgstr "പേര്, ഫോൺ അല്ലെങ്കിൽ വാട്സ്ആപ്പ് തിരയുക"
 
 #: templates\components\hero.html:50
 msgid "Upload a portrait photo (optional). JPG, PNG, or WebP."
@@ -1909,7 +1914,7 @@ msgstr "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക"
 msgid "You have no unassigned coupons to give."
 msgstr "നൽകാൻ നിങ്ങളുടെ പക്കൽ കൂപ്പണുകളൊന്നും ബാക്കിയില്ല."
 
-#: templates\collection\submission_form.html:30
+#: templates\collection\submission_form.html:92
 msgid "Back"
 msgstr "തിരികെ"
 
@@ -1917,28 +1922,28 @@ msgstr "തിരികെ"
 msgid "All statuses"
 msgstr "എല്ലാ നിലകളും"
 
-#: collection\forms.py:153
+#: collection\forms.py:149
 msgid "Amount to submit"
 msgstr "സമർപ്പിക്കേണ്ട തുക"
 
-#: templates\collection\submission_list.html:61
-#: templates\collection\submission_list.html:62
+#: templates\collection\submission_list.html:83
+#: templates\collection\submission_list.html:84
 msgid "Approve"
 msgstr "അംഗീകരിക്കുക"
 
-#: templates\collection\submission_list.html:61
+#: templates\collection\submission_list.html:83
 msgid "Approve money submission"
 msgstr "പണം സമർപ്പണം അംഗീകരിക്കുക"
 
-#: collection\models.py:61
+#: collection\models.py:60
 msgid "Approved"
 msgstr "അംഗീകരിച്ചു"
 
-#: collection\views.py:374
+#: collection\views.py:391
 msgid "Approved ₹%(a)s from %(u)s."
 msgstr "%(u)s ൽ നിന്നുള്ള ₹%(a)s അംഗീകരിച്ചു."
 
-#: collection\models.py:60 templates\collection\submission_form.html:10
+#: collection\models.py:59 templates\collection\submission_form.html:10
 #: templates\collection\submission_list.html:27
 msgid "Awaiting approval"
 msgstr "അംഗീകാരത്തിന് കാത്തിരിക്കുന്നു"
@@ -1947,29 +1952,29 @@ msgstr "അംഗീകാരത്തിന് കാത്തിരിക്�
 msgid "Can submit now"
 msgstr "ഇപ്പോൾ സമർപ്പിക്കാവുന്നത്"
 
-#: templates\collection\submission_list.html:62
+#: templates\collection\submission_list.html:84
 msgid "Confirm that you received ₹%(a)s from %(n)s?"
 msgstr "%(n)s ൽ നിന്ന് ₹%(a)s ലഭിച്ചതായി സ്ഥിരീകരിക്കുന്നുവോ?"
 
-#: collection\services.py:253 collection\services.py:251
+#: collection\services.py:255 collection\services.py:253
 msgid "Enter a valid amount."
 msgstr "സാധുവായ തുക നൽകുക."
 
-#: templates\components\bottom_nav.html:107
-#: templates\components\bottom_nav.html:116
+#: templates\components\bottom_nav.html:114
 #: templates\components\bottom_nav.html:123
+#: templates\components\bottom_nav.html:130
 msgid "Money"
 msgstr "പണം"
 
 #: templates\collection\submission_list.html:2
 #: templates\collection\submission_list.html:5
-#: templates\dashboard\admin.html:20
+#: templates\dashboard\admin.html:33
 msgid "Money submissions"
 msgstr "പണം സമർപ്പണങ്ങൾ"
 
 #: templates\collection\submission_form.html:9
 #: templates\collection\submission_list.html:25
-#: templates\dashboard\admin.html:15
+#: templates\dashboard\admin.html:28
 msgid "Money submitted"
 msgstr "സമർപ്പിച്ച പണം"
 
@@ -1978,23 +1983,19 @@ msgstr "സമർപ്പിച്ച പണം"
 msgid "My money submissions"
 msgstr "എന്റെ പണം സമർപ്പണങ്ങൾ"
 
-#: collection\services.py:257
+#: collection\services.py:259
 msgid "No Admin is linked to your account to approve this."
 msgstr ""
 "ഇത് അംഗീകരിക്കാൻ നിങ്ങളുടെ അക്കൗണ്ടിൽ ഒരു അഡ്മിനും ബന്ധിപ്പിച്ചിട്ടില്ല."
 
-#: templates\collection\submission_list.html:71
+#: templates\collection\submission_list.html:93
 msgid "No money submissions yet."
 msgstr "പണം സമർപ്പണങ്ങളൊന്നും ഇതുവരെ ഇല്ല."
 
-#: collection\models.py:72 templates\collection\submission_list.html:36
-#: templates\collection\submission_list.html:49
+#: collection\models.py:71 templates\collection\submission_list.html:53
+#: templates\collection\submission_list.html:66
 msgid "Note"
 msgstr "കുറിപ്പ്"
-
-#: collection\forms.py:156
-msgid "Note (optional)"
-msgstr "കുറിപ്പ് (ഓപ്ഷണൽ)"
 
 #: collection\services.py:242
 msgid "Only Unit Coordinators can submit money."
@@ -2010,32 +2011,32 @@ msgstr "എനിക്കുള്ള അപേക്ഷകൾ മാത്ര�
 msgid "Pending money"
 msgstr "ബാക്കി പണം"
 
-#: templates\collection\submission_list.html:65
-#: templates\collection\submission_list.html:66
+#: templates\collection\submission_list.html:87
+#: templates\collection\submission_list.html:88
 msgid "Reject"
 msgstr "നിരസിക്കുക"
 
-#: templates\collection\submission_list.html:65
+#: templates\collection\submission_list.html:87
 msgid "Reject money submission"
 msgstr "പണം സമർപ്പണം നിരസിക്കുക"
 
-#: templates\collection\submission_list.html:66
+#: templates\collection\submission_list.html:88
 msgid "Reject the request of ₹%(a)s from %(n)s?"
 msgstr "%(n)s ന്റെ ₹%(a)s അപേക്ഷ നിരസിക്കണോ?"
 
-#: collection\models.py:62
+#: collection\models.py:61
 msgid "Rejected"
 msgstr "നിരസിച്ചു"
 
-#: collection\views.py:374
+#: collection\views.py:391
 msgid "Rejected the request of ₹%(a)s from %(u)s."
 msgstr "%(u)s ന്റെ ₹%(a)s അപേക്ഷ നിരസിച്ചു."
 
-#: collection\views.py:356
+#: collection\views.py:364
 msgid "Request sent. It is pending approval by your Admin."
 msgstr "അപേക്ഷ അയച്ചു. നിങ്ങളുടെ അഡ്മിന്റെ അംഗീകാരത്തിന് കാത്തിരിക്കുന്നു."
 
-#: templates\collection\submission_form.html:24
+#: templates\collection\submission_form.html:86
 msgid "Send request"
 msgstr "അപേക്ഷ അയയ്ക്കുക"
 
@@ -2054,15 +2055,15 @@ msgstr "പണം സമർപ്പിക്കുക"
 msgid "Submitted"
 msgstr "സമർപ്പിച്ചത്"
 
-#: templates\collection\submission_form.html:29
+#: templates\collection\submission_form.html:91
 msgid "There is no collected money left to submit."
 msgstr "സമർപ്പിക്കാൻ പിരിച്ച പണം ബാക്കിയില്ല."
 
-#: collection\services.py:282
+#: collection\services.py:289
 msgid "This request has already been decided."
 msgstr "ഈ അപേക്ഷയിൽ ഇതിനകം തീരുമാനമെടുത്തിട്ടുണ്ട്."
 
-#: collection\services.py:261
+#: collection\services.py:263
 msgid ""
 "You can submit at most ₹%(n)s now (collected money not yet submitted or "
 "awaiting approval)."
@@ -2070,11 +2071,11 @@ msgstr ""
 "ഇപ്പോൾ പരമാവധി ₹%(n)s സമർപ്പിക്കാം (സമർപ്പിക്കുകയോ അംഗീകാരത്തിന് "
 "കാത്തിരിക്കുകയോ ചെയ്യാത്ത പിരിച്ച പണം)."
 
-#: collection\services.py:280
+#: collection\services.py:287
 msgid "You cannot decide this request."
 msgstr "ഈ അപേക്ഷയിൽ തീരുമാനമെടുക്കാൻ നിങ്ങൾക്ക് കഴിയില്ല."
 
-#: templates\collection\submission_form.html:14
+#: templates\collection\submission_form.html:75
 msgid ""
 "Your Admin will check the money you hand over and approve this request. "
 "Until then it stays in pending money."
@@ -2082,9 +2083,628 @@ msgstr ""
 "നിങ്ങൾ കൈമാറുന്ന പണം അഡ്മിൻ പരിശോധിച്ച് ഈ അപേക്ഷ അംഗീകരിക്കും. അതുവരെ അത് "
 "ബാക്കി പണത്തിൽ തുടരും."
 
-#: templates\dashboard\admin.html:21
+#: templates\dashboard\admin.html:34
 msgid "Requests awaiting your approval: %(n)s"
 msgstr "നിങ്ങളുടെ അംഗീകാരം കാത്തിരിക്കുന്ന അപേക്ഷകൾ: %(n)s"
+
+#: core\forms.py:11
+msgid "Check this box to remove the current QR code image."
+msgstr "നിലവിലുള്ള ക്യുആർ കോഡ് ഇമേജ് ഒഴിവാക്കാൻ ഈ ബോക്സ് ചെക്ക് ചെയ്യുക."
+
+#: templates\collection\submission_form.html:24
+msgid "Click to view full size"
+msgstr "പൂർണ്ണ വലുപ്പത്തിൽ കാണാൻ ക്ലിക്ക് ചെയ്യുക"
+
+#: templates\core\settings.html:11
+msgid "Coupon Price"
+msgstr "കൂപ്പൺ വില"
+
+#: templates\core\settings.html:42
+msgid "Current payment QR code"
+msgstr "നിലവിലെ പേയ്‌മെന്റ് ക്യുആർ കോഡ്"
+
+#: core\forms.py:28
+msgid ""
+"Describe how to pay, e.g.:\n"
+"1. Scan the QR code using Google Pay / PhonePe / Paytm.\n"
+"2. Pay the collected amount.\n"
+"3. Note down the UPI Transaction ID / UTR.\n"
+"4. Enter the amount and reference note in the form below and send the request."
+msgstr ""
+"എങ്ങനെ പണമടയ്ക്കണമെന്ന് വിവരിക്കുക, ഉദാ:\n"
+"1. ഗൂഗിൾ പേ / ഫോൺപേ / പേടിഎം ഉപയോഗിച്ച് ക്യുആർ കോഡ് സ്കാൻ ചെയ്യുക.\n"
+"2. പിരിച്ച തുക അടയ്ക്കുക.\n"
+"3. യുപിഐ ട്രാൻസാക്ഷൻ ഐഡി / യുടിആർ കുറിച്ചുവെക്കുക.\n"
+"4. താഴെയുള്ള ഫോമിൽ തുകയും റഫറൻസ് നോട്ടും നൽകി അപേക്ഷ അയക്കുക."
+
+#: templates\collection\submission_form.html:48
+msgid ""
+"Hand over the collected cash or pay via UPI / Bank transfer as instructed by"
+" your Admin."
+msgstr ""
+"പിരിച്ച തുക പണമായി നൽകുകയോ അല്ലെങ്കിൽ അഡ്മിൻ നിർദ്ദേശിച്ചതനുസരിച്ച് "
+"യുപിഐ/ബാങ്ക് വഴി നൽകുകയോ ചെയ്യുക."
+
+#: templates\collection\submission_form.html:40
+msgid "How to pay"
+msgstr "എങ്ങനെ പണമടയ്ക്കാം"
+
+#: core\models.py:40
+msgid "Instructions describing how Unit Coordinators should make payments."
+msgstr ""
+"യൂണിറ്റ് കോർഡിനേറ്റർമാർ എങ്ങനെ പണമടയ്ക്കണമെന്ന് വിവരിക്കുന്ന നിർദ്ദേശങ്ങൾ."
+
+#: templates\collection\submission_form.html:54
+msgid "Note down the Transaction Reference / UTR Number."
+msgstr "ഇടപാട് റഫറൻസ് / യുടിആർ (UTR) നമ്പർ കുറിച്ചുവെക്കുക."
+
+#: templates\collection\submission_form.html:53
+msgid "Pay the exact collected amount you are submitting."
+msgstr "നിങ്ങൾ സമർപ്പിക്കുന്ന കൃത്യമായ തുക അടയ്ക്കുക."
+
+#: templates\collection\submission_form.html:18
+msgid "Payment Info"
+msgstr "പേയ്‌മെന്റ് വിവരങ്ങൾ"
+
+#: templates\collection\submission_form.html:25
+#: templates\collection\submission_list.html:36
+msgid "Payment QR Code"
+msgstr "പേയ്‌മെന്റ് ക്യുആർ കോഡ്"
+
+#: templates\collection\submission_form.html:17
+#: templates\core\settings.html:34
+msgid "Payment QR Code & Instructions"
+msgstr "പേയ്‌മെന്റ് ക്യുആർ കോഡും നിർദ്ദേശങ്ങളും"
+
+#: templates\collection\submission_list.html:39
+msgid "Payment QR Code Available"
+msgstr "പേയ്‌മെന്റ് ക്യുആർ കോഡ് ലഭ്യമാണ്"
+
+#: core\models.py:30 templates\core\settings.html:43
+msgid "Payment QR code"
+msgstr "പേയ്‌മെന്റ് ക്യുആർ കോഡ്"
+
+#: core\models.py:37
+msgid "Payment instructions"
+msgstr "പേയ്‌മെന്റ് നിർദ്ദേശങ്ങൾ"
+
+#: core\forms.py:10
+msgid "Remove current QR code"
+msgstr "നിലവിലുള്ള ക്യുആർ കോഡ് ഒഴിവാക്കുക"
+
+#: templates\core\settings.html:75
+msgid "Save settings"
+msgstr "സെറ്റിംഗ്സ് സേവ് ചെയ്യുക"
+
+#: templates\collection\submission_form.html:23
+msgid "Scan QR code to pay via UPI (GPay / PhonePe / Paytm / BHIM / Bank)"
+msgstr ""
+"യുപിഐ (GPay / PhonePe / Paytm / BHIM / Bank) വഴി പണമടയ്ക്കാൻ ക്യുആർ കോഡ് "
+"സ്കാൻ ചെയ്യുക"
+
+#: templates\collection\submission_list.html:40
+msgid "Scan and pay collected money via UPI before submitting your request."
+msgstr ""
+"അപേക്ഷ അയക്കുന്നതിന് മുൻപ് പിരിച്ച തുക യുപിഐ വഴി സ്കാൻ ചെയ്ത് അടയ്ക്കുക."
+
+#: templates\collection\submission_form.html:46
+msgid ""
+"Scan the QR code above using any UPI app (Google Pay, PhonePe, Paytm, or "
+"Bank app)."
+msgstr ""
+"മുകളിലുള്ള ക്യുആർ കോഡ് ഏതെങ്കിലും യുപിഐ ആപ്പ് (Google Pay, PhonePe, Paytm "
+"അല്ലെങ്കിൽ ബാങ്ക് ആപ്പ്) ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക."
+
+#: templates\components\bottom_nav.html:117
+#: templates\components\nav_links.html:15
+#: templates\components\nav_links.html:25
+msgid "Settings"
+msgstr "സെറ്റിംഗ്സ്"
+
+#: core\views.py:21
+msgid "Settings saved."
+msgstr "സെറ്റിംഗ്സ് സേവ് ചെയ്തു."
+
+#: templates\core\settings.html:2 templates\core\settings.html:5
+msgid "Site Settings"
+msgstr "സൈറ്റ് സെറ്റിംഗ്സ്"
+
+#: core\models.py:34
+msgid ""
+"Upload a QR code image (UPI / Bank transfer) for Unit Coordinators to make "
+"payments."
+msgstr ""
+"യൂണിറ്റ് കോർഡിനേറ്റർമാർക്ക് പണമടയ്ക്കുന്നതിനായി ക്യുആർ കോഡ് ഇമേജ് (യുപിഐ / "
+"ബാങ്ക് ട്രാൻസ്ഫർ) അപ്‌ലോഡ് ചെയ്യുക."
+
+#: templates\collection\submission_form.html:27
+msgid "View / Download QR Code"
+msgstr "ക്യുആർ കോഡ് കാണുക / ഡൗൺലോഡ് ചെയ്യുക"
+
+#: templates\collection\submission_list.html:43
+msgid "View QR & Submit Money"
+msgstr "ക്യുആർ കണ്ട് പണം അടയ്ക്കുക"
+
+#: templates\collection\submission_form.html:33
+msgid "Account Holder Name"
+msgstr "അക്കൗണ്ട് ഉടമയുടെ പേര്"
+
+#: core\models.py:23
+msgid "Account holder name"
+msgstr "അക്കൗണ്ട് ഉടമയുടെ പേര്"
+
+#: core\models.py:27
+msgid ""
+"Bank account / UPI account holder name for Unit Coordinators to verify when "
+"making payments."
+msgstr ""
+"പണമടയ്ക്കുമ്പോൾ യൂണിറ്റ് കോർഡിനേറ്റർമാർക്ക് പരിശോധിക്കാനായി ബാങ്ക് / യുപിഐ "
+"അക്കൗണ്ട് ഉടമയുടെ പേര്."
+
+#: collection\models.py:77
+msgid ""
+"Optional screenshot of the payment receipt or transaction confirmation."
+msgstr ""
+"പേയ്‌മെന്റ് രസീതിന്റെയോ ഇടപാട് സ്ഥിരീകരണത്തിന്റെയോ സ്ക്രീൻഷോട്ട് (ഓപ്ഷണൽ)."
+
+#: collection\models.py:73
+msgid "Payment screenshot"
+msgstr "പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട്"
+
+#: templates\collection\submission_form.html:35
+msgid "Please verify the account holder name before confirming the payment."
+msgstr ""
+"പേയ്‌മെന്റ് ഉറപ്പാക്കുന്നതിന് മുൻപായി അക്കൗണ്ട് ഉടമയുടെ പേര് ദയവായി "
+"പരിശോധിക്കുക."
+
+#: templates\core\settings.html:36
+msgid ""
+"Upload a UPI or Bank QR code image, specify the account holder name, and "
+"write instructions describing how Unit Coordinators should make payments."
+msgstr ""
+"യുപിഐ അല്ലെങ്കിൽ ബാങ്ക് ക്യുആർ കോഡ് ഇമേജ് അപ്‌ലോഡ് ചെയ്യുക, അക്കൗണ്ട് "
+"ഉടമയുടെ പേര് നൽകുക, യൂണിറ്റ് കോർഡിനേറ്റർമാർ എങ്ങനെ പണമടയ്ക്കണമെന്ന് "
+"വിവരിക്കുന്ന നിർദ്ദേശങ്ങൾ എഴുതുക."
+
+#: templates\collection\submission_form.html:51
+msgid "Verify that the account holder name matches:"
+msgstr "അക്കൗണ്ട് ഉടമയുടെ പേര് ഒത്തുനോക്കുക:"
+
+#: templates\collection\submission_list.html:69
+msgid "View Screenshot"
+msgstr "സ്ക്രീൻഷോട്ട് കാണുക"
+
+#: core\forms.py:23
+msgid "e.g. Kondotty Constituency Youth League"
+msgstr "ഉദാ. കൊണ്ടോട്ടി മണ്ഡലം യൂത്ത് ലീഗ്"
+
+#: templates\collection\submission_form.html:68
+msgid "Call Admin"
+msgstr "അഡ്മിനെ വിളിക്കുക"
+
+#: collection\forms.py:156
+msgid "Enter UPI Transaction ID or UTR number"
+msgstr "യുപിഐ ട്രാൻസാക്ഷൻ ഐഡിയോ യുടിആർ നമ്പറോ നൽകുക"
+
+#: templates\collection\submission_form.html:55
+msgid ""
+"Enter the amount, Transaction ID / UTR, and upload the payment proof "
+"screenshot below, then click 'Send request'."
+msgstr ""
+"താഴെ തുകയും ട്രാൻസാക്ഷൻ ഐഡി / യുടിആറും നൽകി പേയ്‌മെന്റ് പ്രൂഫ് സ്ക്രീൻഷോട്ട്"
+" അപ്‌ലോഡ് ചെയ്ത് 'അപേക്ഷ അയക്കുക' ക്ലിക്ക് ചെയ്യുക."
+
+#: collection\forms.py:157
+msgid "Enter the transaction reference or UTR number from your payment app."
+msgstr ""
+"നിങ്ങളുടെ പേയ്‌മെന്റ് ആപ്പിൽ നിന്നുള്ള ഇടപാട് റഫറൻസോ യുടിആർ നമ്പറോ നൽകുക."
+
+#: collection\forms.py:153
+msgid "Payment / Transaction ID / UTR"
+msgstr "പേയ്‌മെന്റ് / ട്രാൻസാക്ഷൻ ഐഡി / യുടിആർ"
+
+#: collection\forms.py:160
+msgid "Payment proof screenshot"
+msgstr "പേയ്‌മെന്റ് പ്രൂഫ് സ്ക്രീൻഷോട്ട്"
+
+#: templates\collection\submission_form.html:64
+msgid "Your Admin contact details"
+msgstr "നിങ്ങളുടെ അഡ്മിൻ കോൺടാക്റ്റ് വിവരങ്ങൾ"
+
+#: templates\collection\submission_form.html:56
+msgid "Your Admin will check the payment proof and approve your submission."
+msgstr "നിങ്ങളുടെ അഡ്മിൻ പേയ്‌മെന്റ് പ്രൂഫ് പരിശോധിച്ച് അപേക്ഷ അംഗീകരിക്കും."
+
+#: accounts\forms.py:279 collection\forms.py:180 core\forms.py:60
+msgid "Image file is too large (maximum 5 MB)."
+msgstr "ചിത്രത്തിന്റെ വലുപ്പം കൂടുതലാണ് (പരമാവധി 5 MB)."
+
+#: templates\dashboard\unit.html:32 templates\dashboard\unit.html:37
+msgid "Top 10"
+msgstr "ടോപ്പ് 10"
+
+#: templates\dashboard\unit.html:36
+msgid "Top 10 Panchayats / Municipalities"
+msgstr "മികച്ച 10 പഞ്ചായത്തുകൾ / നഗരസഭകൾ"
+
+#: templates\dashboard\unit.html:31
+msgid "Top 10 Unit Coordinators"
+msgstr "മികച്ച 10 യൂണിറ്റ് കോർഡിനേറ്റർമാർ"
+
+#: collection\forms.py:163
+msgid "Upload a screenshot of your UPI/Bank payment receipt (maximum 5 MB)."
+msgstr ""
+"നിങ്ങളുടെ യുപിഐ/ബാങ്ക് പേയ്‌മെന്റ് രസീതിന്റെ സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക "
+"(പരമാവധി 5 MB)."
+
+#: core\models.py:45
+msgid ""
+"Allow Unit Coordinators to submit collected money. When unchecked, the "
+"payment window is closed."
+msgstr ""
+"യൂണിറ്റ് കോർഡിനേറ്റർമാർക്ക് പിരിച്ച പണം സമർപ്പിക്കാൻ അനുവദിക്കുക. ഇത് "
+"മാറ്റിയാൽ പേയ്‌മെന്റ് വിൻഡോ അടയ്ക്കും."
+
+#: templates\core\settings.html:21
+msgid ""
+"Control whether Unit Coordinators can submit money. When disabled, the money"
+" submission form is locked."
+msgstr ""
+"യൂണിറ്റ് കോർഡിനേറ്റർമാർക്ക് പണം സമർപ്പിക്കാൻ കഴിയുമോ എന്ന് നിയന്ത്രിക്കുക. "
+"പ്രവർത്തനരഹിതമാക്കുമ്പോൾ പണം സമർപ്പിക്കുന്ന ഫോം ലോക്ക് ചെയ്യപ്പെടും."
+
+#: templates\core\settings.html:25
+msgid "Enable money submission / payment window"
+msgstr "പണം സമർപ്പിക്കൽ / പേയ്‌മെന്റ് വിൻഡോ പ്രവർത്തനക്ഷമമാക്കുക"
+
+#: templates\core\settings.html:19
+msgid "Payment Window"
+msgstr "പേയ്‌മെന്റ് വിൻഡോ"
+
+#: core\models.py:43
+msgid "Payment window enabled"
+msgstr "പേയ്‌മെന്റ് വിൻഡോ പ്രവർത്തനക്ഷമമാക്കി"
+
+#: collection\services.py:244
+msgid "The payment window is currently closed. Please contact your Admin."
+msgstr ""
+"പേയ്‌മെന്റ് വിൻഡോ ഇപ്പോൾ അടച്ചിരിക്കുന്നു. ദയവായി നിങ്ങളുടെ അഡ്മിനുമായി "
+"ബന്ധപ്പെടുക."
+
+#: templates\components\clubs.html:34
+msgid "%(needed)s more for %(next_club)s"
+msgstr "%(next_club)s ലേക്ക് %(needed)s കൂടി"
+
+#: templates\components\bottom_nav.html:93
+#: templates\components\nav_links.html:40
+msgid "Clubs"
+msgstr "ക്ലബ്ബുകൾ"
+
+#: dashboard\services.py:18
+msgid "Diamond Club"
+msgstr "ഡയമണ്ട് ക്ലബ്"
+
+#: dashboard\services.py:21
+msgid "Gold Club"
+msgstr "ഗോൾഡ് ക്ലബ്"
+
+#: templates\components\clubs.html:85
+msgid "No qualifiers yet."
+msgstr "ഇതുവരെ ആരും യോഗ്യത നേടിയിട്ടില്ല."
+
+#: templates\components\clubs.html:27
+msgid "Not in a club yet"
+msgstr "ഇതുവരെ ഒരു ക്ലബ്ബിലും ഉൾപ്പെട്ടിട്ടില്ല"
+
+#: dashboard\services.py:19
+msgid "Platinum Club"
+msgstr "പ്ലാറ്റിനം ക്ലബ്"
+
+#: dashboard\services.py:20
+msgid "Ruby Club"
+msgstr "റൂബി ക്ലബ്"
+
+#: dashboard\services.py:22
+msgid "Silver Club"
+msgstr "സിൽവർ ക്ലബ്"
+
+#: templates\components\clubs.html:37
+msgid "Top Club Achieved"
+msgstr "ഏറ്റവും ഉയർന്ന ക്ലബ് നേടി"
+
+#: templates\components\clubs.html:7 templates\dashboard\clubs.html:2
+#: templates\dashboard\clubs.html:6
+msgid "Unit Coordinator Clubs"
+msgstr "യൂണിറ്റ് കോർഡിനേറ്റർ ക്ലബ്ബുകൾ"
+
+#: templates\dashboard\clubs.html:7
+msgid ""
+"Unit Coordinators recognized by total amount collected across the "
+"constituency"
+msgstr ""
+"മണ്ഡലത്തിലുടനീളം ശേഖരിച്ച ആകെ തുകയുടെ അടിസ്ഥാനത്തിൽ അംഗീകരിക്കപ്പെട്ട "
+"യൂണിറ്റ് കോർഡിനേറ്റർമാർ"
+
+#: templates\components\clubs.html:11
+msgid "View clubs"
+msgstr "ക്ലബ്ബുകൾ കാണുക"
+
+#: templates\components\clubs.html:21
+msgid "You are in %(club)s"
+msgstr "നിങ്ങൾ %(club)s-ൽ ആണ്"
+
+#: templates\components\clubs.html:22 templates\components\clubs.html:28
+msgid "Your collection"
+msgstr "നിങ്ങളുടെ ശേഖരണം"
+
+#: templates\components\clubs.html:8
+msgid "members"
+msgstr "അംഗങ്ങൾ"
+
+#: templates\accounts\account_list.html:30
+#: templates\accounts\directory.html:37 templates\components\nav_links.html:27
+msgid "Admin Overview"
+msgstr "അഡ്മിൻ അവലോകനം"
+
+#: templates\accounts\account_list.html:30
+#: templates\accounts\directory.html:37 templates\dashboard\panchayat.html:10
+msgid "Admin Overview (Read-Only)"
+msgstr "അഡ്മിൻ അവലോകനം (റീഡ്-ഒൺലി)"
+
+#: accounts\forms.py:70 accounts\forms.py:212 accounts\models.py:80
+msgid "Admin Overview (Read-only)"
+msgstr "അഡ്മിൻ അവലോകനം (റീഡ്-ഒൺലി)"
+
+#: accounts\views.py:235
+msgid "Admin Overview (Read-only) %(status)s for “%(u)s”."
+msgstr "“%(u)s” ന് അഡ്മിൻ അവലോകനം (റീഡ്-ഒൺലി) %(status)s."
+
+#: templates\reports\index.html:9
+msgid "Admin Overview Report"
+msgstr "അഡ്മിൻ അവലോകന റിപ്പോർട്ട്"
+
+#: accounts\forms.py:71 accounts\forms.py:213
+msgid ""
+"Allow this Area Coordinator to view the Admin dashboard and reports in read-"
+"only mode."
+msgstr ""
+"ഈ ഏരിയ കോർഡിനേറ്റർക്ക് അഡ്മിൻ ഡാഷ്ബോർഡും റിപ്പോർട്ടുകളും റീഡ്-ഒൺലി മോഡിൽ "
+"കാണാൻ അനുമതി നൽകുക."
+
+#: templates\dashboard\admin.html:14
+msgid "Back to Area Dashboard"
+msgstr "ഏരിയ ഡാഷ്ബോർഡിലേക്ക് തിരികെ"
+
+#: templates\components\account_actions.html:21
+msgid "Grant Admin Overview"
+msgstr "അഡ്മിൻ അവലോകന അനുമതി നൽകുക"
+
+#: accounts\models.py:82
+msgid "Grants read-only access to view the Admin dashboard and reports."
+msgstr ""
+"അഡ്മിൻ ഡാഷ്ബോർഡും റിപ്പോർട്ടുകളും കാണുന്നതിന് റീഡ്-ഒൺലി പ്രവേശനം നൽകുന്നു."
+
+#: templates\reports\index.html:8
+msgid "Panchayat Report"
+msgstr "പഞ്ചായത്ത് റിപ്പോർട്ട്"
+
+#: templates\dashboard\admin.html:9
+msgid "Read-Only View"
+msgstr "റീഡ്-ഒൺലി വ്യൂ"
+
+#: templates\dashboard\admin.html:11
+msgid "Read-only access granted by Admin."
+msgstr "അഡ്മിൻ അനുവദിച്ച റീഡ്-ഒൺലി പ്രവേശനം."
+
+#: templates\components\account_actions.html:19
+msgid "Revoke Admin Overview"
+msgstr "അഡ്മിൻ അവലോകന അനുമതി റദ്ദാക്കുക"
+
+#: accounts\views.py:228
+msgid "You are not allowed to change permissions for this account."
+msgstr "ഈ അക്കൗണ്ടിന്റെ അനുമതികൾ മാറ്റാൻ നിങ്ങൾക്ക് അനുവാദമില്ല."
+
+#: accounts\views.py:232
+msgid "granted"
+msgstr "നൽകി"
+
+#: accounts\views.py:232
+msgid "revoked"
+msgstr "റദ്ദാക്കി"
+
+#: templates\core\settings.html:62
+msgid "Amount received (₹)"
+msgstr "ലഭിച്ച തുക (₹)"
+
+#: templates\core\settings.html:58
+msgid "Available placeholders"
+msgstr "ലഭ്യമായ പ്ലേസ്‌ഹോൾഡറുകൾ"
+
+#: templates\core\settings.html:67
+msgid "Book number"
+msgstr "ബുക്ക് നമ്പർ"
+
+#: templates\core\settings.html:60
+msgid "Coupon serial number (e.g. 00001)"
+msgstr "കൂപ്പൺ ക്രമനമ്പർ (ഉദാ: 00001)"
+
+#: core\models.py:57
+msgid ""
+"Custom Malayalam WhatsApp receipt message template. Available placeholders: "
+"{serial}, {recipient}, {amount}, {date}, {panchayat}, {unit}, {coordinator},"
+" {book}."
+msgstr ""
+"മലയാളം വാട്സ്ആപ്പ് രസീത് ടെംപ്ലേറ്റ്. ലഭ്യമായ പ്ലേസ്‌ഹോൾഡറുകൾ: {serial}, "
+"{recipient}, {amount}, {date}, {panchayat}, {unit}, {coordinator}, {book}."
+
+#: core\models.py:51
+msgid ""
+"Custom WhatsApp receipt message template. Available placeholders: {serial}, "
+"{recipient}, {amount}, {date}, {panchayat}, {unit}, {coordinator}, {book}."
+msgstr ""
+"ഇംഗ്ലീഷ് വാട്സ്ആപ്പ് രസീത് ടെംപ്ലേറ്റ്. ലഭ്യമായ പ്ലേസ്‌ഹോൾഡറുകൾ: {serial}, "
+"{recipient}, {amount}, {date}, {panchayat}, {unit}, {coordinator}, {book}."
+
+#: templates\core\settings.html:56
+msgid ""
+"Customize the receipt text sent to contributors over WhatsApp. Leave blank "
+"to use the standard default template."
+msgstr ""
+"വാട്സ്ആപ്പിലൂടെ അയക്കുന്ന രസീത് സന്ദേശം മാറ്റുക. ഡിഫോൾട്ട് ടെംപ്ലേറ്റ് "
+"ഉപയോഗിക്കാൻ ശൂന്യമായി ഇടുക."
+
+#: templates\core\settings.html:64
+msgid "Panchayat / Municipality name"
+msgstr "പഞ്ചായത്ത് / നഗരസഭയുടെ പേര്"
+
+#: templates\core\settings.html:63
+msgid "Payment date (DD-MM-YYYY)"
+msgstr "തീയതി (DD-MM-YYYY)"
+
+#: templates\core\settings.html:66
+msgid "Unit coordinator name"
+msgstr "യൂണിറ്റ് കോർഡിനേറ്ററുടെ പേര്"
+
+#: templates\core\settings.html:54
+msgid "WhatsApp Receipt Templates"
+msgstr "വാട്സ്ആപ്പ് രസീത് ടെംപ്ലേറ്റുകൾ"
+
+#: core\models.py:48
+msgid "WhatsApp receipt template (English)"
+msgstr "വാട്സ്ആപ്പ് രസീത് ടെംപ്ലേറ്റ് (ഇംഗ്ലീഷ്)"
+
+#: core\models.py:54
+msgid "WhatsApp receipt template (Malayalam)"
+msgstr "വാട്സ്ആപ്പ് രസീത് ടെംപ്ലേറ്റ് (മലയാളം)"
+
+#: core\forms.py:36
+msgid ""
+"Youth League Kondotty Constituency \n"
+"Operational Fund\n"
+"\n"
+"Coupon Serial Number: {serial}\n"
+"Recipient Name: {recipient}\n"
+"Amount Received: ₹{amount}\n"
+"Payment Date: {date}\n"
+"Panchayat: {panchayat}\n"
+"Unit: {unit}\n"
+"\n"
+"Thank you for your contribution."
+msgstr ""
+"Youth League Kondotty Constituency \n"
+"Operational Fund\n"
+"\n"
+"Coupon Serial Number: {serial}\n"
+"Recipient Name: {recipient}\n"
+"Amount Received: ₹{amount}\n"
+"Payment Date: {date}\n"
+"Panchayat: {panchayat}\n"
+"Unit: {unit}\n"
+"\n"
+"Thank you for your contribution."
+
+#: core\forms.py:44
+msgid ""
+"യൂത്ത് ലീഗ് കൊണ്ടോട്ടി നിയോജക മണ്ഡലം\n"
+"ഓപ്പറേഷണൽ ഫണ്ട്\n"
+"\n"
+"കൂപ്പൺ നമ്പർ: {serial}\n"
+"സ്വീകർത്താവിന്റെ പേര്: {recipient}\n"
+"ലഭിച്ച തുക: ₹{amount}\n"
+"തീയതി: {date}\n"
+"പഞ്ചായത്ത്: {panchayat}\n"
+"യൂണിറ്റ്: {unit}\n"
+"\n"
+"നിങ്ങളുടെ സംഭാവനയ്ക്ക് നന്ദി."
+msgstr ""
+"യൂത്ത് ലീഗ് കൊണ്ടോട്ടി നിയോജക മണ്ഡലം\n"
+"ഓപ്പറേഷണൽ ഫണ്ട്\n"
+"\n"
+"കൂപ്പൺ നമ്പർ: {serial}\n"
+"സ്വീകർത്താവിന്റെ പേര്: {recipient}\n"
+"ലഭിച്ച തുക: ₹{amount}\n"
+"തീയതി: {date}\n"
+"പഞ്ചായത്ത്: {panchayat}\n"
+"യൂണിറ്റ്: {unit}\n"
+"\n"
+"നിങ്ങളുടെ സംഭാവനയ്ക്ക് നന്ദി."
+
+#~ msgid "Quick quantity"
+#~ msgstr "വേഗത്തിലുള്ള എണ്ണം"
+
+#~ msgid ""
+#~ "Assalamu Alaikum %(admin)s, I am %(unit)s (%(unit_name)s, %(panchayat)s). I "
+#~ "have submitted the operational fund payment. Please find the payment proof "
+#~ "attached."
+#~ msgstr ""
+#~ "അസ്സലാമു അലൈക്കും %(admin)s, ഞാൻ %(unit)s (%(unit_name)s, %(panchayat)s). "
+#~ "ഫണ്ട് തുക അടച്ചിട്ടുണ്ട്. പേയ്‌മെന്റ് പ്രൂഫ് ഇതിനോടൊപ്പം അയക്കുന്നു."
+
+#~ msgid ""
+#~ "Assalamu Alaikum %(admin)s, I am %(unit)s (%(unit_name)s, %(panchayat)s). I "
+#~ "have paid ₹%(amount)s for the operational fund. Please find the payment "
+#~ "proof attached."
+#~ msgstr ""
+#~ "അസ്സലാമു അലൈക്കും %(admin)s, ഞാൻ %(unit)s (%(unit_name)s, %(panchayat)s). "
+#~ "ഫണ്ട് തുകയായ ₹%(amount)s അടച്ചിട്ടുണ്ട്. പേയ്‌മെന്റ് പ്രൂഫ് ഇതിനോടൊപ്പം "
+#~ "അയക്കുന്നു."
+
+#~ msgid "Upload a screenshot of your UPI/Bank payment receipt."
+#~ msgstr ""
+#~ "നിങ്ങളുടെ യുപിഐ/ബാങ്ക് പേയ്‌മെന്റ് രസീതിന്റെ സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക."
+
+#~ msgid "Send Payment Proof on WhatsApp"
+#~ msgstr "പേയ്‌മെന്റ് പ്രൂഫ് വാട്സ്ആപ്പിൽ അയക്കുക"
+
+#~ msgid "Send payment proof to your Admin"
+#~ msgstr "പേയ്‌മെന്റ് പ്രൂഫ് നിങ്ങളുടെ അഡ്മിന് അയക്കുക"
+
+#~ msgid "Send the payment screenshot / proof to your Admin on WhatsApp."
+#~ msgstr ""
+#~ "പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് / പ്രൂഫ് വാട്സ്ആപ്പിൽ അഡ്മിന് അയച്ചുകൊടുക്കുക."
+
+#~ msgid "Your Admin will check the payment and approve your submission."
+#~ msgstr "നിങ്ങളുടെ അഡ്മിൻ പേയ്‌മെന്റ് പരിശോധിച്ച് അപേക്ഷ അംഗീകരിക്കും."
+
+#~ msgid ""
+#~ "Enter the amount, reference note, and attach payment screenshot below, then "
+#~ "click 'Send request'."
+#~ msgstr ""
+#~ "താഴെ തുകയും റഫറൻസ് നോട്ടും നൽകി പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് അറ്റാച്ച് ചെയ്ത് "
+#~ "'അപേക്ഷ അയക്കുക' ക്ലിക്ക് ചെയ്യുക."
+
+#~ msgid "Note / UTR Reference (optional)"
+#~ msgstr "നോട്ട് / യുടിആർ റഫറൻസ് (ഓപ്ഷണൽ)"
+
+#~ msgid "Payment screenshot (optional)"
+#~ msgstr "പേയ്‌മെന്റ് സ്ക്രീൻഷോട്ട് (ഓപ്ഷണൽ)"
+
+#~ msgid "Upload a screenshot of your UPI/Bank payment receipt (optional)."
+#~ msgstr ""
+#~ "നിങ്ങളുടെ യുപിഐ/ബാങ്ക് പേയ്‌മെന്റ് രസീതിന്റെ സ്ക്രീൻഷോട്ട് അപ്‌ലോഡ് ചെയ്യുക "
+#~ "(ഓപ്ഷണൽ)."
+
+#~ msgid "Note (optional)"
+#~ msgstr "കുറിപ്പ് (ഓപ്ഷണൽ)"
+
+#~ msgid ""
+#~ "Enter the amount and reference note in the form below and click 'Send "
+#~ "request'."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Upload a UPI or Bank QR code image and write instructions describing how "
+#~ "Unit Coordinators should make payments."
+#~ msgstr ""
+
+#~ msgid "Full address"
+#~ msgstr "പൂർണ്ണ വിലാസം"
+
+#~ msgid "Coupon price"
+#~ msgstr "കൂപ്പൺ വില"
+
+#~ msgid "Coupon price saved."
+#~ msgstr "കൂപ്പൺ വില സേവ് ചെയ്തു."
 
 #~ msgid "%(n)s request awaiting your approval"
 #~ msgstr ""

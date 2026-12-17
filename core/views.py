@@ -11,14 +11,14 @@ from .models import SiteSettings
 from .permissions import role_required
 
 
-@role_required(Role.SUPER_ADMIN)
+@role_required(Role.SUPER_ADMIN, Role.ADMIN)
 def settings_view(request):
-    """Super Admin configures the single fixed ticket price (applies to new entries only)."""
+    """Super Admin and Admins configure ticket price, payment QR code, and WhatsApp receipt templates."""
     site = SiteSettings.load()
-    form = TicketPriceForm(request.POST or None, instance=site)
+    form = TicketPriceForm(request.POST or None, request.FILES or None, instance=site)
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, _("Coupon price saved."))
+        messages.success(request, _("Settings saved."))
         return redirect("core:settings")
     return render(request, "core/settings.html", {"form": form, "site": site})
 

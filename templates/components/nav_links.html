@@ -12,7 +12,7 @@
     <li class="nav-item"><a class="nav-link" href="{% url 'collection:recipients' %}">{% trans "Recipients" %}</a></li>
     <li class="nav-item"><a class="nav-link fw-semibold" href="{% url 'collection:create' %}">{% trans "New entry" %}</a></li>
     <li class="nav-item"><a class="nav-link" href="{% url 'reports:index' %}">{% trans "Reports" %}</a></li>
-    <li class="nav-item"><a class="nav-link" href="{% url 'core:settings' %}">{% trans "Coupon price" %}</a></li>
+    <li class="nav-item"><a class="nav-link" href="{% url 'core:settings' %}">{% trans "Settings" %}</a></li>
   {% elif user.role == 'admin' %}
     <li class="nav-item"><a class="nav-link" href="{% url 'accounts:panchayats' %}">{% trans "Panchayats" %}</a></li>
     <li class="nav-item"><a class="nav-link" href="{% url 'accounts:units' %}">{% trans "Units" %}</a></li>
@@ -21,9 +21,10 @@
     <li class="nav-item"><a class="nav-link" href="{% url 'tickets:allocations' %}">{% trans "Coupons" %}</a></li>
     <li class="nav-item"><a class="nav-link" href="{% url 'collection:list' %}">{% trans "Collections" %}</a></li>
     <li class="nav-item"><a class="nav-link" href="{% url 'collection:submissions' %}">{% trans "Money" %}</a></li>
-
     <li class="nav-item"><a class="nav-link" href="{% url 'reports:index' %}">{% trans "Reports" %}</a></li>
+    <li class="nav-item"><a class="nav-link" href="{% url 'core:settings' %}">{% trans "Settings" %}</a></li>
   {% elif user.role == 'panchayat' %}
+    {% if user.has_admin_readonly %}<li class="nav-item"><a class="nav-link text-primary fw-medium" href="{% url 'dashboard:home' %}?view=admin">{% trans "Admin Overview" %}</a></li>{% endif %}
     <li class="nav-item"><a class="nav-link" href="{% url 'accounts:units' %}">{% trans "Units" %}</a></li>
     <li class="nav-item"><a class="nav-link" href="{% url 'accounts:list' %}">{% trans "Unit Coordinators" %}</a></li>
     <li class="nav-item"><a class="nav-link" href="{% url 'tickets:allocations' %}">{% trans "Coupons" %}</a></li>
@@ -36,6 +37,7 @@
     <li class="nav-item"><a class="nav-link" href="{% url 'collection:recipients' %}">{% trans "Recipients" %}</a></li>
     <li class="nav-item"><a class="nav-link" href="{% url 'tickets:list' %}">{% trans "My coupons" %}</a></li>
   {% endif %}
+  <li class="nav-item"><a class="nav-link" href="{% url 'dashboard:clubs' %}">{% trans "Clubs" %}</a></li>
   <li class="nav-item">
     <a class="nav-link" href="{% url 'notifications:list' %}">{% trans "Notifications" %}
       {% if unread_notification_count %}<span class="badge text-bg-warning">{{ unread_notification_count }}</span>{% endif %}

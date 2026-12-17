@@ -31,6 +31,8 @@
   <div class="col-12 col-lg-6">{% trans "Top 5 Unit Coordinators" as t %}{% include "components/top_performers.html" with rows=top_units title=t sub_attr="unit_name" %}</div>
 </div>
 
+{% include "components/clubs.html" with clubs=clubs show_full_link=True %}
+
 {% include "components/alerts.html" with alerts=alerts %}
 {% trans "Admin-wise performance" as t %}{% trans "Admin" as n %}
 {% include "components/performance_table.html" with rows=admin_rows page_param="admin_page" anchor="t-admin" title=t name_label=n show_unassigned=True %}

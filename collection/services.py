@@ -233,13 +233,15 @@ def money_summary(unit_user):
 
 
 @transaction.atomic
-def request_submission(unit_user, *, amount, note="", submission_key=None):
+def request_submission(unit_user, *, amount, note="", submission_key=None, payment_screenshot=None):
     """A Unit Coordinator asks the Admin above them to approve a money hand-over.
 
     Returns ``(submission, created)``; ``created`` is False for a double submit of the same form.
     """
     if unit_user.role != Role.UNIT:
         raise ServiceError(_("Only Unit Coordinators can submit money."), code="forbidden")
+    if not SiteSettings.is_payment_window_enabled():
+        raise ServiceError(_("The payment window is currently closed. Please contact your Admin."), code="window_closed")
     User.objects.select_for_update().filter(pk=unit_user.pk).first()  # serialise this coordinator's requests
     if submission_key:
         existing = MoneySubmission.objects.filter(submission_key=submission_key, unit_coordinator_id=unit_user.pk).first()
@@ -263,7 +265,12 @@ def request_submission(unit_user, *, amount, note="", submission_key=None):
             code="too_much",
         )
     submission = MoneySubmission.objects.create(
-        unit_coordinator=unit_user, admin=admin, amount=amount, note=(note or "").strip(), submission_key=submission_key
+        unit_coordinator=unit_user,
+        admin=admin,
+        amount=amount,
+        note=(note or "").strip(),
+        payment_screenshot=payment_screenshot,
+        submission_key=submission_key,
     )
     return submission, True
 
@@ -293,6 +300,31 @@ def build_receipt_message(collection, language=None):
     ticket = collection.ticket
     unit = collection.unit_coordinator
     language = language or translation.get_language() or "en"
+    site = SiteSettings.load()
+
+    custom_template = (
+        site.whatsapp_receipt_template_ml if (language == "ml" and site.whatsapp_receipt_template_ml)
+        else site.whatsapp_receipt_template
+    )
+
+    if custom_template and custom_template.strip():
+        replacements = {
+            "{serial}": format_ticket(ticket.number),
+            "{coupon}": format_ticket(ticket.number),
+            "{recipient}": collection.recipient.name,
+            "{name}": collection.recipient.name,
+            "{amount}": _plain_amount(collection.amount),
+            "{date}": collection.collected_on.strftime("%d-%m-%Y"),
+            "{panchayat}": unit.panchayat.name if unit.panchayat else "",
+            "{unit}": unit.unit_name,
+            "{book}": str(ticket.book or ""),
+            "{coordinator}": unit.full_name,
+        }
+        msg = custom_template.strip()
+        for placeholder, value in replacements.items():
+            msg = msg.replace(placeholder, value)
+        return msg
+
     with translation.override(language):
         lines = [
             _("Youth League Kondotty Constituency "),

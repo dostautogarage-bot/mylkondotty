@@ -13,6 +13,7 @@ urlpatterns = [
     path("accounts/photo/", views.upload_photo, name="upload_photo"),
     path("accounts/<int:pk>/reset-password/", views.account_reset_password, name="reset_password"),
     path("accounts/<int:pk>/edit/", views.account_edit, name="edit"),
+    path("accounts/<int:pk>/toggle-admin-readonly/", views.account_toggle_admin_readonly, name="toggle_admin_readonly"),
     path("accounts/<int:pk>/delete/", views.account_delete, name="delete"),
     path("panchayats/", views.panchayat_list, name="panchayats"),
     path("panchayats/new/", views.panchayat_create, name="panchayat_create"),

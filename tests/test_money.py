@@ -106,13 +106,57 @@ class MoneyViewTests(BaseCase):
         self.entry(self.u1a, quantity=3)
 
     def test_unit_requests_via_form(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        gif = b"GIF89a\x01\x00\x01\x00\x80\x00\x00\xff\xff\xff\x00\x00\x00!\xf9\x04\x01\x00\x00\x00\x00,\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;"
+        proof = SimpleUploadedFile("receipt.gif", gif, content_type="image/gif")
+
         self.login(self.u1a)
         self.assertEqual(self.client.get(reverse("collection:submission_new")).status_code, 200)
-        r = self.client.post(reverse("collection:submission_new"), {"amount": "150", "note": "cash", "submission_key": str(uuid.uuid4())})
+        r = self.client.post(
+            reverse("collection:submission_new"),
+            {
+                "amount": "150",
+                "note": "UTR123456789",
+                "payment_screenshot": proof,
+                "submission_key": str(uuid.uuid4()),
+            },
+        )
         self.assertRedirects(r, reverse("collection:submissions"))
         self.assertEqual(MoneySubmission.objects.get().amount, Decimal("150.00"))
-        r = self.client.post(reverse("collection:submission_new"), {"amount": "999", "submission_key": str(uuid.uuid4())})
+
+        proof2 = SimpleUploadedFile("receipt2.gif", gif, content_type="image/gif")
+        r = self.client.post(
+            reverse("collection:submission_new"),
+            {
+                "amount": "999",
+                "note": "UTR999999",
+                "payment_screenshot": proof2,
+                "submission_key": str(uuid.uuid4()),
+            },
+        )
         self.assertContains(r, "You can submit at most")
+
+    def test_payment_screenshot_size_limit(self):
+        import io
+        from PIL import Image
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        self.login(self.u1a)
+        buf = io.BytesIO()
+        img = Image.new("RGB", (2000, 2000), color="blue")
+        img.save(buf, format="BMP")
+        large_screenshot = SimpleUploadedFile("large_receipt.bmp", buf.getvalue(), content_type="image/bmp")
+        r = self.client.post(
+            reverse("collection:submission_new"),
+            {
+                "amount": "100",
+                "note": "UTR123456789",
+                "payment_screenshot": large_screenshot,
+                "submission_key": str(uuid.uuid4()),
+            },
+        )
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Image file is too large")
 
     def test_nobody_else_can_open_the_form(self):
         for user in (self.super, self.admin1, self.pc1a):

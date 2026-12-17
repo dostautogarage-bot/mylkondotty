@@ -66,11 +66,21 @@ class AccountCreateForm(ContactFieldsMixin):
 
 
 class PanchayatCoordinatorCreateForm(AccountCreateForm):
+    has_admin_readonly = forms.BooleanField(
+        label=_("Admin Overview (Read-only)"),
+        help_text=_("Allow this Area Coordinator to view the Admin dashboard and reports in read-only mode."),
+        required=False,
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+    )
     panchayat = forms.ModelChoiceField(label=_("Existing panchayat"), queryset=Panchayat.objects.none(), required=False, empty_label=_("— Select existing panchayat —"))
     new_panchayat_name = forms.CharField(label=_("Or create a new panchayat / municipality"), max_length=120, required=False)
     new_panchayat_kind = forms.ChoiceField(
         label=_("Type of the new one"), choices=Panchayat.Kind.choices, initial=Panchayat.Kind.PANCHAYAT, required=False
     )
+    field_order = [
+        "full_name", "designation", "phone", "address", "username", "password",
+        "panchayat", "new_panchayat_name", "new_panchayat_kind", "has_admin_readonly",
+    ]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -137,7 +147,7 @@ class SuperPanchayatCoordinatorCreateForm(PanchayatCoordinatorCreateForm):
     admin = _ParentChoice(label=_("Admin"), queryset=User.objects.filter(role=Role.ADMIN).order_by("full_name"))
     field_order = [
         "admin", "full_name", "designation", "phone", "address", "username", "password",
-        "panchayat", "new_panchayat_name", "new_panchayat_kind",
+        "panchayat", "new_panchayat_name", "new_panchayat_kind", "has_admin_readonly",
     ]
 
 
@@ -197,6 +207,16 @@ class AccountEditForm(ContactFieldsMixin):
         return value
 
 
+class PanchayatAccountEditForm(AccountEditForm):
+    has_admin_readonly = forms.BooleanField(
+        label=_("Admin Overview (Read-only)"),
+        help_text=_("Allow this Area Coordinator to view the Admin dashboard and reports in read-only mode."),
+        required=False,
+        widget=forms.CheckboxInput(attrs={"class": "form-check-input"}),
+    )
+    field_order = ["full_name", "designation", "phone", "address", "username", "has_admin_readonly"]
+
+
 class UnitAccountEditForm(UnitChoiceMixin, AccountEditForm):
     field_order = ["full_name", "designation", "phone", "address", "username", "unit", "new_unit_name"]
 
@@ -242,6 +262,9 @@ class PanchayatForm(forms.Form):
         return value
 
 
+MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
+
+
 class UserPhotoForm(forms.ModelForm):
     class Meta:
         model = User
@@ -249,5 +272,11 @@ class UserPhotoForm(forms.ModelForm):
         widgets = {
             "photo": forms.FileInput(attrs={"accept": "image/*", "class": "form-control"}),
         }
+
+    def clean_photo(self):
+        photo = self.cleaned_data.get("photo")
+        if photo and hasattr(photo, "size") and photo.size > MAX_IMAGE_SIZE_BYTES:
+            raise forms.ValidationError(_("Image file is too large (maximum 5 MB)."))
+        return photo
 
 

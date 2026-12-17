@@ -396,3 +396,21 @@ class WhatsAppReceiptTests(BaseCase):
         SiteSettings.objects.update(ticket_price=Decimal("99.50"))
         c = self.entry(self.u1a, "D")[0][0]
         self.assertIn("Amount Received: ₹99.50", col.build_receipt_message(c, "en"))
+
+    def test_custom_whatsapp_receipt_template(self):
+        site = SiteSettings.load()
+        site.whatsapp_receipt_template = "Receipt #{serial} for {recipient}: Amount ₹{amount} received on {date} at {panchayat} - {unit}."
+        site.whatsapp_receipt_template_ml = "കൂപ്പൺ #{serial} - {recipient}: തുക ₹{amount} ({date}, {unit})."
+        site.save()
+
+        msg_en = col.build_receipt_message(self.c, "en")
+        self.assertEqual(
+            msg_en,
+            f"Receipt #00001 for Mohammed: Amount ₹100 received on {self.c.collected_on.strftime('%d-%m-%Y')} at {self.u1a.panchayat.name} - {self.u1a.unit_name}."
+        )
+
+        msg_ml = col.build_receipt_message(self.c, "ml")
+        self.assertEqual(
+            msg_ml,
+            f"കൂപ്പൺ #00001 - Mohammed: തുക ₹100 ({self.c.collected_on.strftime('%d-%m-%Y')}, {self.u1a.unit_name})."
+        )

@@ -166,6 +166,13 @@ class DashboardTests(BaseCase):
         self.assertEqual({x.recipient.name for x in c["recent_collections"]}, {"Alice"})
         self.assertEqual({x.name for x in c["recent_recipients"]}, {"Alice"})
         self.assertNotIn("unit_rows", c)
+        self.assertIn("top_units", c)
+        self.assertIn("top_panchayats", c)
+        self.assertEqual(len(c["top_units"]), 4)
+        self.assertEqual(len(c["top_panchayats"]), 3)
+        r = self.client.get(reverse("dashboard:home"))
+        self.assertContains(r, "Top 10 Unit Coordinators")
+        self.assertContains(r, "Top 10 Panchayats / Municipalities")
 
     def test_dashboard_pages_render_for_empty_database_states(self):
         from collection.models import Collection
@@ -184,3 +191,81 @@ class DashboardTests(BaseCase):
         self.assertEqual(r.context["tickets"].paginator.count, 96)
         self.login(self.pc1a)
         self.assertEqual(self.client.get(reverse("tickets:list")).context["tickets"].paginator.count, 6000)
+
+
+class ClubTests(BaseCase):
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        from accounts.models import Role
+        from collection.models import Collection, Recipient
+        from core.models import SiteSettings
+        from tickets import services as tk
+        from .helpers import make_user
+
+        # Give u1a..u3 and two more unit coordinators exact amounts across all 5 club tiers + below 10k.
+        cls.u4 = make_user("u4", Role.UNIT, cls.pc1a, cls.p1, "Unit 4")
+        cls.u5 = make_user("u5", Role.UNIT, cls.pc2, cls.p2, "Unit 5")
+        cls.u6 = make_user("u6", Role.UNIT, cls.pc3, cls.p3, "Unit 6")
+        tk.assign_books(cls.pc1a, cls.u4.pk, [3])
+        tk.assign_books(cls.pc2, cls.u5.pk, [123])
+        tk.assign_books(cls.pc3, cls.u6.pk, [203])
+
+        SiteSettings.objects.update_or_create(pk=1, defaults={"ticket_price": Decimal("5000.00")})
+        # u1a: 30,000 -> Diamond
+        cls.entry(cls.u1a, "D1", quantity=6)
+        # u1b: 25,000 -> Platinum
+        cls.entry(cls.u1b, "P1", quantity=5)
+        # u2: 20,000 -> Ruby
+        cls.entry(cls.u2, "R1", quantity=4)
+        # u3: 15,000 -> Gold
+        cls.entry(cls.u3, "G1", quantity=3)
+        # u4: 10,000 -> Silver
+        cls.entry(cls.u4, "S1", quantity=2)
+        # u5: 5,000 -> Not in any club
+        cls.entry(cls.u5, "N1", quantity=1)
+
+    def test_unit_clubs_tier_assignment(self):
+        from dashboard.services import unit_clubs
+
+        data = unit_clubs(self.u4)
+        by_key = {t["key"]: [m["obj"].username for m in t["members"]] for t in data["tiers"]}
+        self.assertEqual(by_key["diamond"], ["u1a"])
+        self.assertEqual(by_key["platinum"], ["u1b"])
+        self.assertEqual(by_key["ruby"], ["u2"])
+        self.assertEqual(by_key["gold"], ["u3"])
+        self.assertEqual(by_key["silver"], ["u4"])
+        self.assertEqual(data["total_members"], 5)
+        self.assertEqual(data["my_club"]["tier"]["key"], "silver")
+        self.assertEqual(data["my_club"]["next_tier"]["key"], "gold")
+        self.assertEqual(data["my_club"]["needed"], Decimal("5000.00"))
+
+        below = unit_clubs(self.u5)
+        self.assertIsNone(below["my_club"]["tier"])
+        self.assertEqual(below["my_club"]["next_tier"]["key"], "silver")
+        self.assertEqual(below["my_club"]["needed"], Decimal("5000.00"))
+
+    def test_all_users_see_clubs_on_dashboard_and_clubs_page(self):
+        for user in (self.super, self.admin1, self.pc1a, self.u1a, self.u5):
+            self.login(user)
+            for url_name in ("dashboard:home", "dashboard:clubs"):
+                r = self.client.get(reverse(url_name))
+                self.assertEqual(r.status_code, 200)
+                for text in ("Diamond Club", "Platinum Club", "Ruby Club", "Gold Club", "Silver Club",
+                             "U1A", "U1B", "U2", "U3", "U4"):
+                    self.assertContains(r, text)
+                if url_name == "dashboard:clubs" and user != self.u5:
+                    self.assertNotContains(r, "U5")
+                self.assertEqual(r.context["clubs"]["total_members"], 5)
+
+    def test_anonymous_redirected_from_clubs(self):
+        self.client.logout()
+        self.assertEqual(self.client.get(reverse("dashboard:clubs")).status_code, 302)
+
+    def test_clubs_malayalam_translation(self):
+        self.login(self.u4)
+        self.client.post("/language/", {"language": "ml", "next": reverse("dashboard:clubs")})
+        r = self.client.get(reverse("dashboard:clubs"))
+        self.assertEqual(r.status_code, 200)
+        for text in ("യൂണിറ്റ് കോർഡിനേറ്റർ ക്ലബ്ബുകൾ", "ഡയമണ്ട് ക്ലബ്", "സിൽവർ ക്ലബ്", "ക്ലബ്ബുകൾ"):
+            self.assertContains(r, text)

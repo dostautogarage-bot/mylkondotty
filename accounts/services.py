@@ -162,7 +162,7 @@ def _resolve_unit(actor, panchayat, unit, new_unit_name):
 def create_subordinate(
     creator, *, username, password, full_name, panchayat=None, new_panchayat_name=None,
     unit=None, new_unit_name="", on_behalf_of=None, phone="", address="",
-    new_panchayat_kind=None, designation="",
+    new_panchayat_kind=None, designation="", has_admin_readonly=False,
 ):
     """Create the next-level account below ``creator``.
 
@@ -193,6 +193,7 @@ def create_subordinate(
     }
 
     if child_role == Role.PANCHAYAT:
+        fields["has_admin_readonly"] = bool(has_admin_readonly)
         if panchayat is not None:
             fields["panchayat"] = panchayat
         elif new_panchayat_name:
@@ -232,6 +233,7 @@ def reset_password(actor, target_pk, new_password):
 @transaction.atomic
 def update_account(
     actor, target_pk, *, full_name, username, unit=None, new_unit_name="", phone="", address="", designation="",
+    has_admin_readonly=None,
 ):
     """The immediate parent edits a child's name / username / contact details (and the assigned unit for Unit Coordinators)."""
     target = editable_users(actor).filter(pk=target_pk).first()
@@ -252,6 +254,8 @@ def update_account(
     target.address = clean_text(address)
     if target.role == Role.UNIT:
         target.unit = _resolve_unit(actor, target.panchayat, unit, new_unit_name)
+    elif target.role == Role.PANCHAYAT and has_admin_readonly is not None:
+        target.has_admin_readonly = bool(has_admin_readonly)
     try:
         with transaction.atomic():
             target.save()

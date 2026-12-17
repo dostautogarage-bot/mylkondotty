@@ -256,14 +256,15 @@
     }
 
     var qtyIn = colForm.querySelector("input[name=quantity]");
-    var chips = colForm.querySelectorAll("[data-qty-chip]");
+    var liveCount = colForm.querySelector("[data-live-count]");
     var liveTotal = colForm.querySelector("[data-live-total]");
     var unitPrice = parseFloat(colForm.dataset.unitPrice || "0");
     function syncQty() {
       var q = qtyIn ? (parseInt(qtyIn.value, 10) || 0) : 1;
-      chips.forEach(function (c) { c.classList.toggle("active", parseInt(c.dataset.qtyChip, 10) === q); });
+      var safeQ = Math.max(0, q);
+      if (liveCount) { liveCount.textContent = String(safeQ); }
       if (liveTotal && unitPrice > 0) {
-        var amt = Math.max(0, q) * unitPrice;
+        var amt = safeQ * unitPrice;
         liveTotal.textContent = "₹" + amt.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
     }
@@ -307,12 +308,6 @@
 
     if (qtyIn) {
       qtyIn.addEventListener("input", syncQty);
-      chips.forEach(function (c) {
-        c.addEventListener("click", function () {
-          qtyIn.value = c.dataset.qtyChip;
-          syncQty();
-        });
-      });
       colForm.addEventListener("pf:restored", syncQty);
       syncQty();
     }
@@ -592,7 +587,7 @@
   // 16. Light haptic-style feedback on supporting phones.
   if (navigator.vibrate) {
     document.addEventListener("click", function (ev) {
-      var b = ev.target.closest && ev.target.closest(".btn-success, .btn-danger, .dropdown-item, .pf-tab, [data-qty-chip], [data-copy-phone]");
+      var b = ev.target.closest && ev.target.closest(".btn-success, .btn-danger, .dropdown-item, .pf-tab, [data-coupon-chip], [data-copy-phone]");
       if (b) { navigator.vibrate(8); }
     }, { passive: true });
   }

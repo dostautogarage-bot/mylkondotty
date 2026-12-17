@@ -1,16 +1,78 @@
 {% extends "base.html" %}{% load i18n pf_tags %}
-{% block title %}{% trans "Coupon price" %}{% endblock %}
+{% block title %}{% trans "Site Settings" %}{% endblock %}
 {% block content %}
-<div class="row justify-content-center"><div class="col-12 col-md-8 col-lg-5">
-  <h1 class="h4 mb-3">{% trans "Coupon price" %}</h1>
-  <div class="card shadow-sm"><div class="card-body">
-    <p class="text-muted small">{% trans "One fixed price applies to every coupon. A change affects only entries recorded afterwards; existing collections keep the amount they were saved with." %}</p>
-    <p>{% trans "Current price" %}: <strong>{% if site.ticket_price %}{{ site.ticket_price|inr }}{% else %}{% trans "Not set" %}{% endif %}</strong></p>
-    <form method="post" novalidate data-once>{% csrf_token %}
-      {% include "components/form_errors.html" %}
-      {% for field in form %}{% include "components/field.html" with field=field %}{% endfor %}
-      <button class="btn btn-success" type="submit">{% trans "Save" %}</button>
-    </form>
-  </div></div>
+<div class="row justify-content-center"><div class="col-12 col-md-9 col-lg-7">
+  <h1 class="h4 mb-3">{% trans "Site Settings" %}</h1>
+  
+  <form method="post" enctype="multipart/form-data" novalidate data-once>{% csrf_token %}
+    {% include "components/form_errors.html" %}
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-light fw-bold">{% trans "Coupon Price" %}</div>
+      <div class="card-body">
+        <p class="text-muted small">{% trans "One fixed price applies to every coupon. A change affects only entries recorded afterwards; existing collections keep the amount they were saved with." %}</p>
+        <p class="mb-3">{% trans "Current price" %}: <strong>{% if site.ticket_price %}{{ site.ticket_price|inr }}{% else %}{% trans "Not set" %}{% endif %}</strong></p>
+        {% include "components/field.html" with field=form.ticket_price %}
+      </div>
+    </div>
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-light fw-bold">{% trans "Payment Window" %}</div>
+      <div class="card-body">
+        <p class="text-muted small">{% trans "Control whether Unit Coordinators can submit money. When disabled, the money submission form is locked." %}</p>
+        <div class="form-check form-switch fs-6 mb-1">
+          {{ form.payment_window_enabled }}
+          <label class="form-check-label fw-semibold" for="{{ form.payment_window_enabled.id_for_label }}">
+            {% trans "Enable money submission / payment window" %}
+          </label>
+        </div>
+        {% if form.payment_window_enabled.help_text %}<div class="form-text mt-1">{{ form.payment_window_enabled.help_text }}</div>{% endif %}
+        {% for error in form.payment_window_enabled.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-light fw-bold">{% trans "Payment QR Code & Instructions" %}</div>
+      <div class="card-body">
+        <p class="text-muted small">{% trans "Upload a UPI or Bank QR code image, specify the account holder name, and write instructions describing how Unit Coordinators should make payments." %}</p>
+        
+        {% include "components/field.html" with field=form.account_holder_name %}
+
+        {% if site.qr_code %}
+          <div class="mb-3 p-3 bg-light rounded text-center border">
+            <div class="small text-muted mb-2">{% trans "Current payment QR code" %}</div>
+            <img src="{{ site.qr_code.url }}" alt="{% trans 'Payment QR code' %}" class="img-fluid rounded border shadow-sm p-1 bg-white" style="max-height: 220px; max-width: 220px; object-fit: contain;">
+          </div>
+          {% include "components/field.html" with field=form.clear_qr_code %}
+        {% endif %}
+
+        {% include "components/field.html" with field=form.qr_code %}
+        {% include "components/field.html" with field=form.payment_instructions %}
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-light fw-bold">{% trans "WhatsApp Receipt Templates" %}</div>
+      <div class="card-body">
+        <p class="text-muted small">{% trans "Customize the receipt text sent to contributors over WhatsApp. Leave blank to use the standard default template." %}</p>
+        <div class="p-2 mb-3 bg-light rounded border small">
+          <strong>{% trans "Available placeholders" %}:</strong>
+          <ul class="mb-0 ps-3 mt-1">
+            <li><code>{serial}</code> — {% trans "Coupon serial number (e.g. 00001)" %}</li>
+            <li><code>{recipient}</code> — {% trans "Recipient name" %}</li>
+            <li><code>{amount}</code> — {% trans "Amount received (₹)" %}</li>
+            <li><code>{date}</code> — {% trans "Payment date (DD-MM-YYYY)" %}</li>
+            <li><code>{panchayat}</code> — {% trans "Panchayat / Municipality name" %}</li>
+            <li><code>{unit}</code> — {% trans "Unit name" %}</li>
+            <li><code>{coordinator}</code> — {% trans "Unit coordinator name" %}</li>
+            <li><code>{book}</code> — {% trans "Book number" %}</li>
+          </ul>
+        </div>
+        {% include "components/field.html" with field=form.whatsapp_receipt_template %}
+        {% include "components/field.html" with field=form.whatsapp_receipt_template_ml %}
+      </div>
+    </div>
+
+    <button class="btn btn-success" type="submit">{% trans "Save settings" %}</button>
+  </form>
 </div></div>
 {% endblock %}

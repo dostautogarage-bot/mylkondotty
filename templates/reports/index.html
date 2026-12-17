@@ -3,13 +3,19 @@
 {% block content %}
 <div class="row justify-content-center"><div class="col-12 col-md-8 col-lg-6">
   <h1 class="h4 mb-3">{% trans "Reports" %}</h1>
+  {% if can_switch_scope %}
+  <div class="btn-group w-100 mb-3" role="group">
+    <a class="btn btn-sm {% if not as_admin %}btn-success{% else %}btn-outline-success{% endif %}" href="{% url 'reports:index' %}">{% trans "Panchayat Report" %}</a>
+    <a class="btn btn-sm {% if as_admin %}btn-success{% else %}btn-outline-success{% endif %}" href="{% url 'reports:index' %}?scope=admin">{% trans "Admin Overview Report" %}</a>
+  </div>
+  {% endif %}
   <div class="card shadow-sm mb-3"><div class="card-body">
     <p class="text-muted mb-2">{% trans "Scope" %}: <strong class="text-body">{{ scope }}</strong></p>
     <p class="small text-muted mb-0">{% trans "The report contains assignment summaries by level, recipient details and coupon-level collection details within your scope." %}</p>
   </div></div>
 
   <div class="pf-grouped-list">
-    <a class="pf-grouped-item" href="{% url 'reports:excel' %}">
+    <a class="pf-grouped-item" href="{% url 'reports:excel' %}{% if as_admin %}?scope=admin{% endif %}">
       <span class="pf-item-icon bg-success-subtle text-success">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8M10 9H8"/></svg>
       </span>
@@ -19,7 +25,7 @@
       </span>
       <span class="pf-chevron" aria-hidden="true">›</span>
     </a>
-    <a class="pf-grouped-item" href="{% url 'reports:pdf' %}">
+    <a class="pf-grouped-item" href="{% url 'reports:pdf' %}{% if as_admin %}?scope=admin{% endif %}">
       <span class="pf-item-icon bg-danger-subtle text-danger">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/></svg>
       </span>

@@ -30,9 +30,12 @@
     {% for u in users %}
       <tr>
         <td data-label="{% trans 'Name' %}">
-          <div class="d-flex align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2 flex-wrap">
             {% include "components/user_avatar.html" with u=u size="sm" %}
             <span class="fw-semibold">{{ u.full_name }}</span>
+            {% if u.has_admin_readonly %}
+              <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle small" title="{% trans 'Admin Overview (Read-Only)' %}">{% trans "Admin Overview" %}</span>
+            {% endif %}
           </div>
         </td>
         <td data-label="{% trans 'Designation' %}">{{ u.designation|default:"—" }}</td>

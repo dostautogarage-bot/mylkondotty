@@ -76,6 +76,11 @@ class User(AbstractUser):
     )
     # Copy of ``unit.name`` kept in sync by save() / Unit.save() so lists and reports need no join.
     unit_name = models.CharField(_("Unit name"), max_length=120, blank=True, editable=False)
+    has_admin_readonly = models.BooleanField(
+        _("Admin Overview (Read-only)"),
+        default=False,
+        help_text=_("Grants read-only access to view the Admin dashboard and reports."),
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     objects = UserManager()

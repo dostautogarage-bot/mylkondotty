@@ -16,6 +16,7 @@ from . import services
 from .forms import (
     AccountEditForm,
     LoginForm,
+    PanchayatAccountEditForm,
     PanchayatCoordinatorCreateForm,
     PanchayatForm,
     PasswordResetForm,
@@ -28,7 +29,7 @@ from .forms import (
     AccountCreateForm,
     UserPhotoForm,
 )
-from .models import CHILD_ROLE, Panchayat, Role, Unit
+from .models import CHILD_ROLE, Panchayat, Role, Unit, User
 
 
 class LoginView(auth_views.LoginView):
@@ -137,6 +138,7 @@ def account_create(request):
                 new_panchayat_kind=data.get("new_panchayat_kind"),
                 unit=data.get("unit"),
                 new_unit_name=data.get("new_unit_name", ""),
+                has_admin_readonly=data.get("has_admin_readonly", False),
                 on_behalf_of=data.get(on_behalf_field) if on_behalf_field else None,
             )
         except ServiceError as exc:
@@ -185,9 +187,12 @@ def account_edit(request, pk):
     initial = {
         "full_name": target.full_name, "username": target.username, "unit": target.unit_id,
         "designation": target.designation, "phone": target.phone, "address": target.address,
+        "has_admin_readonly": target.has_admin_readonly,
     }
     if is_unit:
         form = UnitAccountEditForm(request.POST or None, initial=initial, panchayat=target.panchayat)
+    elif target.role == Role.PANCHAYAT:
+        form = PanchayatAccountEditForm(request.POST or None, initial=initial)
     else:
         form = AccountEditForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
@@ -203,6 +208,7 @@ def account_edit(request, pk):
                 address=data.get("address", ""),
                 unit=data.get("unit"),
                 new_unit_name=data.get("new_unit_name", ""),
+                has_admin_readonly=data.get("has_admin_readonly"),
             )
         except ServiceError as exc:
             form.add_error(None, exc.message)
@@ -210,6 +216,25 @@ def account_edit(request, pk):
             messages.success(request, _("Account “%(u)s” updated.") % {"u": data["username"]})
             return redirect(safe_next(request, _home_for(request.user)))
     return render(request, "accounts/account_edit.html", {"form": form, "target": target})
+
+
+@role_required(Role.SUPER_ADMIN, Role.ADMIN)
+def account_toggle_admin_readonly(request, pk):
+    """POST only: Admin / Super Admin toggles read-only Admin overview for a Area Coordinator."""
+    if request.method != "POST":
+        return redirect(_home_for(request.user))
+    target = get_object_or_404(User.objects.filter(role=Role.PANCHAYAT), pk=pk)
+    if request.user.role != Role.SUPER_ADMIN and target.parent_id != request.user.pk:
+        messages.error(request, _("You are not allowed to change permissions for this account."))
+        return redirect(_home_for(request.user))
+    target.has_admin_readonly = not target.has_admin_readonly
+    target.save(update_fields=["has_admin_readonly"])
+    status_label = _("granted") if target.has_admin_readonly else _("revoked")
+    messages.success(
+        request,
+        _("Admin Overview (Read-only) %(status)s for “%(u)s”.") % {"status": status_label, "u": target.full_name},
+    )
+    return redirect(safe_next(request, _home_for(request.user)))
 
 
 @role_required(Role.SUPER_ADMIN, Role.ADMIN, Role.PANCHAYAT)

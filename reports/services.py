@@ -12,7 +12,8 @@ from core.models import SiteSettings
 from core.scope import collections_for, tickets_for, users_for
 from core.utils import format_ticket
 from dashboard import services as dash
-from tickets.models import TicketStatus
+from collection.models import Collection, Recipient
+from tickets.models import Ticket, TicketStatus
 from tickets.services import books_text_for
 
 REPORT_TITLE = "Youth League Kondotty Constituency  – Operational Fund"
@@ -22,20 +23,25 @@ def _books_of(user):
     return books_text_for([user]).get(user.pk, "—") if user else "—"
 
 
-def scope_label(user):
-    if user.role in (Role.SUPER_ADMIN, Role.ADMIN):
+def scope_label(user, as_admin=False):
+    if user.role in (Role.SUPER_ADMIN, Role.ADMIN) or (as_admin and getattr(user, "has_admin_readonly", False)):
         return "All branches"
     return f"Panchayat: {user.panchayat.name}"
 
 
-def build_report(user):
+def build_report(user, as_admin=False):
     """Return a list of sections: ``{"title", "headers", "rows"}`` (+ summary), all scoped to ``user``."""
-    tickets = tickets_for(user)
-    collections = collections_for(user)
+    is_admin_scope = user.role in (Role.SUPER_ADMIN, Role.ADMIN) or (as_admin and getattr(user, "has_admin_readonly", False))
+    if is_admin_scope:
+        tickets = Ticket.objects.all()
+        collections = Collection.objects.all()
+    else:
+        tickets = tickets_for(user)
+        collections = collections_for(user)
     sections = []
 
     # ---- Summary (Admins, like the Super Admin, see every ticket)
-    if user.role in (Role.SUPER_ADMIN, Role.ADMIN):
+    if is_admin_scope:
         total = SiteSettings.current_total()
         to_admins = tickets.filter(admin__isnull=False).count()
         distributed = tickets.filter(status=TicketStatus.DISTRIBUTED).count()
@@ -52,7 +58,7 @@ def build_report(user):
     else:
         t = dash.totals(tickets, collections)
         summary = [
-            ("Scope", scope_label(user)),
+            ("Scope", scope_label(user, as_admin=as_admin)),
             ("Coupons assigned", t["allocated"]),
             ("Distributed", t["distributed"]),
             ("Remaining", t["remaining"]),
@@ -77,7 +83,7 @@ def build_report(user):
         return out
 
     tail = ["Assigned", "Issued", "Remaining", "Collected (₹)", "Issued %"]
-    if user.role in (Role.SUPER_ADMIN, Role.ADMIN):
+    if is_admin_scope:
         sections.append({
             "title": "Admin-wise coupon assignment",
             "headers": ["Admin", "Books"] + tail,
@@ -91,7 +97,7 @@ def build_report(user):
                 for r in dash.performance(tickets, collections, "panchayat")
             ],
         })
-    if user.role in (Role.SUPER_ADMIN, Role.ADMIN, Role.PANCHAYAT):
+    if is_admin_scope or user.role == Role.PANCHAYAT:
         sections.append({
             "title": "Area Coordinator-wise assignment",
             "headers": ["Area Coordinator", "Panchayat", "Books"] + tail,
@@ -114,10 +120,11 @@ def build_report(user):
         })
 
     # ---- Recipient-level details
-    from collection.models import Recipient
     from core.scope import recipients_for
 
-    recipients = recipients_for(user).select_related("unit_coordinator__panchayat").annotate(n=Count("collections")).order_by("name", "id")
+    recipients = (
+        Recipient.objects.all() if is_admin_scope else recipients_for(user)
+    ).select_related("unit_coordinator__panchayat").annotate(n=Count("collections")).order_by("name", "id")
     sections.append({
         "title": "Recipient details",
         "headers": ["Recipient", "Phone", "WhatsApp", "Coupons", "Unit", "Panchayat"],
@@ -165,7 +172,7 @@ def _sheet_name(title, used):
     return name
 
 
-def render_excel(user, sections):
+def render_excel(user, sections, as_admin=False):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.utils import get_column_letter
@@ -178,7 +185,7 @@ def render_excel(user, sections):
         ws = wb.create_sheet(_sheet_name(section["title"], used))
         ws.append([REPORT_TITLE])
         ws["A1"].font = Font(bold=True, size=13)
-        ws.append([section["title"], scope_label(user), timezone.localtime().strftime("%d-%m-%Y %H:%M")])
+        ws.append([section["title"], scope_label(user, as_admin=as_admin), timezone.localtime().strftime("%d-%m-%Y %H:%M")])
         ws.append([])
         ws.append(section["headers"])
         header_row = ws.max_row
@@ -218,7 +225,7 @@ def _fonts():
     return _FONT_READY["name"]
 
 
-def render_pdf(user, sections):
+def render_pdf(user, sections, as_admin=False):
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4, landscape
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
@@ -239,7 +246,7 @@ def render_pdf(user, sections):
     )
     story = [
         Paragraph(REPORT_TITLE, title_style),
-        Paragraph(f"{scope_label(user)} &nbsp;|&nbsp; Generated {timezone.localtime().strftime('%d-%m-%Y %H:%M')}", styles["Normal"]),
+        Paragraph(f"{scope_label(user, as_admin=as_admin)} &nbsp;|&nbsp; Generated {timezone.localtime().strftime('%d-%m-%Y %H:%M')}", styles["Normal"]),
         Spacer(1, 6),
     ]
     width = landscape(A4)[0] - 20 * mm
@@ -260,7 +267,16 @@ def render_pdf(user, sections):
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ]))
         story += [table, Spacer(1, 8)]
-    doc.build(story)
+
+    def draw_footer(canvas, doc_obj):
+        canvas.saveState()
+        canvas.setFont("Helvetica", 7.5)
+        canvas.setFillColor(colors.HexColor("#6c757d"))
+        canvas.drawString(10 * mm, 5 * mm, "System by Fanish · +91 88481 12104")
+        canvas.drawRightString(landscape(A4)[0] - 10 * mm, 5 * mm, f"Page {doc_obj.page}")
+        canvas.restoreState()
+
+    doc.build(story, onFirstPage=draw_footer, onLaterPages=draw_footer)
     return buffer.getvalue()
 
 

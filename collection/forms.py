@@ -149,7 +149,19 @@ class MoneySubmissionForm(forms.Form):
         label=_("Amount to submit"), min_value=1, max_digits=10, decimal_places=2,
         widget=forms.NumberInput(attrs={"inputmode": "decimal", "step": "0.01"}),
     )
-    note = forms.CharField(label=_("Note (optional)"), max_length=200, required=False)
+    note = forms.CharField(
+        label=_("Payment / Transaction ID / UTR"),
+        max_length=200,
+        required=True,
+        widget=forms.TextInput(attrs={"placeholder": _("Enter UPI Transaction ID or UTR number")}),
+        help_text=_("Enter the transaction reference or UTR number from your payment app."),
+    )
+    payment_screenshot = forms.ImageField(
+        label=_("Payment proof screenshot"),
+        required=True,
+        widget=forms.FileInput(attrs={"accept": "image/*", "class": "form-control"}),
+        help_text=_("Upload a screenshot of your UPI/Bank payment receipt (maximum 5 MB)."),
+    )
     submission_key = forms.UUIDField(widget=forms.HiddenInput, initial=uuid.uuid4)
 
     def __init__(self, *args, **kwargs):
@@ -157,4 +169,13 @@ class MoneySubmissionForm(forms.Form):
         self.fields["submission_key"].initial = uuid.uuid4()
 
     def clean_note(self):
-        return clean_text(self.cleaned_data.get("note"))
+        val = clean_text(self.cleaned_data.get("note"))
+        if not val:
+            raise forms.ValidationError(_("This field is required."))
+        return val
+
+    def clean_payment_screenshot(self):
+        screenshot = self.cleaned_data.get("payment_screenshot")
+        if screenshot and hasattr(screenshot, "size") and screenshot.size > 5 * 1024 * 1024:
+            raise forms.ValidationError(_("Image file is too large (maximum 5 MB)."))
+        return screenshot

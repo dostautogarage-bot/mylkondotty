@@ -27,12 +27,22 @@ DASHBOARD_PAGE_SIZE = 10
 @login_required
 def home(request):
     """Common landing URL: dispatches on the authenticated user's role."""
-    ctx = services.build_dashboard(request.user)
+    user = request.user
+    is_admin_readonly = bool(user.role == "panchayat" and user.has_admin_readonly and request.GET.get("view") == "admin")
+    ctx = services.build_dashboard(user, as_admin=is_admin_readonly)
     for key, param in PAGED_TABLES.items():
         if key in ctx:
             ctx[key] = paginate(request, ctx[key], per_page=DASHBOARD_PAGE_SIZE, param=param)
-    if request.user.role == "unit":
+    if user.role == "unit":
         ctx["recent_recipients"] = (
             recipients_for(request.user).order_by("-created_at", "-id")[:10]
         )
-    return render(request, TEMPLATES[request.user.role], ctx)
+    ctx["is_admin_readonly"] = is_admin_readonly
+    template_role = "admin" if is_admin_readonly else user.role
+    return render(request, TEMPLATES[template_role], ctx)
+
+
+@login_required
+def clubs(request):
+    """Unit Coordinator Clubs page (Silver 10k+ to Diamond 30k+), visible to all users."""
+    return render(request, "dashboard/clubs.html", {"clubs": services.unit_clubs(request.user)})
