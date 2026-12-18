@@ -2,6 +2,7 @@ from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
 
+from accounts.models import Role
 from core.exceptions import ServiceError
 from core.models import SiteSettings
 from core.utils import format_ticket
@@ -159,6 +160,17 @@ class BookAssignmentTests(HierarchyMixin, TestCase):
         tk.assign_books(self.admin1, self.pc1a.pk, [2])
         tk.assign_books(self.pc1a, self.u1b.pk, [2])
         self.assertEqual(Ticket.objects.filter(unit_coordinator=self.u1b).count(), 50)
+
+    def test_second_super_admin_can_assign_to_admin_created_by_another_super_admin(self):
+        from .helpers import make_user
+        super2 = make_user("super2", Role.SUPER_ADMIN)
+        self.client.force_login(super2)
+        allocate_url = reverse("tickets:allocate", args=[self.admin1.pk])
+        self.assertContains(self.client.get(reverse("accounts:list")), allocate_url)
+        self.assertContains(self.client.get(reverse("accounts:directory")), allocate_url)
+        r = self.client.post(allocate_url, {"books": "1"})
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(Ticket.objects.filter(admin=self.admin1).count(), 50)
 
     def test_unit_coordinator_cannot_assign(self):
         tk.assign_books(self.super, self.admin1.pk, range(1, 21))
