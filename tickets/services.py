@@ -141,22 +141,24 @@ def held_book_numbers(user):
     return list(_owned_qs(user).order_by("book").values_list("book", flat=True).distinct())
 
 
-def books_text_for(users):
-    """``{user pk: "1–10, 15"}`` of the books each of ``users`` holds (users without coupons are omitted)."""
+def books_text_for(users, allocator=None):
+    """``{user pk: "1–10, 15"}`` of the books each of ``users`` holds (users without coupons are omitted).
+
+    When ``allocator`` is given (and not Super Admin), only books allocated by ``allocator`` are included.
+    """
     users = list(users)
     out = {}
+    parent_field = LEVELS[allocator.role][0] if allocator and allocator.role != Role.SUPER_ADMIN else None
     for role in (Role.ADMIN, Role.PANCHAYAT, Role.UNIT):
         ids = [u.pk for u in users if u.role == role]
         field = LEVELS[role][0]
         if not ids:
             continue
         held = {}
-        rows = (
-            Ticket.objects.filter(**{f"{field}_id__in": ids})
-            .order_by()
-            .values_list(f"{field}_id", "book")
-            .distinct()
-        )
+        qs = Ticket.objects.filter(**{f"{field}_id__in": ids})
+        if parent_field:
+            qs = qs.filter(**{f"{parent_field}_id": allocator.pk})
+        rows = qs.order_by().values_list(f"{field}_id", "book").distinct()
         for uid, book in rows:
             held.setdefault(uid, []).append(book)
         out.update({uid: format_books(books) for uid, books in held.items()})
@@ -251,7 +253,7 @@ def subordinate_rows(allocator):
             distributed=Count("number", filter=Q(status=TicketStatus.DISTRIBUTED)),
         )
     }
-    books = books_text_for(subs)
+    books = books_text_for(subs, allocator=allocator)
     rows = []
     for sub in subs:
         c = counts.get(sub.pk)
@@ -337,16 +339,19 @@ def assign_books(allocator, target_pk, books):
 def release_books(actor, user_pk, books=None):
     """Take books back from a user so they can be assigned again (or the account deleted).
 
-    Allowed for the Super Admin and for the account that assigned the books (its parent). A book
-    is refused while its coupons have been passed further down (release the subordinates first)
-    or, for Unit Coordinators, while any of its coupons has already been issued.
-    ``books=None`` releases every book the user holds. Returns ``(target, books, coupon_count)``.
+    Allowed for the Super Admin and for any allocator who can manage ``user_pk`` (releasing only
+    the books held under ``actor``). A book is refused while its coupons have been passed further
+    down (release the subordinates first) or, for Unit Coordinators, while any of its coupons has
+    already been issued. ``books=None`` releases every eligible book the user holds.
+    Returns ``(target, books, coupon_count)``.
     """
     target = User.objects.select_for_update().exclude(role=Role.SUPER_ADMIN).filter(pk=user_pk).first()
-    if target is None or (actor.role != Role.SUPER_ADMIN and target.parent_id != actor.pk):
+    if target is None or (actor.role != Role.SUPER_ADMIN and not manageable_users(actor).filter(pk=target.pk).exists()):
         raise ServiceError(_("You cannot release coupons from this account."), code="forbidden")
     holder, next_field = LEVELS[target.role]
     held = Ticket.objects.filter(**{f"{holder}_id": target.pk})
+    if actor.role != Role.SUPER_ADMIN:
+        held = held.filter(**{f"{LEVELS[actor.role][0]}_id": actor.pk})
     if books is None:
         books = list(held.order_by("book").values_list("book", flat=True).distinct())
     else:

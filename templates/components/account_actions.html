@@ -3,11 +3,12 @@ Row actions for an account the current user may manage, collected in a "three do
 Usage: {% include "components/account_actions.html" with u=u %}   (u.books = coupon books held, optional)
 Needs the reallocate modal on the page (components/reallocate_modal.html).
 {% endcomment %}
-{% if u.role != 'super_admin' and user.role == 'super_admin' or u.parent_id == user.pk %}
+{% if u.role != 'super_admin' and user.role == 'super_admin' or u.parent_id == user.pk or user.role == 'admin' and u.role == 'panchayat' or user.role == 'panchayat' and u.role == 'unit' and u.panchayat_id == user.panchayat_id %}
 {% include "components/kebab_open.html" %}
-    {% if u.parent_id == user.pk %}
+    {% if user.role == 'super_admin' and u.role == 'admin' or user.role == 'admin' and u.role == 'panchayat' or user.role == 'panchayat' and u.role == 'unit' and u.panchayat_id == user.panchayat_id %}
     <li><a class="dropdown-item" href="{% url 'tickets:allocate' u.pk %}">{% trans "Assign coupon books" %}</a></li>
     {% endif %}
+    {% if u.role != 'super_admin' and user.role == 'super_admin' or u.parent_id == user.pk %}
     <li><a class="dropdown-item" href="{% url 'accounts:edit' u.pk %}">{% trans "Edit" %}</a></li>
     <li><a class="dropdown-item" href="{% url 'accounts:reset_password' u.pk %}">{% trans "Reset password" %}</a></li>
     {% if u.role == 'panchayat' and user.role in 'super_admin,admin' %}
@@ -40,6 +41,7 @@ Needs the reallocate modal on the page (components/reallocate_modal.html).
       <li><button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#confirmModal"
               data-confirm-action="{% url 'accounts:delete' u.pk %}" data-confirm-title="{% trans 'Delete account' %}"
               data-confirm-message="{% blocktrans with n=u.full_name %}Are you sure you want to delete {{ n }}? This cannot be undone.{% endblocktrans %}">{% trans "Delete" %}</button></li>
+    {% endif %}
     {% endif %}
 {% include "components/kebab_close.html" %}
 {% endif %}

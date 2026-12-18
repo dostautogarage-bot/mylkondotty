@@ -90,11 +90,18 @@ def units_for(user):
 
 
 def manageable_users(user):
-    """Direct children: the accounts the user may allocate tickets to (the allocation chain)."""
+    """Accounts ``user`` may allocate tickets to.
+
+    - Super Admin: all Admins
+    - Admin: all Area Coordinators
+    - Area Coordinator: all Unit Coordinators in their own panchayat
+    """
     if user.role == Role.SUPER_ADMIN:
         return User.objects.filter(role=Role.ADMIN)
-    if user.role in (Role.ADMIN, Role.PANCHAYAT):
-        return User.objects.filter(parent_id=user.pk)
+    if user.role == Role.ADMIN:
+        return User.objects.filter(role=Role.PANCHAYAT)
+    if user.role == Role.PANCHAYAT:
+        return User.objects.filter(role=Role.UNIT, panchayat_id=user.panchayat_id)
     return User.objects.none()
 
 
@@ -106,4 +113,6 @@ def editable_users(user):
     """
     if user.role == Role.SUPER_ADMIN:
         return User.objects.exclude(role=Role.SUPER_ADMIN)
-    return manageable_users(user)
+    if user.role in (Role.ADMIN, Role.PANCHAYAT):
+        return User.objects.filter(parent_id=user.pk)
+    return User.objects.none()

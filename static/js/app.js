@@ -591,4 +591,30 @@
       if (b) { navigator.vibrate(8); }
     }, { passive: true });
   }
+
+  // 17. Portal open dropdown menus to document.body so card overflow/containment/stacking never misplace or clip them.
+  document.addEventListener("show.bs.dropdown", function (ev) {
+    var toggle = ev.target;
+    var dropdown = toggle && toggle.closest ? toggle.closest(".dropdown") : null;
+    if (!dropdown) { return; }
+    var menu = dropdown.querySelector(":scope > .dropdown-menu");
+    if (!menu) { return; }
+    toggle._pfMenu = menu;
+    menu._pfParent = dropdown;
+    menu._pfNext = menu.nextSibling;
+    document.body.appendChild(menu);
+  });
+  document.addEventListener("hidden.bs.dropdown", function (ev) {
+    var toggle = ev.target;
+    var menu = toggle && toggle._pfMenu;
+    if (!menu || !menu._pfParent) { return; }
+    if (menu._pfNext && menu._pfNext.parentNode === menu._pfParent) {
+      menu._pfParent.insertBefore(menu, menu._pfNext);
+    } else {
+      menu._pfParent.appendChild(menu);
+    }
+    delete toggle._pfMenu;
+    delete menu._pfParent;
+    delete menu._pfNext;
+  });
 })();

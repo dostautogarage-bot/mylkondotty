@@ -136,13 +136,29 @@ class BookAssignmentTests(HierarchyMixin, TestCase):
             with self.assertRaises(ServiceError, msg=books):
                 tk.assign_books(self.super, self.admin1.pk, books)
 
-    def test_target_must_be_direct_child(self):
+    def test_target_must_be_valid_subordinate_role_and_panchayat(self):
         tk.assign_books(self.super, self.admin1.pk, range(1, 21))
         tk.assign_books(self.admin1, self.pc1a.pk, range(1, 11))
-        for allocator, target in ((self.admin1, self.pc3), (self.admin1, self.u1a), (self.super, self.pc1a),
-                                  (self.pc1a, self.u1b), (self.pc1a, self.pc1b), (self.admin1, self.admin2)):
+        for allocator, target in ((self.admin1, self.u1a), (self.super, self.pc1a),
+                                  (self.pc1a, self.u2), (self.pc1a, self.pc1b), (self.admin1, self.admin2)):
             with self.assertRaises(ServiceError, msg=f"{allocator}->{target}"):
                 tk.assign_books(allocator, target.pk, [1])
+
+    def test_admin_can_assign_to_any_area_coordinator_and_pc_to_same_panchayat_unit(self):
+        tk.assign_books(self.super, self.admin1.pk, range(1, 6))
+        tk.assign_books(self.super, self.admin2.pk, range(6, 11))
+        # admin1 can assign to pc3 (created by admin2), and admin2 can assign to pc3 too
+        tk.assign_books(self.admin1, self.pc3.pk, [1])
+        tk.assign_books(self.admin2, self.pc3.pk, [6])
+        self.assertEqual(Ticket.objects.filter(panchayat_coordinator=self.pc3).count(), 100)
+        # admin1 releasing from pc3 only releases admin1's book (1), leaving admin2's book (6)
+        _t, released_books, count = tk.release_books(self.admin1, self.pc3.pk)
+        self.assertEqual((released_books, count), ([1], 50))
+        self.assertEqual(Ticket.objects.filter(panchayat_coordinator=self.pc3).count(), 50)
+        # pc1a can assign to u1b (same panchayat, created by pc1b)
+        tk.assign_books(self.admin1, self.pc1a.pk, [2])
+        tk.assign_books(self.pc1a, self.u1b.pk, [2])
+        self.assertEqual(Ticket.objects.filter(unit_coordinator=self.u1b).count(), 50)
 
     def test_unit_coordinator_cannot_assign(self):
         tk.assign_books(self.super, self.admin1.pk, range(1, 21))
@@ -261,8 +277,8 @@ class AllocationViewTests(BaseCase):
 
     def test_assign_pending_view_scope_and_buttons(self):
         self.login(self.admin1)
-        self.assertEqual(self.client.post(reverse("tickets:allocate_pending", args=[self.pc3.pk])).status_code, 404)
-        self.assertFalse(Ticket.objects.filter(panchayat_coordinator=self.pc3).exists())
+        self.assertEqual(self.client.post(reverse("tickets:allocate_pending", args=[self.u1a.pk])).status_code, 404)
+        self.assertFalse(Ticket.objects.filter(unit_coordinator=self.u1a).exists())
         self.assertContains(self.client.get(reverse("tickets:allocations")), "Assign all pending")
         self.assertContains(self.client.get(reverse("tickets:allocate", args=[self.pc1a.pk])), "Assign all pending")
         self.login(self.u1a)
@@ -290,11 +306,14 @@ class AllocationViewTests(BaseCase):
 
     def test_idor_on_allocate_url(self):
         self.login(self.admin1)
-        self.assertEqual(self.client.get(reverse("tickets:allocate", args=[self.pc3.pk])).status_code, 404)
-        self.assertEqual(self.client.post(reverse("tickets:allocate", args=[self.pc3.pk]),
+        self.assertEqual(self.client.get(reverse("tickets:allocate", args=[self.u1a.pk])).status_code, 404)
+        self.assertEqual(self.client.post(reverse("tickets:allocate", args=[self.u1a.pk]),
                                           {"books": "1"}).status_code, 404)
+        self.assertEqual(self.client.get(reverse("tickets:allocate", args=[self.pc3.pk])).status_code, 200)
         self.login(self.pc1a)
         self.assertEqual(self.client.get(reverse("tickets:allocate", args=[self.pc1b.pk])).status_code, 404)
+        self.assertEqual(self.client.get(reverse("tickets:allocate", args=[self.u2.pk])).status_code, 404)
+        self.assertEqual(self.client.get(reverse("tickets:allocate", args=[self.u1b.pk])).status_code, 200)
         self.login(self.u1a)
         self.assertEqual(self.client.get(reverse("tickets:allocate", args=[self.u1b.pk])).status_code, 403)
 
