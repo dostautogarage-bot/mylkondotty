@@ -275,8 +275,19 @@ def build_dashboard(user, as_admin=False):
         )
         ctx["alerts"] = alerts(ctx["unit_rows"], ctx["pc_rows"])
         ctx["alerts"]["unallocated_admin"] = total - to_admins
+        ctx["total_pc_count"] = User.objects.filter(role=Role.PANCHAYAT).count()
+        ctx["total_unit_count"] = User.objects.filter(role=Role.UNIT).count()
         if user.role == Role.ADMIN:  # requests addressed to this Admin and still undecided
             ctx["to_approve"] = subs.filter(admin_id=user.pk, status=SubmissionStatus.PENDING).count()
+            my_pc_count = User.objects.filter(role=Role.PANCHAYAT, parent_id=user.pk).count()
+            my_unit_count = User.objects.filter(role=Role.UNIT, parent__parent_id=user.pk).count()
+            ctx["my_pc_count"] = my_pc_count
+            ctx["my_unit_count"] = my_unit_count
+            ctx["my_subordinates_count"] = my_pc_count + my_unit_count
+            ctx["my_subordinates_sub"] = _("Area Coordinators: %(pc)s · Unit Coordinators: %(unit)s") % {
+                "pc": my_pc_count,
+                "unit": my_unit_count,
+            }
         ctx["top_pc"] = top_rows(ctx["pc_rows"])
         ctx["top_units"] = top_rows(ctx["unit_rows"])
     elif user.role == Role.PANCHAYAT:
@@ -284,11 +295,16 @@ def build_dashboard(user, as_admin=False):
         ctx.update(t)
         pc_rows = _empty_users(user, Role.PANCHAYAT, performance(tickets, collections, "panchayat_coordinator", "unit_coordinator", subs), "panchayat_coordinator")
         unit_rows = _empty_users(user, Role.UNIT, performance(tickets, collections, "unit_coordinator", None, subs), "unit_coordinator")
+        my_unit_count = User.objects.filter(role=Role.UNIT, parent_id=user.pk).count()
+        panchayat_unit_count = User.objects.filter(role=Role.UNIT, panchayat_id=user.panchayat_id).count()
         ctx.update(
             panchayat=user.panchayat,
             pc_rows=pc_rows,
             unit_rows=unit_rows,
             my_books=books_text_for([user]).get(user.pk, ""),
+            my_unit_count=my_unit_count,
+            panchayat_unit_count=panchayat_unit_count,
+            my_unit_sub=_("In panchayat: %(n)s") % {"n": panchayat_unit_count},
         )
         ctx["alerts"] = alerts(unit_rows, [r for r in pc_rows if r["obj"] and r["obj"].pk == user.pk])
         ctx["recent_recipients"] = (

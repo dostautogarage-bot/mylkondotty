@@ -15,38 +15,43 @@
     <p class="text-muted mb-0">{% trans "Recipient" %}: <strong class="text-body">{{ recipient.name }}</strong></p>
   </div>
 
-  <div class="d-flex flex-column gap-3 mb-3">
-    {% for c in collections %}
-    <div class="pf-ticket-pass">
-      <div class="pf-ticket-pass-top">
-        <div class="d-flex justify-content-between align-items-start gap-2">
-          <div>
-            <div class="pf-ticket-eyebrow">{% trans "Operational Fund" %}</div>
-            <div class="ticket-serial fs-2 fw-bold lh-sm mt-1">{{ c.ticket_id|ticket }}</div>
-          </div>
-        </div>
-        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-3">
-          <div>
-            <div class="small text-muted">{% trans "Amount collected" %}</div>
-            <div class="fs-5 fw-bold pf-num">{{ c.amount|inr }}</div>
-          </div>
-          <div class="text-end">
-            <div class="small text-muted">{% trans "Collection date" %}</div>
-            <div class="fw-semibold">{{ c.collected_on|date:"d-m-Y" }}</div>
-          </div>
+  <div class="pf-ticket-pass mb-3">
+    <div class="pf-ticket-pass-top">
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <div>
+          <div class="pf-ticket-eyebrow">{% trans "Operational Fund" %}</div>
+          {% if collections|length == 1 %}
+            <div class="ticket-serial fs-2 fw-bold lh-sm mt-1">{{ collections.0.ticket_id|ticket }}</div>
+          {% else %}
+            <div class="small text-muted mt-1">{% blocktrans with n=collections|length %}{{ n }} coupons{% endblocktrans %}</div>
+            <div class="d-flex flex-wrap gap-2 mt-1">
+              {% for c in collections %}
+                <span class="ticket-serial fs-4 fw-bold lh-sm">{{ c.ticket_id|ticket }}{% if not forloop.last %},{% endif %}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
         </div>
       </div>
-      <div class="pf-ticket-tear" aria-hidden="true"></div>
-      <div class="pf-ticket-pass-bottom">
-        <div class="d-flex flex-column flex-sm-row gap-2">
-          <a class="btn btn-success flex-grow-1" href="{{ c.whatsapp_url }}" target="_blank" rel="noopener noreferrer">{% trans "Share Receipt on WhatsApp" %}</a>
-          <a class="btn btn-outline-success" href="{{ c.whatsapp_url_other }}" target="_blank" rel="noopener noreferrer">
-            {% if other_language == 'ml' %}മലയാളം{% else %}English{% endif %}
-          </a>
+      <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mt-3">
+        <div>
+          <div class="small text-muted">{% trans "Amount collected" %}</div>
+          <div class="fs-5 fw-bold pf-num">{{ total_amount|inr }}</div>
+        </div>
+        <div class="text-end">
+          <div class="small text-muted">{% trans "Collection date" %}</div>
+          <div class="fw-semibold">{{ collected_on|date:"d-m-Y" }}</div>
         </div>
       </div>
     </div>
-    {% endfor %}
+    <div class="pf-ticket-tear" aria-hidden="true"></div>
+    <div class="pf-ticket-pass-bottom">
+      <div class="d-flex flex-column flex-sm-row gap-2">
+        <a class="btn btn-success flex-grow-1" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">{% trans "Share Receipt on WhatsApp" %}</a>
+        <a class="btn btn-outline-success" href="{{ whatsapp_url_other }}" target="_blank" rel="noopener noreferrer">
+          {% if other_language == 'ml' %}മലയാളം{% else %}English{% endif %}
+        </a>
+      </div>
+    </div>
   </div>
 
   <p class="small text-muted text-center">{% trans "WhatsApp opens with the receipt message filled in. Review it and press Send." %}</p>

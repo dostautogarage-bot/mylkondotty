@@ -21,7 +21,15 @@
     <dt class="col-sm-4">{% trans "Phone number" %}</dt><dd class="col-sm-8">{{ recipient.phone }}</dd>
     <dt class="col-sm-4">{% trans "WhatsApp number" %}</dt><dd class="col-sm-8">{{ recipient.whatsapp }}</dd>
     <dt class="col-sm-4">{% trans "Unit" %}</dt><dd class="col-sm-8">{{ recipient.unit_coordinator.unit_name }} · {{ recipient.unit_coordinator.panchayat }}</dd>
+    <dt class="col-sm-4">{% trans "Total coupons" %}</dt><dd class="col-sm-8 pf-num">{{ collections|length }}</dd>
+    <dt class="col-sm-4">{% trans "Total amount" %}</dt><dd class="col-sm-8 pf-num fw-semibold">{{ total_amount|inr }}</dd>
   </dl></div></div>
+  {% if can_share and collections %}
+  <div class="d-flex flex-column flex-sm-row gap-2 mb-3">
+    <a class="btn btn-success flex-grow-1" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">{% trans "Share Receipt on WhatsApp" %}</a>
+    <a class="btn btn-outline-success" href="{{ whatsapp_url_other }}" target="_blank" rel="noopener noreferrer">{% if other_language == 'ml' %}മലയാളം{% else %}English{% endif %}</a>
+  </div>
+  {% endif %}
   <h2 class="h5">{% trans "Coupons" %}</h2>
   <div class="card shadow-sm"><div class="table-responsive"><table class="table table-sm mb-0 table-stack">
     <thead class="table-light"><tr><th>{% trans "Coupon" %}</th><th>{% trans "Amount" %}</th><th>{% trans "Date" %}</th><th></th></tr></thead>

@@ -414,3 +414,44 @@ class WhatsAppReceiptTests(BaseCase):
             msg_ml,
             f"കൂപ്പൺ #00001 - Mohammed: തുക ₹100 ({self.c.collected_on.strftime('%d-%m-%Y')}, {self.u1a.unit_name})."
         )
+
+
+class CombinedReceiptTests(BaseCase):
+    def test_multiple_coupons_produce_single_combined_receipt(self):
+        self.login(self.u1a)
+        key = uuid.uuid4()
+        cols, _ = self.entry(
+            self.u1a,
+            recipient_data={"name": "Multi Buyer", "phone": "+919876543210", "whatsapp": "+919876543210"},
+            quantity=3,
+            key=key,
+        )
+        recipient = cols[0].recipient
+        r = self.client.get(reverse("collection:done", args=[key]))
+        self.assertEqual(r.status_code, 200)
+        # Only one Share Receipt on WhatsApp button, not 3 separate receipts
+        self.assertEqual(r.content.decode("utf-8").count("Share Receipt on WhatsApp"), 1)
+        self.assertContains(r, "₹300")
+        for c in cols:
+            self.assertContains(r, f"{c.ticket_id:05d}")
+
+        wa_url = r.context["whatsapp_url"]
+        text = unquote(urlparse(wa_url).query[len("text="):])
+        self.assertIn("Total Coupons: 3", text)
+        self.assertIn("Amount Received: ₹300", text)
+        for c in cols:
+            self.assertIn(f"{c.ticket_id:05d}", text)
+
+        # Recipient detail page also offers the single combined receipt
+        rd = self.client.get(reverse("collection:recipient_detail", args=[recipient.pk]))
+        self.assertEqual(rd.status_code, 200)
+        self.assertContains(rd, "Share Receipt on WhatsApp")
+        self.assertContains(rd, "₹300")
+
+        # Custom template uses combined serials and total amount
+        site = SiteSettings.load()
+        site.whatsapp_receipt_template = "Coupons {serial} for {recipient}: ₹{amount}"
+        site.save()
+        custom_msg = col.build_combined_receipt_message(cols, "en")
+        serials = ", ".join(f"{c.ticket_id:05d}" for c in cols)
+        self.assertEqual(custom_msg, f"Coupons {serials} for Multi Buyer: ₹300")

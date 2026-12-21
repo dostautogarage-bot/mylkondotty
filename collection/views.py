@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.contrib import messages
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
@@ -122,6 +124,7 @@ def collection_done(request, key):
         return redirect("collection:list")
     collections, other = _with_links(collections)
     unit = collections[0].unit_coordinator
+    total_amount = sum((c.amount for c in collections), Decimal("0"))
     return render(
         request,
         "collection/collection_done.html",
@@ -131,6 +134,10 @@ def collection_done(request, key):
             "other_language": other,
             "remaining": services.remaining_for(unit),
             "unit": unit,
+            "total_amount": total_amount,
+            "collected_on": collections[0].collected_on,
+            "whatsapp_url": services.combined_whatsapp_link(collections),
+            "whatsapp_url_other": services.combined_whatsapp_link(collections, other),
         },
     )
 
@@ -304,15 +311,26 @@ def recipient_detail(request, pk):
     recipient = get_object_or_404(
         recipients_for(request.user).select_related("unit_coordinator__panchayat"), pk=pk
     )
-    collections = recipient.collections.select_related("ticket").order_by("ticket_id")
+    collections = list(
+        recipient.collections.select_related("ticket", "recipient", "unit_coordinator__panchayat").order_by("ticket_id")
+    )
+    other = "ml" if (get_language() or "en").startswith("en") else "en"
+    can_add = request.user.role == Role.UNIT and recipient.unit_coordinator_id == request.user.pk
+    can_share = request.user.role == Role.SUPER_ADMIN or can_add
+    total_amount = sum((c.amount for c in collections), Decimal("0"))
     return render(
         request,
         "collection/recipient_detail.html",
         {
             "recipient": recipient,
             "collections": collections,
-            "can_add": request.user.role == Role.UNIT and recipient.unit_coordinator_id == request.user.pk,
+            "total_amount": total_amount,
+            "can_add": can_add,
+            "can_share": can_share,
             "is_super": request.user.role == Role.SUPER_ADMIN,
+            "other_language": other,
+            "whatsapp_url": services.combined_whatsapp_link(collections) if collections else "",
+            "whatsapp_url_other": services.combined_whatsapp_link(collections, other) if collections else "",
         },
     )
 

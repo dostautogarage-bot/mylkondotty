@@ -19,8 +19,8 @@ def _asset_version():
 
 def site(request):
     return {
-        "SITE_TITLE": _("Youth League Kondotty Constituency "),
-        "SITE_SUBTITLE": _("Operational Fund"),
+        "SITE_TITLE": _("MYL Connect - Kondotty"),
+        "SITE_SUBTITLE": _("Kondotty Constituency MYL Activity & Fund Manager"),
         "TOTAL_TICKETS": SiteSettings.current_total(),
         "ASSET_VERSION": _asset_version(),
     }

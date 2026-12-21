@@ -20,6 +20,7 @@
   {% trans "Money submitted" as a %}{% include "components/stat_card.html" with label=a value=submitted|inr tone="success" %}
   {% trans "Pending money" as a %}{% include "components/stat_card.html" with label=a value=pending_money|inr tone="warning" %}
   {% trans "Awaiting approval" as a %}{% include "components/stat_card.html" with label=a value=awaiting|inr tone="secondary" %}
+  {% trans "My Unit Coordinators" as a %}{% include "components/stat_card.html" with label=a value=my_unit_count sub=my_unit_sub tone="info" %}
 </div>
 <div class="mb-3"><a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a></div>
 {% trans "Distribution progress" as gt %}{% include "components/goal_ring.html" with percent=percent distributed=distributed allocated=allocated title=gt %}

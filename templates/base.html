@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{% block title %}{% trans "Operational Fund" %}{% endblock %} · {{ SITE_TITLE }}</title>
+  <title>{% block title %}{{ SITE_SUBTITLE }}{% endblock %} · {{ SITE_TITLE }}</title>
 
   <script>
     (function () {
@@ -22,7 +22,7 @@
   <meta name="description" content="{% trans 'Operational Fund coupon assignment and collection tracking' %}">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Operational Fund">
+  <meta name="apple-mobile-web-app-title" content="MYL Connect - Kondotty">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="{% url 'core:manifest' %}">
   <link rel="icon" type="image/png" href="{% static 'pwa/favicon.png' %}">
@@ -43,7 +43,7 @@
         <img src="{% static 'pwa/icon-192.png' %}" width="36" height="36" alt="" class="brand-logo flex-shrink-0">
         <span class="lh-1 min-w-0">
           <span class="d-block fw-semibold brand-title text-truncate">{{ SITE_TITLE }}</span>
-          <small class="opacity-75 d-block text-truncate">{% trans "Operational Fund" %}</small>
+          <small class="opacity-75 d-block text-truncate">{{ SITE_SUBTITLE }}</small>
         </span>
       </a>
       <div class="d-flex d-lg-none align-items-center gap-2 ms-auto">
@@ -110,14 +110,7 @@
 
 <footer class="app-footer text-center small py-3 mt-4">
   <div class="app-wrapper d-flex flex-column align-items-center gap-1">
-    <div>{{ SITE_TITLE }} · {% trans "Operational Fund" %}</div>
-    <div class="pf-dev-credit">
-      <span>Developed by <span class="pf-dev-name">Fanish</span></span>
-      <span class="opacity-50" aria-hidden="true">·</span>
-      <a class="pf-dev-phone pf-num" href="tel:+918848112104">+918848112104</a>
-      <span class="opacity-50" aria-hidden="true">·</span>
-      <a class="pf-dev-phone" href="https://wa.me/918848112104?text=Hi%20Fanish" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
+    <div>{{ SITE_TITLE }} · {{ SITE_SUBTITLE }}</div>
   </div>
 </footer>
 

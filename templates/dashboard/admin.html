@@ -28,6 +28,11 @@
   {% trans "Money submitted" as a %}{% include "components/stat_card.html" with label=a value=submitted|inr tone="success" %}
   {% trans "Pending money" as a %}{% include "components/stat_card.html" with label=a value=pending_money|inr tone="warning" %}
   {% trans "Awaiting approval" as a %}{% include "components/stat_card.html" with label=a value=awaiting|inr tone="secondary" %}
+  {% if user.role == 'admin' %}
+    {% trans "My subordinates" as a %}{% include "components/stat_card.html" with label=a value=my_subordinates_count sub=my_subordinates_sub tone="primary" %}
+  {% endif %}
+  {% trans "Total Area Coordinators" as a %}{% include "components/stat_card.html" with label=a value=total_pc_count tone="info" %}
+  {% trans "Total Unit Coordinators" as a %}{% include "components/stat_card.html" with label=a value=total_unit_count tone="info" %}
 </div>
 <div class="mb-3 d-flex flex-wrap gap-2 align-items-center">
   <a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a>

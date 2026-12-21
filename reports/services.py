@@ -272,7 +272,6 @@ def render_pdf(user, sections, as_admin=False):
         canvas.saveState()
         canvas.setFont("Helvetica", 7.5)
         canvas.setFillColor(colors.HexColor("#6c757d"))
-        canvas.drawString(10 * mm, 5 * mm, "System by Fanish · +91 88481 12104")
         canvas.drawRightString(landscape(A4)[0] - 10 * mm, 5 * mm, f"Page {doc_obj.page}")
         canvas.restoreState()
 

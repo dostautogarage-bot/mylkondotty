@@ -295,20 +295,30 @@ def decide_submission(actor, submission_pk, *, approve):
 
 
 # ---------------------------------------------------------------- WhatsApp
+def _apply_receipt_template(custom_template, replacements):
+    msg = custom_template.strip()
+    for placeholder, value in replacements.items():
+        msg = msg.replace(placeholder, value)
+    return msg
+
+
+def _custom_receipt_template(language):
+    site = SiteSettings.load()
+    return (
+        site.whatsapp_receipt_template_ml if (language == "ml" and site.whatsapp_receipt_template_ml)
+        else site.whatsapp_receipt_template
+    )
+
+
 def build_receipt_message(collection, language=None):
     """Formatted receipt text from real database values (coupon serial = receipt reference)."""
     ticket = collection.ticket
     unit = collection.unit_coordinator
     language = language or translation.get_language() or "en"
-    site = SiteSettings.load()
-
-    custom_template = (
-        site.whatsapp_receipt_template_ml if (language == "ml" and site.whatsapp_receipt_template_ml)
-        else site.whatsapp_receipt_template
-    )
+    custom_template = _custom_receipt_template(language)
 
     if custom_template and custom_template.strip():
-        replacements = {
+        return _apply_receipt_template(custom_template, {
             "{serial}": format_ticket(ticket.number),
             "{coupon}": format_ticket(ticket.number),
             "{recipient}": collection.recipient.name,
@@ -319,11 +329,7 @@ def build_receipt_message(collection, language=None):
             "{unit}": unit.unit_name,
             "{book}": str(ticket.book or ""),
             "{coordinator}": unit.full_name,
-        }
-        msg = custom_template.strip()
-        for placeholder, value in replacements.items():
-            msg = msg.replace(placeholder, value)
-        return msg
+        })
 
     with translation.override(language):
         lines = [
@@ -342,6 +348,54 @@ def build_receipt_message(collection, language=None):
     return "\n".join(lines)
 
 
+def build_combined_receipt_message(collections, language=None):
+    """Formatted single receipt text for one or more coupons belonging to the same recipient."""
+    collections = list(collections)
+    if len(collections) == 1:
+        return build_receipt_message(collections[0], language)
+
+    first = collections[0]
+    unit = first.unit_coordinator
+    language = language or translation.get_language() or "en"
+    custom_template = _custom_receipt_template(language)
+
+    serials = ", ".join(format_ticket(c.ticket_id) for c in collections)
+    books = ", ".join(dict.fromkeys(str(c.ticket.book) for c in collections if c.ticket.book))
+    dates = ", ".join(dict.fromkeys(c.collected_on.strftime("%d-%m-%Y") for c in collections))
+    total_amount = sum((c.amount for c in collections), Decimal("0"))
+
+    if custom_template and custom_template.strip():
+        return _apply_receipt_template(custom_template, {
+            "{serial}": serials,
+            "{coupon}": serials,
+            "{recipient}": first.recipient.name,
+            "{name}": first.recipient.name,
+            "{amount}": _plain_amount(total_amount),
+            "{date}": dates,
+            "{panchayat}": unit.panchayat.name if unit.panchayat else "",
+            "{unit}": unit.unit_name,
+            "{book}": books,
+            "{coordinator}": unit.full_name,
+        })
+
+    with translation.override(language):
+        lines = [
+            _("Youth League Kondotty Constituency "),
+            _("Operational Fund"),
+            "",
+            _("Coupon Serial Numbers: %(v)s") % {"v": serials},
+            _("Total Coupons: %(v)s") % {"v": len(collections)},
+            _("Recipient Name: %(v)s") % {"v": first.recipient.name},
+            _("Amount Received: ₹%(v)s") % {"v": _plain_amount(total_amount)},
+            _("Payment Date: %(v)s") % {"v": dates},
+            _("Panchayat: %(v)s") % {"v": unit.panchayat.name},
+            _("Unit: %(v)s") % {"v": unit.unit_name},
+            "",
+            _("Thank you for your contribution."),
+        ]
+    return "\n".join(lines)
+
+
 def _plain_amount(amount):
     amount = Decimal(amount)
     return f"{amount:.0f}" if amount == amount.to_integral() else f"{amount:.2f}"
@@ -350,3 +404,9 @@ def _plain_amount(amount):
 def whatsapp_link(collection, language=None):
     number = whatsapp_digits(collection.recipient.whatsapp)
     return f"https://wa.me/{number}?text={quote(build_receipt_message(collection, language))}"
+
+
+def combined_whatsapp_link(collections, language=None):
+    collections = list(collections)
+    number = whatsapp_digits(collections[0].recipient.whatsapp)
+    return f"https://wa.me/{number}?text={quote(build_combined_receipt_message(collections, language))}"

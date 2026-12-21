@@ -1,7 +1,7 @@
 {% load static %}{
   "name": "{{ SITE_TITLE }} · {{ SITE_SUBTITLE }}",
-  "short_name": "Operational Fund",
-  "description": "Coupon assignment and collection tracking for the Operational Fund.",
+  "short_name": "MYL Connect",
+  "description": "{{ SITE_SUBTITLE }}",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",

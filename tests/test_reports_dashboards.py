@@ -269,3 +269,34 @@ class ClubTests(BaseCase):
         self.assertEqual(r.status_code, 200)
         for text in ("യൂണിറ്റ് കോർഡിനേറ്റർ ക്ലബ്ബുകൾ", "ഡയമണ്ട് ക്ലബ്", "സിൽവർ ക്ലബ്", "ക്ലബ്ബുകൾ"):
             self.assertContains(r, text)
+
+
+class AdminSubordinateCountsTests(BaseCase):
+    def test_admin_sees_subordinates_and_total_coordinator_counts(self):
+        self.login(self.admin1)
+        r = self.client.get(reverse("dashboard:home"))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.context["my_pc_count"], 3)
+        self.assertEqual(r.context["my_unit_count"], 3)
+        self.assertEqual(r.context["my_subordinates_count"], 6)
+        self.assertEqual(r.context["total_pc_count"], 4)
+        self.assertEqual(r.context["total_unit_count"], 4)
+        self.assertContains(r, "My subordinates")
+        self.assertContains(r, "Area Coordinators: 3 · Unit Coordinators: 3")
+        self.assertContains(r, "Total Area Coordinators")
+        self.assertContains(r, "Total Unit Coordinators")
+
+        self.login(self.super)
+        rs = self.client.get(reverse("dashboard:home"))
+        self.assertEqual(rs.status_code, 200)
+        self.assertEqual(rs.context["total_pc_count"], 4)
+        self.assertEqual(rs.context["total_unit_count"], 4)
+
+    def test_area_coordinator_sees_unit_coordinators_under_them(self):
+        self.login(self.pc1a)
+        r = self.client.get(reverse("dashboard:home"))
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.context["my_unit_count"], 1)
+        self.assertEqual(r.context["panchayat_unit_count"], 2)
+        self.assertContains(r, "My Unit Coordinators")
+        self.assertContains(r, "In panchayat: 2")

@@ -37,7 +37,7 @@ msgstr "അഡ്മിൻ"
 msgid "Admin Dashboard"
 msgstr "അഡ്മിൻ ഡാഷ്ബോർഡ്"
 
-#: templates\dashboard\admin.html:51 templates\dashboard\super_admin.html:37
+#: templates\dashboard\admin.html:56 templates\dashboard\super_admin.html:42
 msgid "Admin-wise performance"
 msgstr "അഡ്മിൻ തിരിച്ചുള്ള പ്രകടനം"
 
@@ -50,7 +50,7 @@ msgstr "അഡ്മിനുകൾ"
 msgid "All"
 msgstr "എല്ലാം"
 
-#: templates\dashboard\panchayat.html:43
+#: templates\dashboard\panchayat.html:44
 msgid "All collections"
 msgstr "എല്ലാ പിരിവുകളും"
 
@@ -58,13 +58,14 @@ msgstr "എല്ലാ പിരിവുകളും"
 msgid "All notifications marked as read."
 msgstr "എല്ലാ അറിയിപ്പുകളും വായിച്ചതായി അടയാളപ്പെടുത്തി."
 
-#: templates\dashboard\panchayat.html:43 templates\dashboard\unit.html:67
+#: templates\collection\recipient_broadcast.html:18
+#: templates\dashboard\panchayat.html:44 templates\dashboard\unit.html:67
 msgid "All recipients"
 msgstr "എല്ലാ സ്വീകർത്താക്കളും"
 
 #: templates\components\bottom_nav.html:109
 #: templates\components\nav_links.html:6
-#: templates\components\nav_links.html:20
+#: templates\components\nav_links.html:21
 msgid "All users"
 msgstr "എല്ലാ ഉപയോക്താക്കളും"
 
@@ -93,17 +94,17 @@ msgstr "യൂണിറ്റ് കോർഡിനേറ്റർക്ക് �
 msgid "Allocation status"
 msgstr "അനുവദിക്കൽ നില"
 
-#: collection\models.py:70 templates\collection\recipient_detail.html:27
-#: templates\collection\recipient_detail.html:29
+#: collection\models.py:70 templates\collection\recipient_detail.html:35
+#: templates\collection\recipient_detail.html:37
 msgid "Amount"
 msgstr "തുക"
 
-#: collection\services.py:335
+#: collection\services.py:341 collection\services.py:389
 msgid "Amount Received: ₹%(v)s"
 msgstr "ലഭിച്ച തുക: ₹%(v)s"
 
 #: collection\models.py:36 templates\collection\collection_detail.html:32
-#: templates\collection\collection_done.html:30
+#: templates\collection\collection_done.html:37
 msgid "Amount collected"
 msgstr "പിരിച്ച തുക"
 
@@ -118,7 +119,7 @@ msgstr "ലഭ്യം"
 msgid "Back to dashboard"
 msgstr "ഡാഷ്ബോർഡിലേക്ക് മടങ്ങുക"
 
-#: templates\components\bottom_nav.html:122
+#: templates\components\bottom_nav.html:123
 msgid "Branch users"
 msgstr "ബ്രാഞ്ച് ഉപയോക്താക്കൾ"
 
@@ -176,13 +177,13 @@ msgstr "സൃഷ്ടിച്ചത്"
 msgid "Current price"
 msgstr "നിലവിലെ വില"
 
-#: templates\collection\collection_done.html:56
+#: templates\collection\collection_done.html:61
 #: templates\components\nav_links.html:3 templates\dashboard\admin.html:2
 msgid "Dashboard"
 msgstr "ഡാഷ്ബോർഡ്"
 
-#: templates\collection\recipient_detail.html:27
-#: templates\collection\recipient_detail.html:30
+#: templates\collection\recipient_detail.html:35
+#: templates\collection\recipient_detail.html:38
 #: templates\collection\submission_list.html:51
 msgid "Date"
 msgstr "തീയതി"
@@ -193,7 +194,7 @@ msgstr "തീയതി"
 msgid "Distributed"
 msgstr "വിതരണം ചെയ്തത്"
 
-#: templates\dashboard\panchayat.html:25 templates\dashboard\unit.html:27
+#: templates\dashboard\panchayat.html:26 templates\dashboard\unit.html:27
 msgid "Distribution progress"
 msgstr "വിതരണ പുരോഗതി"
 
@@ -211,7 +212,7 @@ msgstr "PDF ഡൗൺലോഡ് ചെയ്യുക"
 
 #: templates\collection\collection_detail.html:10
 #: templates\collection\recipient_detail.html:11
-#: templates\collection\recipient_list.html:38
+#: templates\collection\recipient_list.html:43
 msgid "Edit"
 msgstr "തിരുത്തുക"
 
@@ -248,7 +249,7 @@ msgstr "ആദ്യ പാസ്‌വേഡ്"
 msgid "Invalid username or password."
 msgstr "ഉപയോക്തൃനാമമോ പാസ്‌വേഡോ തെറ്റാണ്."
 
-#: templates\components\bottom_nav.html:151
+#: templates\components\bottom_nav.html:154
 #: templates\components\language_switch.html:6
 msgid "Language"
 msgstr "ഭാഷ"
@@ -257,7 +258,7 @@ msgstr "ഭാഷ"
 msgid "Log in"
 msgstr "ലോഗിൻ ചെയ്യുക"
 
-#: templates\base.html:77 templates\components\bottom_nav.html:158
+#: templates\base.html:77 templates\components\bottom_nav.html:161
 msgid "Log out"
 msgstr "ലോഗ് ഔട്ട്"
 
@@ -281,7 +282,7 @@ msgstr "പൊരുത്തപ്പെടുന്ന റെക്കോർ�
 msgid "My Dashboard"
 msgstr "എന്റെ ഡാഷ്ബോർഡ്"
 
-#: templates\components\nav_links.html:36
+#: templates\components\nav_links.html:38
 msgid "My collections"
 msgstr "എന്റെ പിരിവുകൾ"
 
@@ -290,7 +291,7 @@ msgstr "എന്റെ പിരിവുകൾ"
 msgid "Name"
 msgstr "പേര്"
 
-#: templates\collection\collection_done.html:54
+#: templates\collection\collection_done.html:59
 #: templates\collection\collection_form.html:2
 #: templates\components\bottom_nav.html:15
 msgid "New entry"
@@ -317,7 +318,7 @@ msgstr "ഇതുവരെ അക്കൗണ്ടുകളില്ല."
 msgid "No data yet."
 msgstr "ഇതുവരെ ഡാറ്റയില്ല."
 
-#: templates\dashboard\panchayat.html:41 templates\dashboard\unit.html:56
+#: templates\dashboard\panchayat.html:42 templates\dashboard\unit.html:56
 msgid "No entries yet."
 msgstr "ഇതുവരെ എൻട്രികളില്ല."
 
@@ -333,7 +334,7 @@ msgstr "ഇതുവരെ പഞ്ചായത്തുകളില്ല."
 msgid "No recipients yet."
 msgstr "ഇതുവരെ സ്വീകർത്താക്കളില്ല."
 
-#: templates\collection\recipient_list.html:46
+#: templates\collection\recipient_list.html:51
 msgid "No recipients."
 msgstr "സ്വീകർത്താക്കളില്ല."
 
@@ -380,7 +381,7 @@ msgid "Not yet given to Area Coordinators"
 msgstr "ഏരിയ കോർഡിനേറ്റർമാർക്ക് ഇതുവരെ നൽകാത്തത്"
 
 #: templates\base.html:53 templates\components\bottom_nav.html:100
-#: templates\components\nav_links.html:42
+#: templates\components\nav_links.html:45
 msgid "Notifications"
 msgstr "അറിയിപ്പുകൾ"
 
@@ -392,7 +393,7 @@ msgstr "യൂണിറ്റ് കോർഡിനേറ്റർമാർക�
 msgid "Other Area Coordinators in your panchayat"
 msgstr "നിങ്ങളുടെ പഞ്ചായത്തിലെ മറ്റ് ഏരിയ കോർഡിനേറ്റർമാർ"
 
-#: templates\dashboard\admin.html:36 templates\dashboard\super_admin.html:22
+#: templates\dashboard\admin.html:41 templates\dashboard\super_admin.html:27
 msgid "Overall distribution"
 msgstr "മൊത്തം വിതരണം"
 
@@ -409,16 +410,16 @@ msgstr "പഞ്ചായത്ത്"
 msgid "Area Coordinator"
 msgstr "ഏരിയ കോർഡിനേറ്റർ"
 
-#: templates\dashboard\admin.html:55 templates\dashboard\super_admin.html:41
+#: templates\dashboard\admin.html:60 templates\dashboard\super_admin.html:46
 msgid "Area Coordinator-wise performance"
 msgstr "ഏരിയ കോർഡിനേറ്റർ തിരിച്ചുള്ള പ്രകടനം"
 
-#: templates\components\bottom_nav.html:121
-#: templates\components\nav_links.html:19
+#: templates\components\bottom_nav.html:122
+#: templates\components\nav_links.html:20
 msgid "Area Coordinators"
 msgstr "ഏരിയ കോർഡിനേറ്റർമാർ"
 
-#: templates\dashboard\panchayat.html:32
+#: templates\dashboard\panchayat.html:33
 msgid "Area Coordinators in this panchayat"
 msgstr "ഈ പഞ്ചായത്തിലെ ഏരിയ കോർഡിനേറ്റർമാർ"
 
@@ -442,11 +443,11 @@ msgstr "പഞ്ചായത്തിന്റെ പേര് ആവശ്യ�
 msgid "Panchayat updated."
 msgstr "പഞ്ചായത്ത് പുതുക്കി."
 
-#: templates\dashboard\admin.html:53 templates\dashboard\super_admin.html:39
+#: templates\dashboard\admin.html:58 templates\dashboard\super_admin.html:44
 msgid "Panchayat-wise performance"
 msgstr "പഞ്ചായത്ത് തിരിച്ചുള്ള പ്രകടനം"
 
-#: collection\services.py:337
+#: collection\services.py:343 collection\services.py:391
 msgid "Panchayat: %(v)s"
 msgstr "പഞ്ചായത്ത്: %(v)s"
 
@@ -464,7 +465,7 @@ msgstr "പാസ്‌വേഡ്"
 msgid "Password for “%(u)s” has been reset."
 msgstr "“%(u)s” ന്റെ പാസ്‌വേഡ് പുനഃക്രമീകരിച്ചു."
 
-#: collection\services.py:336
+#: collection\services.py:342 collection\services.py:390
 msgid "Payment Date: %(v)s"
 msgstr "പണമടച്ച തീയതി: %(v)s"
 
@@ -493,7 +494,7 @@ msgstr "വായിച്ചു"
 msgid "Recent collection entries"
 msgstr "സമീപകാല പിരിവ് എൻട്രികൾ"
 
-#: templates\dashboard\panchayat.html:35
+#: templates\dashboard\panchayat.html:36
 msgid "Recent recipient entries"
 msgstr "സമീപകാല സ്വീകർത്താവ് എൻട്രികൾ"
 
@@ -503,7 +504,7 @@ msgstr "സമീപകാല സ്വീകർത്താവ് എൻട്�
 msgid "Recipient"
 msgstr "സ്വീകർത്താവ്"
 
-#: collection\services.py:334
+#: collection\services.py:340 collection\services.py:388
 msgid "Recipient Name: %(v)s"
 msgstr "സ്വീകർത്താവിന്റെ പേര്: %(v)s"
 
@@ -522,7 +523,7 @@ msgstr "സ്വീകർത്താവിന്റെ പേര്"
 msgid "Recipients"
 msgstr "സ്വീകർത്താക്കൾ"
 
-#: collection\views.py:204
+#: collection\views.py:213
 msgid "Record updated."
 msgstr "റെക്കോർഡ് പുതുക്കി."
 
@@ -546,14 +547,14 @@ msgid "Rename panchayat"
 msgstr "പഞ്ചായത്തിന്റെ പേര് മാറ്റുക"
 
 #: templates\components\bottom_nav.html:36
-#: templates\components\bottom_nav.html:116
-#: templates\components\bottom_nav.html:125
+#: templates\components\bottom_nav.html:117
+#: templates\components\bottom_nav.html:126
 msgid "Reports"
 msgstr "റിപ്പോർട്ടുകൾ"
 
 #: templates\accounts\password_reset.html:2
 #: templates\accounts\password_reset.html:11
-#: templates\components\account_actions.html:12
+#: templates\components\account_actions.html:13
 msgid "Reset password"
 msgstr "പാസ്‌വേഡ് പുനഃക്രമീകരിക്കുക"
 
@@ -600,12 +601,13 @@ msgstr ""
 "നൽകുക."
 
 #: templates\collection\collection_detail.html:57
-#: templates\collection\collection_done.html:42
+#: templates\collection\collection_done.html:49
+#: templates\collection\recipient_detail.html:29
 msgid "Share Receipt on WhatsApp"
 msgstr "രസീത് വാട്സ്ആപ്പിൽ പങ്കിടുക"
 
-#: collection\models.py:79 templates\collection\submission_list.html:53
-#: templates\collection\submission_list.html:72
+#: collection\models.py:79 templates\collection\recipient_broadcast.html:82
+#: templates\collection\recipient_broadcast.html:93
 msgid "Status"
 msgstr "നില"
 
@@ -617,7 +619,7 @@ msgstr "സൂപ്പർ അഡ്മിൻ"
 msgid "Super Admin Dashboard"
 msgstr "സൂപ്പർ അഡ്മിൻ ഡാഷ്ബോർഡ്"
 
-#: collection\services.py:340
+#: collection\services.py:346 collection\services.py:394
 msgid "Thank you for your contribution."
 msgstr "നിങ്ങളുടെ സംഭാവനയ്ക്ക് നന്ദി."
 
@@ -665,13 +667,13 @@ msgstr "യൂണിറ്റ്"
 msgid "Unit Coordinator"
 msgstr "യൂണിറ്റ് കോർഡിനേറ്റർ"
 
-#: templates\dashboard\admin.html:57 templates\dashboard\panchayat.html:30
-#: templates\dashboard\super_admin.html:43
+#: templates\dashboard\admin.html:62 templates\dashboard\panchayat.html:31
+#: templates\dashboard\super_admin.html:48
 msgid "Unit Coordinator-wise performance"
 msgstr "യൂണിറ്റ് കോർഡിനേറ്റർ തിരിച്ചുള്ള പ്രകടനം"
 
-#: templates\components\bottom_nav.html:128
-#: templates\components\nav_links.html:29
+#: templates\components\bottom_nav.html:129
+#: templates\components\nav_links.html:30
 msgid "Unit Coordinators"
 msgstr "യൂണിറ്റ് കോർഡിനേറ്റർമാർ"
 
@@ -683,7 +685,7 @@ msgstr "യൂണിറ്റിന്റെ പേര്"
 msgid "Unit name is required."
 msgstr "യൂണിറ്റിന്റെ പേര് ആവശ്യമാണ്."
 
-#: collection\services.py:338
+#: collection\services.py:344 collection\services.py:392
 msgid "Unit: %(v)s"
 msgstr "യൂണിറ്റ്: %(v)s"
 
@@ -711,8 +713,8 @@ msgstr "ഉപയോക്തൃനാമം ആവശ്യമാണ്."
 msgid "Users"
 msgstr "ഉപയോക്താക്കൾ"
 
-#: templates\collection\recipient_detail.html:31
-#: templates\collection\recipient_list.html:36
+#: templates\collection\recipient_detail.html:39
+#: templates\collection\recipient_list.html:41
 #: templates\components\collection_table.html:20
 msgid "View"
 msgstr "കാണുക"
@@ -722,7 +724,7 @@ msgstr "കാണുക"
 msgid "WhatsApp number"
 msgstr "വാട്സ്ആപ്പ് നമ്പർ"
 
-#: templates\collection\collection_done.html:52
+#: templates\collection\collection_done.html:57
 msgid ""
 "WhatsApp opens with the receipt message filled in. Review it and press Send."
 msgstr ""
@@ -779,15 +781,17 @@ msgid "Account “%(u)s” updated."
 msgstr "അക്കൗണ്ട് “%(u)s” പുതുക്കി."
 
 #: templates\accounts\unit_list.html:13
+#: templates\collection\recipient_broadcast.html:32
 msgid "All panchayats"
 msgstr "എല്ലാ പഞ്ചായത്തുകളും"
 
 #: templates\collection\collection_list.html:9
-#: templates\collection\recipient_list.html:13
+#: templates\collection\recipient_broadcast.html:40
+#: templates\collection\recipient_list.html:18
 msgid "All units"
 msgstr "എല്ലാ യൂണിറ്റുകളും"
 
-#: templates\components\account_actions.html:42
+#: templates\components\account_actions.html:43
 msgid "Are you sure you want to delete %(n)s? This cannot be undone."
 msgstr "%(n)s ഇല്ലാതാക്കാൻ തീർച്ചയാണോ? ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല."
 
@@ -825,7 +829,7 @@ msgstr "കോർഡിനേറ്റർമാർ"
 msgid "Delete"
 msgstr "ഇല്ലാതാക്കുക"
 
-#: templates\components\account_actions.html:41
+#: templates\components\account_actions.html:42
 msgid "Delete account"
 msgstr "അക്കൗണ്ട് ഇല്ലാതാക്കുക"
 
@@ -839,7 +843,7 @@ msgid "Delete panchayat"
 msgstr "പഞ്ചായത്ത് ഇല്ലാതാക്കുക"
 
 #: templates\collection\recipient_detail.html:14
-#: templates\collection\recipient_list.html:41
+#: templates\collection\recipient_list.html:46
 msgid "Delete recipient"
 msgstr "സ്വീകർത്താവിനെ ഇല്ലാതാക്കുക"
 
@@ -872,7 +876,8 @@ msgid "Edit recipient · %(n)s"
 msgstr "സ്വീകർത്താവിനെ എഡിറ്റ് ചെയ്യുക · %(n)s"
 
 #: templates\accounts\unit_list.html:18
-#: templates\collection\recipient_list.html:18
+#: templates\collection\recipient_broadcast.html:47
+#: templates\collection\recipient_list.html:23
 msgid "Filter"
 msgstr "ഫിൽട്ടർ"
 
@@ -880,7 +885,7 @@ msgstr "ഫിൽട്ടർ"
 msgid "Full name is required."
 msgstr "പൂർണ്ണമായ പേര് നൽകണം."
 
-#: templates\base.html:71 templates\components\bottom_nav.html:156
+#: templates\base.html:71 templates\components\bottom_nav.html:159
 msgid "Install app"
 msgstr "ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക"
 
@@ -924,11 +929,11 @@ msgstr ""
 msgid "Previous"
 msgstr "മുമ്പത്തേത്"
 
-#: collection\views.py:241
+#: collection\views.py:250
 msgid "Recipient updated."
 msgstr "സ്വീകർത്താവിന്റെ വിവരങ്ങൾ പുതുക്കി."
 
-#: templates\components\account_actions.html:32
+#: templates\components\account_actions.html:33
 #: templates\tickets\allocation_overview.html:53
 #: templates\tickets\allocation_overview.html:54
 msgid "Release"
@@ -963,11 +968,11 @@ msgstr "%(total)s ൽ %(a)s–%(b)s കാണിക്കുന്നു"
 msgid "Skip to content"
 msgstr "ഉള്ളടക്കത്തിലേക്ക് പോകുക"
 
-#: templates\dashboard\admin.html:44 templates\dashboard\super_admin.html:30
+#: templates\dashboard\admin.html:49 templates\dashboard\super_admin.html:35
 msgid "Top 5 Area Coordinators"
 msgstr "മികച്ച 5 ഏരിയ കോർഡിനേറ്റർമാർ"
 
-#: templates\dashboard\admin.html:45 templates\dashboard\super_admin.html:31
+#: templates\dashboard\admin.html:50 templates\dashboard\super_admin.html:36
 msgid "Top 5 Unit Coordinators"
 msgstr "മികച്ച 5 യൂണിറ്റ് കോർഡിനേറ്റർമാർ"
 
@@ -1048,7 +1053,7 @@ msgid "You cannot modify this unit."
 msgstr "ഈ യൂണിറ്റ് പരിഷ്കരിക്കാൻ കഴിയില്ല."
 
 #: templates\collection\collection_list.html:15
-#: templates\collection\recipient_list.html:6
+#: templates\collection\recipient_list.html:7
 msgid "total"
 msgstr "ആകെ"
 
@@ -1108,16 +1113,16 @@ msgstr "വാട്സ്ആപ്പ്"
 msgid "Actions"
 msgstr "പ്രവൃത്തികൾ"
 
-#: templates\components\bottom_nav.html:143
-#: templates\components\bottom_nav.html:144
+#: templates\components\bottom_nav.html:146
+#: templates\components\bottom_nav.html:147
 msgid "Appearance"
 msgstr "രൂപം"
 
-#: templates\components\bottom_nav.html:147
+#: templates\components\bottom_nav.html:150
 msgid "Auto"
 msgstr "ഓട്ടോ"
 
-#: templates\components\bottom_nav.html:146
+#: templates\components\bottom_nav.html:149
 msgid "Dark"
 msgstr "ഡാർക്ക്"
 
@@ -1153,7 +1158,7 @@ msgstr "പകുതി നാഴികക്കല്ല്"
 msgid "Home"
 msgstr "ഹോം"
 
-#: templates\components\bottom_nav.html:145
+#: templates\components\bottom_nav.html:148
 msgid "Light"
 msgstr "ലൈറ്റ്"
 
@@ -1210,12 +1215,12 @@ msgstr "ആകെ"
 msgid "Welcome"
 msgstr "സ്വാഗതം"
 
-#: collection\services.py:330 core\context_processors.py:22
+#: collection\services.py:336 collection\services.py:383
 msgid "Youth League Kondotty Constituency "
 msgstr "കൊണ്ടോട്ടി മണ്ഡലം യൂത്ത് ലീഗ്"
 
-#: collection\services.py:331 core\context_processors.py:23
-#: templates\base.html:7
+#: collection\services.py:337 collection\services.py:384
+#: templates\collection\collection_done.html:22
 msgid "Operational Fund"
 msgstr "പ്രവർത്തന ഫണ്ട്"
 
@@ -1273,7 +1278,7 @@ msgstr "കൂപ്പണുകൾ ചേർക്കുക"
 msgid "Add coupons for %(n)s"
 msgstr "%(n)s ന് കൂപ്പണുകൾ ചേർക്കുക"
 
-#: templates\collection\collection_done.html:55
+#: templates\collection\collection_done.html:60
 msgid "Add more coupons for this recipient"
 msgstr "ഈ സ്വീകർത്താവിന് കൂടുതൽ കൂപ്പണുകൾ ചേർക്കുക"
 
@@ -1336,7 +1341,7 @@ msgstr "നിങ്ങളുടെ ബുക്കുകളിലെ ലഭ്�
 msgid "Book"
 msgstr "ബുക്ക്"
 
-#: tickets\services.py:279
+#: tickets\services.py:281
 msgid "Book numbers must be between 1 and %(n)s."
 msgstr "ബുക്ക് നമ്പർ 1 നും %(n)s നും ഇടയിലായിരിക്കണം."
 
@@ -1356,17 +1361,17 @@ msgstr "ഈ അക്കൗണ്ടിന് ഇതിനകം നൽകിയ
 msgid "Books to assign"
 msgstr "നൽകേണ്ട ബുക്കുകൾ"
 
-#: collection\views.py:225
+#: collection\views.py:234
 msgid "Collection for coupon %(t)s deleted. The coupon is available again."
 msgstr "കൂപ്പൺ %(t)s ന്റെ കളക്ഷൻ ഇല്ലാതാക്കി. കൂപ്പൺ വീണ്ടും ലഭ്യമാണ്."
 
 #: templates\collection\collection_detail.html:6
-#: templates\collection\recipient_detail.html:27
-#: templates\collection\recipient_detail.html:29
+#: templates\collection\recipient_detail.html:35
+#: templates\collection\recipient_detail.html:37
 msgid "Coupon"
 msgstr "കൂപ്പൺ"
 
-#: collection\services.py:333
+#: collection\services.py:339
 msgid "Coupon Serial Number: %(v)s"
 msgstr "കൂപ്പൺ സീരിയൽ നമ്പർ: %(v)s"
 
@@ -1396,9 +1401,9 @@ msgstr "കൂപ്പൺ നമ്പറുകൾ (ഓപ്ഷണൽ)"
 msgid "Coupon price (₹)"
 msgstr "കൂപ്പൺ വില (₹)"
 
-#: templates\collection\recipient_detail.html:25
-#: templates\collection\recipient_list.html:25
-#: templates\collection\recipient_list.html:33
+#: templates\collection\recipient_detail.html:33
+#: templates\collection\recipient_list.html:30
+#: templates\collection\recipient_list.html:38
 msgid "Coupons"
 msgstr "കൂപ്പണുകൾ"
 
@@ -1420,7 +1425,7 @@ msgstr ""
 msgid "Coupons assigned (panchayat)"
 msgstr "നൽകിയ കൂപ്പണുകൾ (പഞ്ചായത്ത്)"
 
-#: templates\collection\collection_done.html:58
+#: templates\collection\collection_done.html:63
 #: templates\collection\collection_form.html:13
 msgid "Coupons remaining"
 msgstr "ബാക്കി കൂപ്പണുകൾ"
@@ -1435,7 +1440,7 @@ msgid "Current total"
 msgstr "നിലവിലെ ആകെ"
 
 #: templates\collection\recipient_detail.html:15
-#: templates\collection\recipient_list.html:42
+#: templates\collection\recipient_list.html:47
 msgid ""
 "Delete %(n)s and all their collections? Their coupons become available "
 "again."
@@ -1473,7 +1478,7 @@ msgstr "കൂപ്പണുകളുടെ എണ്ണമോ കൂപ്പ�
 msgid "Enter valid book numbers, e.g. 1-10, 15."
 msgstr "ശരിയായ ബുക്ക് നമ്പറുകൾ നൽകുക, ഉദാ. 1-10, 15."
 
-#: tickets\services.py:275
+#: tickets\services.py:277
 msgid "Enter valid book numbers."
 msgstr "ശരിയായ ബുക്ക് നമ്പറുകൾ നൽകുക."
 
@@ -1495,7 +1500,7 @@ msgid "Every campaign begins with the first coupon — ready when you are!"
 msgstr ""
 "ഓരോ ക്യാമ്പയിനും ആദ്യ കൂപ്പണിൽ തുടങ്ങുന്നു — നിങ്ങൾ തയ്യാറാകുമ്പോൾ തുടങ്ങാം!"
 
-#: templates\dashboard\admin.html:39 templates\dashboard\super_admin.html:25
+#: templates\dashboard\admin.html:44 templates\dashboard\super_admin.html:30
 msgid ""
 "Global coupon search: coupon number, name, phone, WhatsApp, house number"
 msgstr "ആഗോള കൂപ്പൺ തിരയൽ: കൂപ്പൺ നമ്പർ, പേര്, ഫോൺ, വാട്സ്ആപ്പ്, വീട്ടു നമ്പർ"
@@ -1525,8 +1530,8 @@ msgstr ""
 "%(n)s ന്റെ ഗുണിതമായിരിക്കണം: കൂപ്പണുകൾ %(n)s വീതമുള്ള ബുക്കുകളായാണ് "
 "സൃഷ്ടിക്കുന്നത്."
 
-#: templates\components\bottom_nav.html:135
-#: templates\components\nav_links.html:38 templates\dashboard\unit.html:67
+#: templates\components\bottom_nav.html:138
+#: templates\components\nav_links.html:41 templates\dashboard\unit.html:67
 msgid "My coupons"
 msgstr "എന്റെ കൂപ്പണുകൾ"
 
@@ -1607,12 +1612,12 @@ msgstr ""
 msgid "Quarter milestone crossed! Every coupon makes a difference."
 msgstr "കാൽ ഭാഗം പിന്നിട്ടു! ഓരോ കൂപ്പണും വ്യത്യാസമുണ്ടാക്കുന്നു."
 
-#: collection\views.py:259
+#: collection\views.py:268
 msgid "Recipient “%(n)s” deleted. %(c)s coupon(s) are available again."
 msgstr "സ്വീകർത്താവ് “%(n)s” ഇല്ലാതാക്കി. %(c)s കൂപ്പൺ(കൾ) വീണ്ടും ലഭ്യമാണ്."
 
-#: templates\components\account_actions.html:32
 #: templates\components\account_actions.html:33
+#: templates\components\account_actions.html:34
 #: templates\tickets\allocation_overview.html:53
 msgid "Release coupon books"
 msgstr "കൂപ്പൺ ബുക്കുകൾ തിരിച്ചെടുക്കുക"
@@ -1637,7 +1642,7 @@ msgstr "സേവ് ചെയ്ത് കൂപ്പൺ നൽകുക"
 msgid "Search coupon, name, phone…"
 msgstr "കൂപ്പൺ, പേര്, ഫോൺ… തിരയുക"
 
-#: tickets\services.py:277
+#: tickets\services.py:279
 msgid "Select at least one book."
 msgstr "ഒരു ബുക്കെങ്കിലും തിരഞ്ഞെടുക്കുക."
 
@@ -1658,7 +1663,7 @@ msgstr ""
 "%(n)s ന് മുകളിലുള്ള ചില കൂപ്പണുകൾ ഇതിനകം നൽകിയിട്ടുണ്ട്. ആകെ എണ്ണം "
 "കുറയ്ക്കുന്നതിന് മുമ്പ് ആ ബുക്കുകൾ തിരിച്ചെടുക്കുക."
 
-#: tickets\services.py:326
+#: tickets\services.py:328
 msgid ""
 "Some coupons in these books are not available (already assigned). Please try"
 " again."
@@ -1671,7 +1676,7 @@ msgstr ""
 msgid "Still unassigned"
 msgstr "ഇപ്പോഴും നൽകിയിട്ടില്ലാത്തത്"
 
-#: templates\components\account_actions.html:33
+#: templates\components\account_actions.html:34
 msgid ""
 "Take back the coupon books %(r)s from %(n)s? They can then be assigned "
 "again."
@@ -1687,7 +1692,7 @@ msgstr ""
 "%(n)s ൽ നിന്ന് കൂപ്പൺ ബുക്കുകൾ %(rg)s തിരിച്ചെടുക്കണോ? അവ പിന്നീട് വീണ്ടും "
 "നൽകാം."
 
-#: collection\views.py:41
+#: collection\views.py:45
 msgid ""
 "The coupon price has not been set yet. Entries are disabled until the Super "
 "Admin sets it."
@@ -1713,7 +1718,7 @@ msgstr ""
 msgid "The total must be a multiple of %(n)s (one book = %(n)s coupons)."
 msgstr "ആകെ എണ്ണം %(n)s ന്റെ ഗുണിതമായിരിക്കണം (ഒരു ബുക്ക് = %(n)s കൂപ്പണുകൾ)."
 
-#: tickets\services.py:311
+#: tickets\services.py:313
 msgid "These books are not available to assign: %(books)s."
 msgstr "ഈ ബുക്കുകൾ നൽകാൻ ലഭ്യമല്ല: %(books)s."
 
@@ -1725,12 +1730,12 @@ msgstr ""
 "ഈ കൂപ്പണുകൾ നിങ്ങൾക്ക് ലഭ്യമല്ല (നിങ്ങളുടെ ബുക്കിലില്ല, അല്ലെങ്കിൽ ഇതിനകം "
 "നൽകി): %(n)s."
 
-#: tickets\services.py:356
+#: tickets\services.py:361
 msgid "This account has no coupons assigned."
 msgstr "ഈ അക്കൗണ്ടിന് കൂപ്പണുകൾ നൽകിയിട്ടില്ല."
 
 #: core\models.py:21 templates\collection\collection_form.html:65
-#: templates\dashboard\admin.html:22
+#: templates\collection\recipient_detail.html:24
 msgid "Total coupons"
 msgstr "ആകെ കൂപ്പണുകൾ"
 
@@ -1750,11 +1755,11 @@ msgstr "നൽകാത്ത ബുക്കുകൾ"
 msgid "Unissued coupon alerts"
 msgstr "വിതരണം ചെയ്യാത്ത കൂപ്പൺ മുന്നറിയിപ്പുകൾ"
 
-#: tickets\services.py:294
+#: tickets\services.py:296
 msgid "You are not allowed to assign coupons."
 msgstr "കൂപ്പണുകൾ നൽകാൻ നിങ്ങൾക്ക് അനുവാദമില്ല."
 
-#: tickets\services.py:299
+#: tickets\services.py:301
 msgid "You cannot assign coupons to this account."
 msgstr "ഈ അക്കൗണ്ടിന് കൂപ്പണുകൾ നൽകാൻ നിങ്ങൾക്ക് കഴിയില്ല."
 
@@ -1762,7 +1767,7 @@ msgstr "ഈ അക്കൗണ്ടിന് കൂപ്പണുകൾ നൽ
 msgid "You cannot change the number of coupons."
 msgstr "കൂപ്പണുകളുടെ എണ്ണം മാറ്റാൻ നിങ്ങൾക്ക് കഴിയില്ല."
 
-#: tickets\services.py:347
+#: tickets\services.py:350
 msgid "You cannot release coupons from this account."
 msgstr "ഈ അക്കൗണ്ടിൽ നിന്ന് കൂപ്പണുകൾ തിരിച്ചെടുക്കാൻ നിങ്ങൾക്ക് കഴിയില്ല."
 
@@ -1788,7 +1793,7 @@ msgstr "ന് കൂപ്പൺ ബുക്കുകൾ നൽകിയിട
 msgid "“%(p)s” has coupons assigned and cannot be deleted."
 msgstr "“%(p)s” ന് കൂപ്പണുകൾ നൽകിയിട്ടുണ്ട്, ഇല്ലാതാക്കാൻ കഴിയില്ല."
 
-#: tickets\services.py:364
+#: tickets\services.py:369
 msgid ""
 "“%(u)s” has already issued some of these coupons. Delete those collections "
 "first."
@@ -1804,7 +1809,7 @@ msgstr ""
 "“%(u)s” ന് കൂപ്പണുകൾ നൽകിയിട്ടുണ്ട്. ഈ അക്കൗണ്ട് ഇല്ലാതാക്കുന്നതിന് മുമ്പ് "
 "ബുക്കുകൾ തിരിച്ചെടുക്കുക."
 
-#: tickets\services.py:359
+#: tickets\services.py:364
 msgid ""
 "“%(u)s” has passed coupons on to its subordinates. Release their books "
 "first."
@@ -1892,7 +1897,8 @@ msgstr "ഫോട്ടോ ഒഴിവാക്കുക"
 msgid "Save photo"
 msgstr "ഫോട്ടോ സേവ് ചെയ്യുക"
 
-#: templates\collection\recipient_list.html:9
+#: templates\collection\recipient_broadcast.html:28
+#: templates\collection\recipient_list.html:14
 msgid "Search name, phone, or WhatsApp"
 msgstr "പേര്, ഫോൺ അല്ലെങ്കിൽ വാട്സ്ആപ്പ് തിരയുക"
 
@@ -1910,7 +1916,7 @@ msgstr "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക അല
 msgid "Upload photo"
 msgstr "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക"
 
-#: tickets\services.py:305
+#: tickets\services.py:307
 msgid "You have no unassigned coupons to give."
 msgstr "നൽകാൻ നിങ്ങളുടെ പക്കൽ കൂപ്പണുകളൊന്നും ബാക്കിയില്ല."
 
@@ -1939,7 +1945,7 @@ msgstr "പണം സമർപ്പണം അംഗീകരിക്കുക"
 msgid "Approved"
 msgstr "അംഗീകരിച്ചു"
 
-#: collection\views.py:391
+#: collection\views.py:411
 msgid "Approved ₹%(a)s from %(u)s."
 msgstr "%(u)s ൽ നിന്നുള്ള ₹%(a)s അംഗീകരിച്ചു."
 
@@ -1960,15 +1966,15 @@ msgstr "%(n)s ൽ നിന്ന് ₹%(a)s ലഭിച്ചതായി സ
 msgid "Enter a valid amount."
 msgstr "സാധുവായ തുക നൽകുക."
 
-#: templates\components\bottom_nav.html:114
-#: templates\components\bottom_nav.html:123
-#: templates\components\bottom_nav.html:130
+#: templates\components\bottom_nav.html:115
+#: templates\components\bottom_nav.html:124
+#: templates\components\bottom_nav.html:132
 msgid "Money"
 msgstr "പണം"
 
 #: templates\collection\submission_list.html:2
 #: templates\collection\submission_list.html:5
-#: templates\dashboard\admin.html:33
+#: templates\dashboard\admin.html:38
 msgid "Money submissions"
 msgstr "പണം സമർപ്പണങ്ങൾ"
 
@@ -2028,11 +2034,11 @@ msgstr "%(n)s ന്റെ ₹%(a)s അപേക്ഷ നിരസിക്ക�
 msgid "Rejected"
 msgstr "നിരസിച്ചു"
 
-#: collection\views.py:391
+#: collection\views.py:411
 msgid "Rejected the request of ₹%(a)s from %(u)s."
 msgstr "%(u)s ന്റെ ₹%(a)s അപേക്ഷ നിരസിച്ചു."
 
-#: collection\views.py:364
+#: collection\views.py:384
 msgid "Request sent. It is pending approval by your Admin."
 msgstr "അപേക്ഷ അയച്ചു. നിങ്ങളുടെ അഡ്മിന്റെ അംഗീകാരത്തിന് കാത്തിരിക്കുന്നു."
 
@@ -2083,7 +2089,7 @@ msgstr ""
 "നിങ്ങൾ കൈമാറുന്ന പണം അഡ്മിൻ പരിശോധിച്ച് ഈ അപേക്ഷ അംഗീകരിക്കും. അതുവരെ അത് "
 "ബാക്കി പണത്തിൽ തുടരും."
 
-#: templates\dashboard\admin.html:34
+#: templates\dashboard\admin.html:39
 msgid "Requests awaiting your approval: %(n)s"
 msgstr "നിങ്ങളുടെ അംഗീകാരം കാത്തിരിക്കുന്ന അപേക്ഷകൾ: %(n)s"
 
@@ -2195,9 +2201,9 @@ msgstr ""
 "മുകളിലുള്ള ക്യുആർ കോഡ് ഏതെങ്കിലും യുപിഐ ആപ്പ് (Google Pay, PhonePe, Paytm "
 "അല്ലെങ്കിൽ ബാങ്ക് ആപ്പ്) ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക."
 
-#: templates\components\bottom_nav.html:117
-#: templates\components\nav_links.html:15
-#: templates\components\nav_links.html:25
+#: templates\components\bottom_nav.html:118
+#: templates\components\nav_links.html:16
+#: templates\components\nav_links.html:26
 msgid "Settings"
 msgstr "സെറ്റിംഗ്സ്"
 
@@ -2376,7 +2382,7 @@ msgid "%(needed)s more for %(next_club)s"
 msgstr "%(next_club)s ലേക്ക് %(needed)s കൂടി"
 
 #: templates\components\bottom_nav.html:93
-#: templates\components\nav_links.html:40
+#: templates\components\nav_links.html:43
 msgid "Clubs"
 msgstr "ക്ലബ്ബുകൾ"
 
@@ -2442,7 +2448,7 @@ msgid "members"
 msgstr "അംഗങ്ങൾ"
 
 #: templates\accounts\account_list.html:30
-#: templates\accounts\directory.html:37 templates\components\nav_links.html:27
+#: templates\accounts\directory.html:37 templates\components\nav_links.html:28
 msgid "Admin Overview"
 msgstr "അഡ്മിൻ അവലോകനം"
 
@@ -2475,7 +2481,7 @@ msgstr ""
 msgid "Back to Area Dashboard"
 msgstr "ഏരിയ ഡാഷ്ബോർഡിലേക്ക് തിരികെ"
 
-#: templates\components\account_actions.html:21
+#: templates\components\account_actions.html:22
 msgid "Grant Admin Overview"
 msgstr "അഡ്മിൻ അവലോകന അനുമതി നൽകുക"
 
@@ -2496,7 +2502,7 @@ msgstr "റീഡ്-ഒൺലി വ്യൂ"
 msgid "Read-only access granted by Admin."
 msgstr "അഡ്മിൻ അനുവദിച്ച റീഡ്-ഒൺലി പ്രവേശനം."
 
-#: templates\components\account_actions.html:19
+#: templates\components\account_actions.html:20
 msgid "Revoke Admin Overview"
 msgstr "അഡ്മിൻ അവലോകന അനുമതി റദ്ദാക്കുക"
 
@@ -2628,6 +2634,147 @@ msgstr ""
 "യൂണിറ്റ്: {unit}\n"
 "\n"
 "നിങ്ങളുടെ സംഭാവനയ്ക്ക് നന്ദി."
+
+#: templates\collection\collection_done.html:26
+msgid "%(n)s coupons"
+msgstr "%(n)s കൂപ്പണുകൾ"
+
+#: templates\collection\recipient_broadcast.html:8
+msgid "%(u)s unique WhatsApp numbers (from %(t)s recipients)"
+msgstr "%(u)s അതുല്യ വാട്സ്ആപ്പ് നമ്പറുകൾ (ആകെ %(t)s സ്വീകർത്താക്കളിൽ നിന്ന്)"
+
+#: templates\collection\recipient_broadcast.html:83
+msgid "Action"
+msgstr "നടപടി"
+
+#: dashboard\services.py:287
+msgid "Area Coordinators: %(pc)s · Unit Coordinators: %(unit)s"
+msgstr "ഏരിയ കോർഡിനേറ്റർമാർ: %(pc)s · യൂണിറ്റ് കോർഡിനേറ്റർമാർ: %(unit)s"
+
+#: templates\components\nav_links.html:13
+#: templates\components\nav_links.html:33
+#: templates\components\nav_links.html:40
+msgid "Broadcast"
+msgstr "ബ്രോഡ്കാസ്റ്റ്"
+
+#: templates\collection\recipient_broadcast.html:23
+msgid ""
+"Compose any custom message below and send it through the queue one by one, "
+"or export CSV / Contacts (.vcf) to broadcast via WhatsApp Broadcast Lists or"
+" an external WhatsApp Business tool."
+msgstr ""
+"താഴെ നിങ്ങളുടെ സന്ദേശം ടൈപ്പ് ചെയ്ത് ഓരോന്നായി അയക്കാം, അല്ലെങ്കിൽ "
+"വാട്സ്ആപ്പ് ബ്രോഡ്കാസ്റ്റ് ലിസ്റ്റുകൾക്കോ മറ്റ് വാട്സ്ആപ്പ് ബിസിനസ് "
+"ടൂളുകൾക്കോ വേണ്ടി CSV / Contacts (.vcf) എക്സ്പോർട്ട് ചെയ്യാം."
+
+#: collection\services.py:386
+msgid "Coupon Serial Numbers: %(v)s"
+msgstr "കൂപ്പൺ ക്രമനമ്പറുകൾ: %(v)s"
+
+#: templates\collection\recipient_broadcast.html:57
+msgid "Custom message"
+msgstr "ഇഷ്ടാനുസൃത സന്ദേശം"
+
+#: templates\collection\recipient_broadcast.html:13
+msgid "Export CSV"
+msgstr "CSV എക്സ്പോർട്ട് ചെയ്യുക"
+
+#: templates\collection\recipient_broadcast.html:16
+msgid "Export Contacts (.vcf)"
+msgstr "കോൺടാക്റ്റുകൾ (.vcf) എക്സ്പോർട്ട് ചെയ്യുക"
+
+#: dashboard\services.py:307
+msgid "In panchayat: %(n)s"
+msgstr "പഞ്ചായത്തിൽ: %(n)s"
+
+#: core\context_processors.py:23
+msgid "Kondotty Constituency MYL Activity & Fund Manager"
+msgstr "കൊണ്ടോട്ടി മണ്ഡലം MYL പ്രവർത്തന & ഫണ്ട് മാനേജർ"
+
+#: core\context_processors.py:22
+msgid "MYL Connect - Kondotty"
+msgstr "MYL കണക്ട് - കൊണ്ടോട്ടി"
+
+#: templates\collection\recipient_broadcast.html:99
+#: templates\collection\recipient_broadcast.html:179
+msgid "Mark sent"
+msgstr "അയച്ചതായി അടയാളപ്പെടുത്തുക"
+
+#: templates\dashboard\panchayat.html:23
+msgid "My Unit Coordinators"
+msgstr "എന്റെ യൂണിറ്റ് കോർഡിനേറ്റർമാർ"
+
+#: templates\dashboard\admin.html:32
+msgid "My subordinates"
+msgstr "എന്റെ കീഴിലുള്ളവർ"
+
+#: templates\collection\recipient_broadcast.html:104
+msgid "No recipients with a valid WhatsApp number."
+msgstr "സാധുവായ വാട്സ്ആപ്പ് നമ്പറുള്ള സ്വീകർത്താക്കളില്ല."
+
+#: templates\collection\recipient_broadcast.html:58
+msgid "Optional placeholder:"
+msgstr "ഓപ്ഷണൽ പ്ലേസ്‌ഹോൾഡർ:"
+
+#: templates\collection\recipient_broadcast.html:94
+#: templates\collection\recipient_broadcast.html:176
+msgid "Pending"
+msgstr "ബാക്കി"
+
+#: templates\collection\recipient_broadcast.html:61
+msgid "Please type a message before sending."
+msgstr "അയക്കുന്നതിന് മുമ്പ് ദയവായി ഒരു സന്ദേശം ടൈപ്പ് ചെയ്യുക."
+
+#: templates\collection\recipient_broadcast.html:68
+msgid "Reset sent marks"
+msgstr "അടയാളങ്ങൾ റീസെറ്റ് ചെയ്യുക"
+
+#: templates\collection\recipient_broadcast.html:67
+msgid "Send next unsent"
+msgstr "അടുത്തത് അയക്കുക"
+
+#: templates\collection\recipient_broadcast.html:98
+msgid "Send on WhatsApp"
+msgstr "വാട്സ്ആപ്പിൽ അയക്കുക"
+
+#: templates\collection\recipient_broadcast.html:176
+msgid "Sent"
+msgstr "അയച്ചു"
+
+#: templates\dashboard\admin.html:34 templates\dashboard\super_admin.html:20
+msgid "Total Area Coordinators"
+msgstr "ആകെ ഏരിയ കോർഡിനേറ്റർമാർ"
+
+#: collection\services.py:387
+msgid "Total Coupons: %(v)s"
+msgstr "ആകെ കൂപ്പണുകൾ: %(v)s"
+
+#: templates\dashboard\admin.html:35 templates\dashboard\super_admin.html:21
+msgid "Total Unit Coordinators"
+msgstr "ആകെ യൂണിറ്റ് കോർഡിനേറ്റർമാർ"
+
+#: templates\collection\recipient_detail.html:25
+msgid "Total amount"
+msgstr "ആകെ തുക"
+
+#: templates\collection\recipient_broadcast.html:60
+msgid "Type your announcement or custom message here…"
+msgstr "നിങ്ങളുടെ അറിയിപ്പോ സന്ദേശമോ ഇവിടെ ടൈപ്പ് ചെയ്യുക…"
+
+#: templates\collection\recipient_broadcast.html:179
+msgid "Undo"
+msgstr "തിരിച്ചെടുക്കുക"
+
+#: templates\collection\recipient_broadcast.html:2
+#: templates\collection\recipient_broadcast.html:6
+#: templates\collection\recipient_list.html:9
+msgid "WhatsApp broadcast"
+msgstr "വാട്സ്ആപ്പ് ബ്രോഡ്കാസ്റ്റ്"
+
+#: templates\collection\recipient_broadcast.html:64
+#: templates\collection\recipient_broadcast.html:184
+msgid "sent on this page"
+msgstr "ഈ പേജിൽ അയച്ചത്"
 
 #~ msgid "Quick quantity"
 #~ msgstr "വേഗത്തിലുള്ള എണ്ണം"
