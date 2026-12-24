@@ -12,6 +12,13 @@
     });
   });
 
+  // Reload bfcache-restored pages (e.g. mobile/browser Back button) so CSRF tokens & buttons are fresh.
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+      window.location.reload();
+    }
+  });
+
   // 2. Language switch without losing entered form data: draft is kept in sessionStorage and restored.
   var DRAFT_PREFIX = "pf-draft:" + location.pathname;
   function saveDraft() {

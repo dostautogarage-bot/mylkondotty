@@ -59,5 +59,10 @@ def permission_denied(request, exception=None):
     return render(request, "errors/403.html", status=403)
 
 
+def csrf_failure(request, reason=""):
+    """Friendly 403 page when a stale CSRF token is submitted (e.g. cached tab / Back button)."""
+    return render(request, "errors/csrf_403.html", {"reason": reason}, status=403)
+
+
 def not_found(request, exception=None):
     return render(request, "errors/404.html", status=404)

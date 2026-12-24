@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% load i18n pf_tags %}
-{% block title %}{% trans "Ticket Status" %}{% endblock %}
+{% block title %}{% trans "Coupon Status" %}{% endblock %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <div>
-    <h1 class="h4 mb-0">{% trans "Ticket Status" %}</h1>
+    <h1 class="h4 mb-0">{% trans "Coupon Status" %}</h1>
     {% if selected_panchayat %}
       <div class="text-muted small">{{ selected_panchayat.name }} · {{ selected_panchayat.get_kind_display }}</div>
     {% else %}
@@ -55,7 +55,7 @@
     {% trans "Unit Coordinators" as a %}{% include "components/stat_card.html" with label=a value=summary.unit_coordinator_count tone="info" %}
     {% trans "Coupon books allocated" as a %}{% blocktrans with n=summary.coupons_allocated asvar sub %}{{ n }} coupons{% endblocktrans %}{% include "components/stat_card.html" with label=a value=summary.books_allocated sub=sub tone="primary" %}
     {% trans "Total amount collected" as a %}{% include "components/stat_card.html" with label=a value=summary.amount_collected|inr tone="success" %}
-    {% trans "Remaining / balance coupons" as a %}{% blocktrans with n=summary.coupons_distributed asvar sub %}{{ n }} submitted{% endblocktrans %}{% include "components/stat_card.html" with label=a value=summary.coupons_remaining sub=sub tone="secondary" %}
+    {% trans "Remaining / balance coupons" as a %}{% blocktrans with n=summary.coupons_distributed asvar sub %}{{ n }} distributed{% endblocktrans %}{% include "components/stat_card.html" with label=a value=summary.coupons_remaining sub=sub tone="secondary" %}
     {% trans "Amount pending to be submitted" as a %}{% blocktrans with n=summary.amount_submitted|inr asvar sub %}Submitted: {{ n }}{% endblocktrans %}{% include "components/stat_card.html" with label=a value=summary.amount_pending|inr sub=sub tone="warning" %}
   </div>
 
@@ -97,7 +97,7 @@
             <th class="text-end">{% trans "Coupons allocated" %}</th>
             <th class="text-end">{% trans "Assigned to units" %}</th>
             <th class="text-end">{% trans "Unassigned" %}</th>
-            <th class="text-end">{% trans "Submitted" %}</th>
+            <th class="text-end">{% trans "Distributed" %}</th>
             <th class="text-end">{% trans "Remaining" %}</th>
             <th class="text-end">{% trans "Collected" %}</th>
           </tr>
@@ -119,7 +119,7 @@
               <td class="text-end" data-label="{% trans 'Coupons allocated' %}">{{ r.coupons_allocated }}</td>
               <td class="text-end" data-label="{% trans 'Assigned to units' %}">{{ r.coupons_assigned_down }}</td>
               <td class="text-end" data-label="{% trans 'Unassigned' %}">{{ r.coupons_unassigned }}</td>
-              <td class="text-end" data-label="{% trans 'Submitted' %}">{{ r.coupons_distributed }}</td>
+              <td class="text-end" data-label="{% trans 'Distributed' %}">{{ r.coupons_distributed }}</td>
               <td class="text-end" data-label="{% trans 'Remaining' %}">{{ r.coupons_remaining }}</td>
               <td class="text-end" data-label="{% trans 'Collected' %}">{{ r.amount_collected|inr }}</td>
             </tr>
@@ -146,7 +146,7 @@
             <th>{% trans "Phone" %}</th>
             <th class="text-end">{% trans "Coupon books" %}</th>
             <th class="text-end">{% trans "Coupons allocated" %}</th>
-            <th class="text-end">{% trans "Coupons submitted" %}</th>
+            <th class="text-end">{% trans "Coupons distributed" %}</th>
             <th class="text-end">{% trans "Remaining" %}</th>
             <th class="text-end">{% trans "Amount collected" %}</th>
           </tr>
@@ -168,7 +168,7 @@
                 {% if r.books_text %}<div class="small text-muted ticket-serial">{{ r.books_text }}</div>{% endif %}
               </td>
               <td class="text-end" data-label="{% trans 'Coupons allocated' %}">{{ r.coupons_allocated }}</td>
-              <td class="text-end" data-label="{% trans 'Coupons submitted' %}">{{ r.coupons_submitted }}</td>
+              <td class="text-end" data-label="{% trans 'Coupons distributed' %}">{{ r.coupons_submitted }}</td>
               <td class="text-end" data-label="{% trans 'Remaining' %}">{{ r.coupons_remaining }}</td>
               <td class="text-end fw-semibold" data-label="{% trans 'Amount collected' %}">{{ r.amount_collected|inr }}</td>
             </tr>
@@ -186,7 +186,7 @@
 {% else %}
   <div class="card shadow-sm">
     <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
-      <span>{% trans "Panchayat-wise Ticket Status" %}</span>
+      <span>{% trans "Panchayat-wise Coupon Status" %}</span>
       <span class="small fw-normal text-muted">{{ panchayat_rows.paginator.count }}</span>
     </div>
     <div class="table-responsive">

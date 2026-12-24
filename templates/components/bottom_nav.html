@@ -110,7 +110,7 @@
             <a class="pf-grouped-item" href="{% url 'accounts:panchayats' %}"><span>{% trans "Panchayats" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'accounts:units' %}"><span>{% trans "Units" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'tickets:allocations' %}"><span>{% trans "Coupons" %}</span><span class="pf-chevron">›</span></a>
-            <a class="pf-grouped-item" href="{% url 'tickets:status' %}"><span>{% trans "Ticket Status" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'tickets:status' %}"><span>{% trans "Coupon Status" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'collection:recipients' %}"><span>{% trans "Recipients" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'collection:submissions' %}"><span>{% trans "Money" %}</span><span class="pf-chevron">›</span></a>
 
@@ -121,14 +121,14 @@
             <a class="pf-grouped-item" href="{% url 'accounts:units' %}"><span>{% trans "Units" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'accounts:list' %}"><span>{% trans "Area Coordinators" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'accounts:directory' %}"><span>{% trans "Branch users" %}</span><span class="pf-chevron">›</span></a>
-            <a class="pf-grouped-item" href="{% url 'tickets:status' %}"><span>{% trans "Ticket Status" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'tickets:status' %}"><span>{% trans "Coupon Status" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'collection:submissions' %}"><span>{% trans "Money" %}</span><span class="pf-chevron">›</span></a>
 
             <a class="pf-grouped-item" href="{% url 'reports:index' %}"><span>{% trans "Reports" %}</span><span class="pf-chevron">›</span></a>
           {% elif user.role == 'panchayat' %}
             <a class="pf-grouped-item" href="{% url 'accounts:units' %}"><span>{% trans "Units" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'accounts:list' %}"><span>{% trans "Unit Coordinators" %}</span><span class="pf-chevron">›</span></a>
-            <a class="pf-grouped-item" href="{% url 'tickets:status' %}"><span>{% trans "Ticket Status" %}</span><span class="pf-chevron">›</span></a>
+            <a class="pf-grouped-item" href="{% url 'tickets:status' %}"><span>{% trans "Coupon Status" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'collection:recipients' %}"><span>{% trans "Recipients" %}</span><span class="pf-chevron">›</span></a>
             <a class="pf-grouped-item" href="{% url 'collection:submissions' %}"><span>{% trans "Money" %}</span><span class="pf-chevron">›</span></a>
 
