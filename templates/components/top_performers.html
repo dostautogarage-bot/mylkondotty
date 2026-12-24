@@ -14,7 +14,7 @@ Top performers bar chart. Context: rows (from dashboard.services.top_rows), titl
           <span class="pf-rank-badge pf-rank-{{ r.rank }}">{{ r.rank }}</span>
           <div class="min-w-0">
             <div class="fw-semibold text-truncate">{{ r.obj.full_name|default:r.obj }}</div>
-            <div class="text-muted small text-truncate">{% if sub_attr == 'unit_name' %}{{ r.obj.unit_name|default:'—' }}{% elif sub_attr == 'kind' %}{{ r.obj.get_kind_display|default:r.obj.kind|default:'—' }}{% else %}{{ r.obj.panchayat|default:'—' }}{% endif %}</div>
+            <div class="text-muted small text-truncate">{% if sub_attr == 'unit_name' %}{{ r.obj.unit_name|default:'—' }}{% elif sub_attr == 'kind' %}{{ r.obj.get_kind_display|default:r.obj.kind|default:'—' }}{% elif sub_attr == 'recipient_unit' %}{{ r.obj.unit_coordinator.unit_name|default:'—' }}{% else %}{{ r.obj.panchayat|default:'—' }}{% endif %}</div>
           </div>
         </div>
         <div class="text-end text-nowrap small">

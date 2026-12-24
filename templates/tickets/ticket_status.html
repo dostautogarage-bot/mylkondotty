@@ -1,0 +1,237 @@
+{% extends "base.html" %}{% load i18n pf_tags %}
+{% block title %}{% trans "Ticket Status" %}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h1 class="h4 mb-0">{% trans "Ticket Status" %}</h1>
+    {% if selected_panchayat %}
+      <div class="text-muted small">{{ selected_panchayat.name }} · {{ selected_panchayat.get_kind_display }}</div>
+    {% else %}
+      <div class="text-muted small">{% trans "Global overview across all panchayats and municipalities" %}</div>
+    {% endif %}
+  </div>
+  {% if selected_panchayat and panchayats|length > 1 %}
+    <a class="btn btn-outline-secondary btn-sm" href="{% url 'tickets:status' %}">{% trans "All panchayats" %}</a>
+  {% endif %}
+</div>
+
+<form class="row g-2 mb-4" method="get" action="{% url 'tickets:status' %}">
+  {% if panchayats|length > 1 %}
+  <div class="col-12 col-md-4">
+    <select class="form-select" name="panchayat" onchange="this.form.submit()">
+      <option value="">{% trans "All panchayats" %}</option>
+      {% for p in panchayats %}
+        <option value="{{ p.pk }}"{% if selected_panchayat and selected_panchayat.pk == p.pk %} selected{% endif %}>{{ p.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  {% if selected_panchayat and wards %}
+  <div class="col-12 col-md-3">
+    <select class="form-select" name="unit" onchange="this.form.submit()">
+      <option value="">{% trans "All wards / units" %}</option>
+      {% for w in wards %}
+        <option value="{{ w.pk }}"{% if unit_id == w.pk %} selected{% endif %}>{{ w.name }} ({{ w.coordinator_count }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <div class="col-12 col-md-4">
+    <input class="form-control" type="search" name="q" value="{{ q }}" placeholder="{% if selected_panchayat %}{% trans 'Search unit coordinator or ward' %}{% else %}{% trans 'Search panchayat or municipality' %}{% endif %}">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-success">{% trans "Filter" %}</button>
+  </div>
+  {% if q or unit_id %}
+    <div class="col-auto">
+      <a class="btn btn-outline-secondary" href="{% if selected_panchayat %}{% url 'tickets:status_panchayat' selected_panchayat.pk %}{% else %}{% url 'tickets:status' %}{% endif %}">{% trans "Clear" %}</a>
+    </div>
+  {% endif %}
+</form>
+
+{% if selected_panchayat %}
+  <div class="row g-3 mb-4">
+    {% trans "Area Coordinators" as a %}{% include "components/stat_card.html" with label=a value=summary.area_coordinator_count tone="info" %}
+    {% trans "Unit Coordinators" as a %}{% include "components/stat_card.html" with label=a value=summary.unit_coordinator_count tone="info" %}
+    {% trans "Coupon books allocated" as a %}{% blocktrans with n=summary.coupons_allocated asvar sub %}{{ n }} coupons{% endblocktrans %}{% include "components/stat_card.html" with label=a value=summary.books_allocated sub=sub tone="primary" %}
+    {% trans "Total amount collected" as a %}{% include "components/stat_card.html" with label=a value=summary.amount_collected|inr tone="success" %}
+    {% trans "Remaining / balance coupons" as a %}{% blocktrans with n=summary.coupons_distributed asvar sub %}{{ n }} submitted{% endblocktrans %}{% include "components/stat_card.html" with label=a value=summary.coupons_remaining sub=sub tone="secondary" %}
+    {% trans "Amount pending to be submitted" as a %}{% blocktrans with n=summary.amount_submitted|inr asvar sub %}Submitted: {{ n }}{% endblocktrans %}{% include "components/stat_card.html" with label=a value=summary.amount_pending|inr sub=sub tone="warning" %}
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+      <span>{% trans "Wards / Units" %}</span>
+      <span class="small fw-normal text-muted">{{ wards|length }}</span>
+    </div>
+    <div class="card-body">
+      {% if wards %}
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'tickets:status_panchayat' selected_panchayat.pk %}" class="btn btn-sm {% if not unit_id %}btn-success{% else %}btn-outline-secondary{% endif %}">
+            {% trans "All" %}
+          </a>
+          {% for w in wards %}
+            <a href="{% url 'tickets:status_panchayat' selected_panchayat.pk %}?unit={{ w.pk }}" class="btn btn-sm {% if unit_id == w.pk %}btn-success{% else %}btn-outline-success{% endif %}">
+              {{ w.name }} <span class="badge text-bg-light text-dark ms-1">{{ w.coordinator_count }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-muted small">{% trans "No wards / units created yet." %}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+      <span>{% trans "Area Coordinators & Coupon Status" %}</span>
+      <span class="small fw-normal text-muted">{{ area_coordinators|length }}</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle mb-0 table-stack">
+        <thead class="table-light">
+          <tr>
+            <th>{% trans "Area Coordinator" %}</th>
+            <th>{% trans "Phone" %}</th>
+            <th class="text-end">{% trans "Coupon books" %}</th>
+            <th class="text-end">{% trans "Coupons allocated" %}</th>
+            <th class="text-end">{% trans "Assigned to units" %}</th>
+            <th class="text-end">{% trans "Unassigned" %}</th>
+            <th class="text-end">{% trans "Submitted" %}</th>
+            <th class="text-end">{% trans "Remaining" %}</th>
+            <th class="text-end">{% trans "Collected" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in area_coordinators %}
+            <tr>
+              <td data-label="{% trans 'Area Coordinator' %}">
+                <div class="d-flex align-items-center gap-2">
+                  {% include "components/user_avatar.html" with u=r.obj size="sm" %}
+                  <span class="fw-semibold">{{ r.obj.full_name }}</span>
+                </div>
+              </td>
+              <td data-label="{% trans 'Phone' %}" class="text-nowrap">{% include "components/phone_contact.html" with u=r.obj %}</td>
+              <td class="text-end" data-label="{% trans 'Coupon books' %}">
+                <span class="fw-semibold">{{ r.books_count }}</span>
+                {% if r.books_text %}<div class="small text-muted ticket-serial">{{ r.books_text }}</div>{% endif %}
+              </td>
+              <td class="text-end" data-label="{% trans 'Coupons allocated' %}">{{ r.coupons_allocated }}</td>
+              <td class="text-end" data-label="{% trans 'Assigned to units' %}">{{ r.coupons_assigned_down }}</td>
+              <td class="text-end" data-label="{% trans 'Unassigned' %}">{{ r.coupons_unassigned }}</td>
+              <td class="text-end" data-label="{% trans 'Submitted' %}">{{ r.coupons_distributed }}</td>
+              <td class="text-end" data-label="{% trans 'Remaining' %}">{{ r.coupons_remaining }}</td>
+              <td class="text-end" data-label="{% trans 'Collected' %}">{{ r.amount_collected|inr }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="9" class="text-center text-muted py-3">{% trans "No Area Coordinators in this panchayat." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4" id="t-unit-coordinators">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+      <span>{% trans "Unit Coordinators & Coupon Status" %}</span>
+      <span class="small fw-normal text-muted">{{ unit_coordinators.paginator.count }}</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle mb-0 table-stack">
+        <thead class="table-light">
+          <tr>
+            <th>{% trans "Unit Coordinator" %}</th>
+            <th>{% trans "Ward / Unit" %}</th>
+            <th>{% trans "Area Coordinator" %}</th>
+            <th>{% trans "Phone" %}</th>
+            <th class="text-end">{% trans "Coupon books" %}</th>
+            <th class="text-end">{% trans "Coupons allocated" %}</th>
+            <th class="text-end">{% trans "Coupons submitted" %}</th>
+            <th class="text-end">{% trans "Remaining" %}</th>
+            <th class="text-end">{% trans "Amount collected" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in unit_coordinators %}
+            <tr>
+              <td data-label="{% trans 'Unit Coordinator' %}">
+                <div class="d-flex align-items-center gap-2">
+                  {% include "components/user_avatar.html" with u=r.obj size="sm" %}
+                  <span class="fw-semibold">{{ r.obj.full_name }}</span>
+                </div>
+              </td>
+              <td data-label="{% trans 'Ward / Unit' %}">{{ r.obj.unit_name|default:"—" }}</td>
+              <td data-label="{% trans 'Area Coordinator' %}">{{ r.obj.parent|default:"—" }}</td>
+              <td data-label="{% trans 'Phone' %}" class="text-nowrap">{% include "components/phone_contact.html" with u=r.obj %}</td>
+              <td class="text-end" data-label="{% trans 'Coupon books' %}">
+                <span class="fw-semibold">{{ r.books_count }}</span>
+                {% if r.books_text %}<div class="small text-muted ticket-serial">{{ r.books_text }}</div>{% endif %}
+              </td>
+              <td class="text-end" data-label="{% trans 'Coupons allocated' %}">{{ r.coupons_allocated }}</td>
+              <td class="text-end" data-label="{% trans 'Coupons submitted' %}">{{ r.coupons_submitted }}</td>
+              <td class="text-end" data-label="{% trans 'Remaining' %}">{{ r.coupons_remaining }}</td>
+              <td class="text-end fw-semibold" data-label="{% trans 'Amount collected' %}">{{ r.amount_collected|inr }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="9" class="text-center text-muted py-3">{% trans "No Unit Coordinators found." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if unit_coordinators.paginator.num_pages > 1 %}
+      <div class="card-footer bg-transparent pb-3">{% include "components/pagination.html" with page_obj=unit_coordinators page_param="uc_page" anchor="t-unit-coordinators" %}</div>
+    {% endif %}
+  </div>
+
+{% else %}
+  <div class="card shadow-sm">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+      <span>{% trans "Panchayat-wise Ticket Status" %}</span>
+      <span class="small fw-normal text-muted">{{ panchayat_rows.paginator.count }}</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-stack">
+        <thead class="table-light">
+          <tr>
+            <th>{% trans "Panchayat" %}</th>
+            <th>{% trans "Type" %}</th>
+            <th class="text-end">{% trans "Area Coordinators" %}</th>
+            <th class="text-end">{% trans "Unit Coordinators" %}</th>
+            <th class="text-end">{% trans "Wards" %}</th>
+            <th class="text-end">{% trans "Coupon books" %}</th>
+            <th class="text-end">{% trans "Remaining coupons" %}</th>
+            <th class="text-end">{% trans "Amount collected" %}</th>
+            <th class="text-end">{% trans "Pending submission" %}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in panchayat_rows %}
+            <tr>
+              <td data-label="{% trans 'Panchayat' %}">
+                <a class="fw-semibold text-decoration-none" href="{% url 'tickets:status_panchayat' r.panchayat.pk %}">{{ r.panchayat.name }}</a>
+              </td>
+              <td data-label="{% trans 'Type' %}">{{ r.panchayat.get_kind_display }}</td>
+              <td class="text-end" data-label="{% trans 'Area Coordinators' %}">{{ r.area_coordinator_count }}</td>
+              <td class="text-end" data-label="{% trans 'Unit Coordinators' %}">{{ r.unit_coordinator_count }}</td>
+              <td class="text-end" data-label="{% trans 'Wards' %}">{{ r.ward_count }}</td>
+              <td class="text-end" data-label="{% trans 'Coupon books' %}">{{ r.books_allocated }}</td>
+              <td class="text-end" data-label="{% trans 'Remaining coupons' %}">{{ r.coupons_remaining }}</td>
+              <td class="text-end" data-label="{% trans 'Amount collected' %}">{{ r.amount_collected|inr }}</td>
+              <td class="text-end" data-label="{% trans 'Pending submission' %}">{{ r.amount_pending|inr }}</td>
+              <td class="text-end text-nowrap">
+                <a class="btn btn-outline-success btn-sm" href="{% url 'tickets:status_panchayat' r.panchayat.pk %}">{% trans "View" %}</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="10" class="text-center text-muted py-4">{% trans "No panchayats yet." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if panchayat_rows.paginator.num_pages > 1 %}
+      <div class="card-footer bg-transparent pb-3">{% include "components/pagination.html" with page_obj=panchayat_rows %}</div>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

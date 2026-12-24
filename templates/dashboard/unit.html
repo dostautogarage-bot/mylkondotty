@@ -41,6 +41,10 @@
 
 {% include "components/clubs.html" with clubs=clubs show_full_link=True %}
 
+<div class="mb-4">
+  {% trans "Top Recipients (Most Coupons Bought)" as tr %}{% include "components/top_performers.html" with rows=top_recipients title=tr sub_attr="recipient_unit" %}
+</div>
+
 <form class="row g-2 mb-4" action="{% url 'search:search' %}" method="get">
   <div class="col-12 col-md-8"><input class="form-control" type="search" name="q" placeholder="{% trans 'Search coupon, name, phone…' %}"></div>
   <div class="col-auto"><button class="btn btn-outline-success">{% trans "Search" %}</button></div>

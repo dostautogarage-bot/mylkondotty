@@ -11,5 +11,7 @@ urlpatterns = [
     path("allocations/<int:pk>/release/", views.release, name="release"),
     path("coupons/configure/", views.configure, name="configure"),
     path("coupons/books/", views.books_overview, name="books"),
+    path("status/", views.ticket_status, name="status"),
+    path("status/<int:panchayat_id>/", views.ticket_status, name="status_panchayat"),
     path("tickets/", views.my_tickets, name="list"),
 ]

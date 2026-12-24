@@ -6,7 +6,7 @@ from django.utils.translation import gettext_lazy as _
 
 from accounts.models import Panchayat, Role, User
 from core.models import SiteSettings
-from collection.models import Collection, MoneySubmission, SubmissionStatus
+from collection.models import Collection, MoneySubmission, Recipient, SubmissionStatus
 from core.scope import collections_for, submissions_for, tickets_for, users_for
 from tickets.models import Ticket, TicketStatus
 from tickets.services import books_text_for
@@ -134,6 +134,37 @@ def top_rows(rows, n=5):
     )[:n]
     best = ranked[0]["distributed"] if ranked else 0
     return [dict(r, bar=round(r["distributed"] * 100 / best, 1), rank=i) for i, r in enumerate(ranked, 1)]
+
+
+def top_recipients(collections, n=5):
+    """Top ``n`` recipients by coupons bought (ties: total amount)."""
+    agg = list(
+        collections.order_by()
+        .values("recipient_id")
+        .annotate(distributed=Count("ticket_id"), amount=Sum("amount"))
+        .order_by("-distributed", "-amount")[:n]
+    )
+    if not agg:
+        return []
+    recipients = Recipient.objects.select_related("unit_coordinator__panchayat").in_bulk(
+        [r["recipient_id"] for r in agg]
+    )
+    best = agg[0]["distributed"] or 0
+    rows = []
+    for i, row in enumerate(agg, 1):
+        rcp = recipients.get(row["recipient_id"])
+        if not rcp:
+            continue
+        rows.append(
+            {
+                "obj": rcp,
+                "distributed": row["distributed"],
+                "amount": row["amount"] or ZERO,
+                "bar": round(row["distributed"] * 100 / best, 1) if best else 0.0,
+                "rank": i,
+            }
+        )
+    return rows
 
 
 def _empty_users(user, role, rows, field):
@@ -321,5 +352,6 @@ def build_dashboard(user, as_admin=False):
         panchayat_rows = performance(all_tickets, all_collections, "panchayat")
         ctx["top_units"] = top_rows(unit_rows, n=10)
         ctx["top_panchayats"] = top_rows(panchayat_rows, n=10)
+    ctx["top_recipients"] = top_recipients(collections, n=5)
     ctx["clubs"] = unit_clubs(user)
     return ctx

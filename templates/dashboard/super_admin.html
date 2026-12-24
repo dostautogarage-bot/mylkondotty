@@ -33,6 +33,10 @@
   <div class="col-12 col-lg-6">{% trans "Top 5 Unit Coordinators" as t %}{% include "components/top_performers.html" with rows=top_units title=t sub_attr="unit_name" %}</div>
 </div>
 
+<div class="mb-4">
+  {% trans "Top Recipients (Most Coupons Bought)" as tr %}{% include "components/top_performers.html" with rows=top_recipients title=tr sub_attr="recipient_unit" %}
+</div>
+
 {% include "components/clubs.html" with clubs=clubs show_full_link=True %}
 
 {% include "components/alerts.html" with alerts=alerts %}

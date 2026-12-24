@@ -27,6 +27,10 @@
 
 {% include "components/clubs.html" with clubs=clubs show_full_link=True %}
 
+<div class="mb-4">
+  {% trans "Top Recipients (Most Coupons Bought)" as tr %}{% include "components/top_performers.html" with rows=top_recipients title=tr sub_attr="recipient_unit" %}
+</div>
+
 {% include "components/alerts.html" with alerts=alerts %}
 {% trans "Unit Coordinator-wise performance" as t %}{% trans "Unit Coordinator" as n %}{% trans "Unit" as s %}
 {% include "components/performance_table.html" with rows=unit_rows page_param="unit_page" anchor="t-unit" title=t name_label=n show_sub=True sub_label=s sub_attr="unit_name" %}
