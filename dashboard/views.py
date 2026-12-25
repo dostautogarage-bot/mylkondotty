@@ -1,6 +1,7 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
+from core.models import HeroPoster
 from core.pagination import paginate
 from core.scope import recipients_for
 
@@ -38,6 +39,7 @@ def home(request):
             recipients_for(request.user).order_by("-created_at", "-id")[:10]
         )
     ctx["is_admin_readonly"] = is_admin_readonly
+    ctx["hero_posters"] = list(HeroPoster.objects.filter(is_active=True).order_by("display_order", "id"))
     template_role = "admin" if is_admin_readonly else user.role
     return render(request, TEMPLATES[template_role], ctx)
 

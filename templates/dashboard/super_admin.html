@@ -20,7 +20,10 @@
   {% trans "Total Area Coordinators" as a %}{% include "components/stat_card.html" with label=a value=total_pc_count tone="info" %}
   {% trans "Total Unit Coordinators" as a %}{% include "components/stat_card.html" with label=a value=total_unit_count tone="info" %}
 </div>
-<div class="mb-3"><a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a></div>
+<div class="mb-3 d-flex flex-wrap gap-2 align-items-center">
+  <a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a>
+  <a class="btn btn-outline-primary btn-sm" href="{% url 'core:settings' %}#hero-posters">{% trans "Manage carousel posters" %}</a>
+</div>
 {% trans "Overall distribution" as gt %}{% include "components/goal_ring.html" with percent=percent distributed=distributed allocated=total title=gt %}
 
 <form class="row g-2 mb-4" action="{% url 'search:search' %}" method="get">

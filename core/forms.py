@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from .models import SiteSettings
+from .models import HeroPoster, SiteSettings
 
 
 class TicketPriceForm(forms.ModelForm):
@@ -69,3 +69,20 @@ class TicketPriceForm(forms.ModelForm):
         if commit:
             instance.save()
         return instance
+
+
+class HeroPosterForm(forms.ModelForm):
+    class Meta:
+        model = HeroPoster
+        fields = ["image", "title", "display_order"]
+        widgets = {
+            "image": forms.FileInput(attrs={"accept": "image/*", "class": "form-control"}),
+            "title": forms.TextInput(attrs={"placeholder": _("Optional caption or title")}),
+            "display_order": forms.NumberInput(attrs={"min": "0", "inputmode": "numeric"}),
+        }
+
+    def clean_image(self):
+        img = self.cleaned_data.get("image")
+        if img and hasattr(img, "size") and img.size > 5 * 1024 * 1024:
+            raise forms.ValidationError(_("Image file is too large (maximum 5 MB)."))
+        return img

@@ -74,5 +74,75 @@
 
     <button class="btn btn-success" type="submit">{% trans "Save settings" %}</button>
   </form>
+
+  <div id="hero-posters" class="card shadow-sm mt-4">
+    <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center">
+      <span>{% trans "Hero Carousel Posters" %}</span>
+      <span class="badge text-bg-success">{% trans "Flag always included" %}</span>
+    </div>
+    <div class="card-body">
+      <p class="text-muted small">
+        {% trans "Upload posters or images to cycle alongside the green flag on everyone's dashboard. Posters appear in order of Display order (lowest first)." %}
+      </p>
+
+      <form method="post" action="{% url 'core:hero_poster_create' %}" enctype="multipart/form-data" class="rounded p-3 pf-poster-upload-box mb-4" data-once>
+        {% csrf_token %}
+        <div class="fw-semibold mb-2">{% trans "Upload new poster" %}</div>
+        {% include "components/field.html" with field=poster_form.image %}
+        <div class="row g-2">
+          <div class="col-12 col-sm-8">
+            {% include "components/field.html" with field=poster_form.title %}
+          </div>
+          <div class="col-12 col-sm-4">
+            {% include "components/field.html" with field=poster_form.display_order %}
+          </div>
+        </div>
+        <button class="btn btn-success btn-sm" type="submit">+ {% trans "Add poster to carousel" %}</button>
+      </form>
+
+      {% if posters %}
+        <div class="row g-3">
+          {% for poster in posters %}
+            <div class="col-12 col-sm-6">
+              <div class="card h-100 border {% if not poster.is_active %}opacity-75{% endif %}">
+                <div class="ratio bg-dark-subtle overflow-hidden rounded-top" style="--bs-aspect-ratio: 66.53%;">
+                  <img src="{{ poster.image.url }}" alt="{{ poster.title|default:'Poster' }}" class="w-100 h-100 object-fit-cover">
+                </div>
+                <div class="card-body p-2 d-flex flex-column justify-content-between gap-2">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-start gap-1">
+                      <span class="fw-semibold small text-truncate">{{ poster.title|default:_("Untitled poster") }}</span>
+                      {% if poster.is_active %}
+                        <span class="badge text-bg-success flex-shrink-0">{% trans "Active" %}</span>
+                      {% else %}
+                        <span class="badge text-bg-secondary flex-shrink-0">{% trans "Hidden" %}</span>
+                      {% endif %}
+                    </div>
+                    <div class="text-muted" style="font-size: .75rem;">{% trans "Order" %}: {{ poster.display_order }}</div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <form method="post" action="{% url 'core:hero_poster_toggle' poster.pk %}" class="m-0 flex-grow-1">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-outline-secondary btn-sm w-100">
+                        {% if poster.is_active %}{% trans "Hide" %}{% else %}{% trans "Show" %}{% endif %}
+                      </button>
+                    </form>
+                    <form method="post" action="{% url 'core:hero_poster_delete' poster.pk %}" class="m-0" data-confirm="{% trans 'Delete this poster from the carousel?' %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-outline-danger btn-sm">{% trans "Delete" %}</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-muted small text-center py-3 border rounded">
+          {% trans "No posters uploaded yet. The dashboard carousel currently shows the green flag." %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
 </div></div>
 {% endblock %}

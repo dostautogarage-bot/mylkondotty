@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -87,3 +88,45 @@ class SiteSettings(models.Model):
     @classmethod
     def is_payment_window_enabled(cls):
         return cls.load().payment_window_enabled
+
+
+class HeroPoster(models.Model):
+    """Posters/images uploaded by Admins to cycle alongside the green flag in the dashboard hero carousel."""
+
+    title = models.CharField(
+        _("Title (optional)"),
+        max_length=120,
+        blank=True,
+        default="",
+        help_text=_("Optional short caption or label for this poster."),
+    )
+    image = models.ImageField(
+        _("Poster / Image"),
+        upload_to="hero_posters/",
+        help_text=_("Upload a poster or banner image (JPG, PNG, or WebP, max 5 MB)."),
+    )
+    display_order = models.PositiveIntegerField(
+        _("Display order"),
+        default=0,
+        help_text=_("Lower numbers appear first in the carousel."),
+    )
+    is_active = models.BooleanField(
+        _("Show in carousel"),
+        default=True,
+    )
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="uploaded_hero_posters",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["display_order", "id"]
+        verbose_name = _("hero poster")
+        verbose_name_plural = _("hero posters")
+
+    def __str__(self):
+        return self.title or f"Poster #{self.pk}"

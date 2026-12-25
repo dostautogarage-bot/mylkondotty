@@ -24,9 +24,43 @@
       </div>
     </div>
   </div>
-  <div class="hero-media" data-flag-stage>
-    <img class="pf-flag-img" src="{% static 'images/iuml.jpg' %}" width="715" height="404" alt="{{ SITE_TITLE }}" decoding="async" fetchpriority="high" data-flag-src>
-    <canvas class="pf-flag-canvas" aria-hidden="true" data-flag-canvas></canvas>
+  <div class="hero-media">
+    <div id="heroMediaCarousel" class="carousel slide pf-hero-carousel" data-bs-ride="carousel" data-bs-interval="4000" data-bs-pause="hover">
+      {% if hero_posters %}
+        <div class="carousel-indicators pf-carousel-indicators">
+          <button type="button" data-bs-target="#heroMediaCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="{% trans 'Flag' %}"></button>
+          {% for poster in hero_posters %}
+            <button type="button" data-bs-target="#heroMediaCarousel" data-bs-slide-to="{{ forloop.counter }}" aria-label="{{ poster.title|default:_('Poster') }}"></button>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="pf-flag-stage" data-flag-stage>
+            <img class="pf-flag-img" src="{% static 'images/iuml.jpg' %}" width="715" height="404" alt="{{ SITE_TITLE }}" decoding="async" fetchpriority="high" data-flag-src>
+            <canvas class="pf-flag-canvas" aria-hidden="true" data-flag-canvas></canvas>
+          </div>
+        </div>
+        {% for poster in hero_posters %}
+          <div class="carousel-item">
+            <div class="pf-poster-slide">
+              <img src="{{ poster.image.url }}" class="pf-poster-img" alt="{{ poster.title|default:SITE_TITLE }}" loading="lazy" decoding="async">
+              {% if poster.title %}
+                <div class="pf-poster-caption">{{ poster.title }}</div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      {% if hero_posters %}
+        <button class="carousel-control-prev pf-carousel-ctrl" type="button" data-bs-target="#heroMediaCarousel" data-bs-slide="prev" aria-label="{% trans 'Previous' %}">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next pf-carousel-ctrl" type="button" data-bs-target="#heroMediaCarousel" data-bs-slide="next" aria-label="{% trans 'Next' %}">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      {% endif %}
+    </div>
   </div>
 </section>
 

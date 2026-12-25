@@ -1,26 +1,74 @@
 from django.conf import settings
 from django.contrib import messages
 from django.http import JsonResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
 
 from accounts.models import Role
 
-from .forms import TicketPriceForm
-from .models import SiteSettings
+from .forms import HeroPosterForm, TicketPriceForm
+from .models import HeroPoster, SiteSettings
 from .permissions import role_required
 
 
 @role_required(Role.SUPER_ADMIN, Role.ADMIN)
 def settings_view(request):
-    """Super Admin and Admins configure ticket price, payment QR code, and WhatsApp receipt templates."""
+    """Super Admin and Admins configure ticket price, payment QR code, WhatsApp templates, and hero posters."""
     site = SiteSettings.load()
     form = TicketPriceForm(request.POST or None, request.FILES or None, instance=site)
     if request.method == "POST" and form.is_valid():
         form.save()
         messages.success(request, _("Settings saved."))
         return redirect("core:settings")
-    return render(request, "core/settings.html", {"form": form, "site": site})
+    poster_form = HeroPosterForm()
+    posters = HeroPoster.objects.all()
+    return render(
+        request,
+        "core/settings.html",
+        {"form": form, "site": site, "poster_form": poster_form, "posters": posters},
+    )
+
+
+@role_required(Role.SUPER_ADMIN, Role.ADMIN)
+@require_POST
+def hero_poster_create(request):
+    """Upload a new poster image for the dashboard hero carousel."""
+    form = HeroPosterForm(request.POST, request.FILES)
+    if form.is_valid():
+        poster = form.save(commit=False)
+        poster.uploaded_by = request.user
+        poster.save()
+        messages.success(request, _("Carousel poster added."))
+    else:
+        for err in form.errors.values():
+            for msg in err:
+                messages.error(request, msg)
+    return redirect(f"{redirect('core:settings').url}#hero-posters")
+
+
+@role_required(Role.SUPER_ADMIN, Role.ADMIN)
+@require_POST
+def hero_poster_toggle(request, pk):
+    """Show or hide a poster in the dashboard hero carousel."""
+    poster = get_object_or_404(HeroPoster, pk=pk)
+    poster.is_active = not poster.is_active
+    poster.save(update_fields=["is_active"])
+    state = _("visible") if poster.is_active else _("hidden")
+    messages.success(request, _("Poster is now %(state)s.") % {"state": state})
+    return redirect(f"{redirect('core:settings').url}#hero-posters")
+
+
+@role_required(Role.SUPER_ADMIN, Role.ADMIN)
+@require_POST
+def hero_poster_delete(request, pk):
+    """Delete a poster from the dashboard hero carousel."""
+    poster = get_object_or_404(HeroPoster, pk=pk)
+    if poster.image:
+        poster.image.delete(save=False)
+    poster.delete()
+    messages.success(request, _("Carousel poster deleted."))
+    return redirect(f"{redirect('core:settings').url}#hero-posters")
 
 
 # ------------------------------------------------------------------ PWA

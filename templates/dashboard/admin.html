@@ -36,6 +36,7 @@
 </div>
 <div class="mb-3 d-flex flex-wrap gap-2 align-items-center">
   <a class="btn btn-outline-success btn-sm" href="{% url 'collection:submissions' %}">{% trans "Money submissions" %}</a>
+  {% if not is_admin_readonly %}<a class="btn btn-outline-primary btn-sm" href="{% url 'core:settings' %}#hero-posters">{% trans "Manage carousel posters" %}</a>{% endif %}
   {% if to_approve and not is_admin_readonly %}<a class="btn btn-warning btn-sm" href="{% url 'collection:submissions' %}?status=pending">{% blocktrans with n=to_approve %}Requests awaiting your approval: {{ n }}{% endblocktrans %}</a>{% endif %}
 </div>
 {% trans "Overall distribution" as gt %}{% include "components/goal_ring.html" with percent=percent distributed=distributed allocated=total title=gt %}
